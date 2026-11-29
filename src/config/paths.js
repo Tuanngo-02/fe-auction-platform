@@ -54,4 +54,38 @@ export const paths = {
       getHref: () => '/app/seller',
     },
   },
+  sellerPortal: {
+    root: {
+      path: '/seller',
+      getHref: () => '/seller',
+    },
+    products: {
+      path: 'products',
+      getHref: () => '/seller/products',
+    },
+    productNew: {
+      path: 'products/new',
+      getHref: () => '/seller/products/new',
+    },
+    productDetail: {
+      path: 'products/:productId',
+      getHref: (productId) => `/seller/products/${productId}`,
+    },
+    productEdit: {
+      path: 'products/:productId/edit',
+      getHref: (productId) => `/seller/products/${productId}/edit`,
+    },
+    auctions: {
+      path: 'auctions',
+      getHref: () => '/seller/auctions',
+    },
+    orders: {
+      path: 'orders',
+      getHref: () => '/seller/orders',
+    },
+    revenue: {
+      path: 'revenue',
+      getHref: () => '/seller/revenue',
+    },
+  },
 };
