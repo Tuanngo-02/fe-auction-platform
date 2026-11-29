@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
+import { AuctionProductCard } from '@/components/auction/auction-product-card';
 import { Button } from '@/components/ui/button/button';
 import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
@@ -114,7 +115,6 @@ export const SellerAuctionLive = ({ auctionId }) => {
     isCancelled || isFinished || !auction.endAt ? 0 : getRemainingMs(auction.endAt, now);
   const countdown = formatCountdownParts(remainingMs);
   const product = auction.product || null;
-  const thumbnail = product?.images?.[0]?.imageUrl || null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -229,7 +229,10 @@ export const SellerAuctionLive = ({ auctionId }) => {
             <div className="flex flex-wrap items-center gap-2.5">
               <AuctionStatusBadge status={auction.status} />
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E9] bg-[#F7F7F5] px-2.5 py-0.5 text-xs font-medium text-[#62626C]">
-                <span aria-hidden="true" className="material-symbols-outlined text-sm text-[#16A34A]">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-sm text-[#16A34A]"
+                >
                   sync
                 </span>
                 <span>Tự động làm mới mỗi 5 giây</span>
@@ -250,7 +253,10 @@ export const SellerAuctionLive = ({ auctionId }) => {
           <div className="shrink-0 rounded-xl bg-[#09080E] px-5 py-3.5 text-white shadow-sm">
             <div className="mb-1.5 flex items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-wider text-[#DADAD8]">
               <span>Thời gian còn lại</span>
-              <span aria-hidden="true" className="material-symbols-outlined text-base text-[#FE6807]">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined text-base text-[#FE6807]"
+              >
                 timer
               </span>
             </div>
@@ -328,33 +334,16 @@ export const SellerAuctionLive = ({ auctionId }) => {
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Product Summary */}
         {product && (
-          <section className="rounded-xl border border-[#E5E5E9] bg-white p-5 shadow-2xs lg:col-span-4">
-            <h2 className="mb-4 border-b border-[#F0F0F2] pb-3 text-sm font-bold text-[#09080E]">
-              Thông tin sản phẩm
-            </h2>
-            <div className="space-y-3">
-              {thumbnail ? (
-                <img
-                  src={thumbnail}
-                  alt={product.productInformation}
-                  className="h-44 w-full rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] object-cover"
-                />
-              ) : (
-                <div className="flex h-44 w-full items-center justify-center rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] text-[#62626C]">
-                  <span aria-hidden="true" className="material-symbols-outlined text-4xl">
-                    image
-                  </span>
-                </div>
-              )}
-              <span className="inline-block rounded border border-[#E5E5E9] bg-[#F7F7F5] px-2 py-0.5 font-mono text-xs font-semibold text-[#62626C]">
-                #PRD-{product.productId}
-              </span>
-              <p className="text-sm font-bold text-[#09080E]">{product.productInformation}</p>
-              {product.categoryName && (
-                <p className="text-xs text-[#62626C]">Danh mục: {product.categoryName}</p>
-              )}
-            </div>
-          </section>
+          <AuctionProductCard
+            className="lg:col-span-4"
+            product={product}
+            seller={{
+              sellerId: product.sellerId,
+              fullName: product.sellerName,
+              sellerVerificationStatus: product.sellerVerificationStatus,
+              reputation: product.sellerReputation,
+            }}
+          />
         )}
 
         {/* Bid History Table */}
@@ -410,7 +399,10 @@ export const SellerAuctionLive = ({ auctionId }) => {
             </div>
           ) : bids.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 px-6 py-14 text-center">
-              <span aria-hidden="true" className="material-symbols-outlined text-4xl text-[#9E9EA7]">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined text-4xl text-[#9E9EA7]"
+              >
                 history
               </span>
               <p className="text-sm font-semibold text-[#09080E]">Chưa có lượt đặt giá nào</p>
