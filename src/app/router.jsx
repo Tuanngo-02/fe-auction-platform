@@ -92,6 +92,26 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/seller/auctions').then(convert),
         },
         {
+          path: paths.sellerPortal.auctionNew.path,
+          lazy: () => import('./routes/seller/auction-new').then(convert),
+        },
+        {
+          path: paths.sellerPortal.auctionDetail.path,
+          lazy: () => import('./routes/seller/auction-detail').then(convert),
+        },
+        {
+          path: paths.sellerPortal.auctionEdit.path,
+          lazy: () => import('./routes/seller/auction-edit').then(convert),
+        },
+        {
+          path: paths.sellerPortal.auctionLive.path,
+          lazy: () => import('./routes/seller/auction-live').then(convert),
+        },
+        {
+          path: paths.sellerPortal.auctionResult.path,
+          lazy: () => import('./routes/seller/auction-result').then(convert),
+        },
+        {
           path: paths.sellerPortal.orders.path,
           lazy: () => import('./routes/seller/orders').then(convert),
         },
