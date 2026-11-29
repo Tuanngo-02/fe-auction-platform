@@ -79,9 +79,34 @@ export const paths = {
       path: 'auctions',
       getHref: () => '/seller/auctions',
     },
+    auctionNew: {
+      path: 'auctions/new',
+      getHref: (productId) =>
+        `/seller/auctions/new${productId ? `?productId=${encodeURIComponent(productId)}` : ''}`,
+    },
+    auctionDetail: {
+      path: 'auctions/:auctionId',
+      getHref: (auctionId) => `/seller/auctions/${auctionId}`,
+    },
+    auctionEdit: {
+      path: 'auctions/:auctionId/edit',
+      getHref: (auctionId) => `/seller/auctions/${auctionId}/edit`,
+    },
+    auctionLive: {
+      path: 'auctions/:auctionId/live',
+      getHref: (auctionId) => `/seller/auctions/${auctionId}/live`,
+    },
+    auctionResult: {
+      path: 'auctions/:auctionId/result',
+      getHref: (auctionId) => `/seller/auctions/${auctionId}/result`,
+    },
     orders: {
       path: 'orders',
       getHref: () => '/seller/orders',
+    },
+    order: {
+      path: 'orders/:orderId',
+      getHref: (orderId) => `/seller/orders/${orderId}`,
     },
     revenue: {
       path: 'revenue',
