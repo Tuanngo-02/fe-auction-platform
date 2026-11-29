@@ -12,6 +12,7 @@ import { DeleteProductDialog } from '@/features/seller-products/components/delet
 import {
   AiCheckBadge,
   ApprovalStatusBadge,
+  AuctionStatusBadge,
 } from '@/features/seller-products/components/product-status-badge';
 import {
   APPROVAL_STATUS_OPTIONS,
@@ -217,7 +218,12 @@ export const SellerProductList = () => {
             <p className="text-center text-xs text-[#62626C]">
               {getErrorMessage(productsQuery.error)}
             </p>
-            <Button type="button" variant="outline" size="sm" onClick={() => productsQuery.refetch()}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => productsQuery.refetch()}
+            >
               Thử lại
             </Button>
           </div>
@@ -262,6 +268,7 @@ export const SellerProductList = () => {
                     <th className="px-4 py-3">Danh mục &amp; Tình trạng</th>
                     <th className="px-4 py-3">Kiểm tra AI</th>
                     <th className="px-4 py-3">Trạng thái duyệt</th>
+                    <th className="px-4 py-3">Trạng thái phiên</th>
                     <th className="px-4 py-3">Ngày tạo</th>
                     <th className="px-5 py-3 text-right">Thao tác</th>
                   </tr>
@@ -277,10 +284,7 @@ export const SellerProductList = () => {
                         ? item.canEdit
                         : normalizedApprovalStatus !== 'APPROVED' && detailCanEdit === true;
                     return (
-                      <tr
-                        key={item.productId}
-                        className="transition-colors hover:bg-[#FAFAF9]"
-                      >
+                      <tr key={item.productId} className="transition-colors hover:bg-[#FAFAF9]">
                         <td className="max-w-[360px] px-4 py-3.5">
                           <div className="flex items-center gap-3.5">
                             {item.thumbnailUrl ? (
@@ -340,6 +344,23 @@ export const SellerProductList = () => {
                           <ApprovalStatusBadge status={item.approvalStatus} />
                         </td>
 
+                        <td className="px-4 py-3.5">
+                          {item.auctionStatus ? (
+                            <Link
+                              to={paths.sellerPortal.auctionDetail.getHref(item.auctionId)}
+                              title={`Xem phiên #AUC-${item.auctionId}`}
+                              className="inline-flex flex-col items-start gap-1"
+                            >
+                              <AuctionStatusBadge status={item.auctionStatus} />
+                              <span className="font-mono text-[11px] font-semibold text-[#62626C] hover:text-[#FE6807]">
+                                #AUC-{item.auctionId}
+                              </span>
+                            </Link>
+                          ) : (
+                            <span className="text-xs text-[#62626C]">Chưa gắn phiên</span>
+                          )}
+                        </td>
+
                         <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-[#62626C]">
                           {formatDateTime(item.createdAt)}
                         </td>
@@ -367,7 +388,10 @@ export const SellerProductList = () => {
                               onClick={() => setProductToDelete(item)}
                               className="inline-flex items-center gap-1 rounded-md border border-[#FCA5A5]/60 bg-[#FEF2F2] px-2.5 py-1.5 text-xs font-semibold text-[#B91C1C] transition-colors hover:bg-[#FEE2E2]"
                             >
-                              <span aria-hidden="true" className="material-symbols-outlined text-sm">
+                              <span
+                                aria-hidden="true"
+                                className="material-symbols-outlined text-sm"
+                              >
                                 delete
                               </span>
                               <span>Xóa</span>
@@ -388,8 +412,8 @@ export const SellerProductList = () => {
                 <span className="font-semibold text-[#09080E]">
                   {startIndex}–{endIndex}
                 </span>{' '}
-                trong tổng số{' '}
-                <span className="font-semibold text-[#09080E]">{totalElements}</span> sản phẩm
+                trong tổng số <span className="font-semibold text-[#09080E]">{totalElements}</span>{' '}
+                sản phẩm
               </p>
 
               <div className="flex items-center gap-1.5">
