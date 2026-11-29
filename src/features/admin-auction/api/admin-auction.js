@@ -38,6 +38,17 @@ const useOne = (name, path, params, config = {}) =>
   useQuery({ queryKey: [KEY, name, path, params], queryFn: () => getOne(path, params), ...config });
 
 // ---------- Queries
+/** Danh mục sản phẩm (dùng cho bộ lọc kiểm duyệt). */
+export const useAdminCategories = () =>
+  useQuery({
+    queryKey: [KEY, 'categories'],
+    queryFn: async () => {
+      const data = unwrap(await api.get('/categories'));
+      return Array.isArray(data) ? data : [];
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
 export const useAdminAuctionOverview = (config) => useOne('overview', '/overview', {}, config);
 
 export const useModerationProducts = (params) => useList('products', '/products', params);

@@ -8,21 +8,105 @@ import {
   useModerationProduct,
   useSupplementRequest,
 } from '@/features/admin-auction/api/admin-auction';
-import {
-  Card,
-  InfoRow,
-  QueryState,
-  StatusBadge,
-} from '@/features/admin-auction/components/admin-ui';
+import { QueryState, StatusBadge } from '@/features/admin-auction/components/admin-ui';
 import { ReasonDialog } from '@/features/admin-auction/components/reason-dialog';
+import {
+  DecisionPanel,
+  FieldTile,
+  FormattedText,
+  MoneyTile,
+  Pill,
+  SectionCard,
+  SellerProfileCard,
+} from '@/features/admin-auction/components/review-ui';
 import {
   ACTION_LABELS,
   AI_STATUS,
   AUCTION_STATUS,
   PRODUCT_STATUS,
 } from '@/features/admin-auction/utils/admin-auction-meta';
+import {
+  AUCTION_TYPE_LABELS,
+  depositOf,
+  originAndYear,
+  percentOf,
+  toNumber,
+} from '@/features/admin-auction/utils/review-utils';
 import { cn } from '@/utils/cn';
 import { formatDateTime } from '@/utils/format';
+
+const ProposedAuction = ({ auction }) => {
+  if (!auction) {
+    return (
+      <SectionCard icon="payments" title="Cấu trúc tài chính đề xuất phiên đấu giá">
+        <p className="text-sm text-[#62626C]">
+          Người bán chưa đề xuất cấu hình phiên đấu giá cho sản phẩm này.
+        </p>
+      </SectionCard>
+    );
+  }
+  const start = toNumber(auction.startingPrice);
+  const reserve = toNumber(auction.reservePrice);
+  const incrementPct = percentOf(auction.bidIncrement, start);
+  return (
+    <SectionCard
+      icon="payments"
+      title="Cấu trúc tài chính đề xuất phiên đấu giá"
+      badge={
+        <Pill>
+          Hình thức: {AUCTION_TYPE_LABELS[auction.auctionType] || auction.auctionType || '—'}
+        </Pill>
+      }
+    >
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <MoneyTile label="Giá khởi điểm (Start)" value={start}>
+          Mức giá mở phiên
+        </MoneyTile>
+        <MoneyTile
+          label="Giá bảo lưu (Reserve)"
+          icon="lock"
+          value={reserve}
+          highlight
+          valueClassName="text-[#AD4300]"
+        >
+          {reserve ? 'Bí mật với Bidder' : 'Không đặt giá bảo lưu'}
+        </MoneyTile>
+        <MoneyTile label="Bước giá tối thiểu" value={toNumber(auction.bidIncrement)}>
+          {incrementPct !== null ? `${incrementPct}% giá mở` : '—'}
+        </MoneyTile>
+        <MoneyTile label="Tiền cọc tham gia" value={depositOf(start)}>
+          <span className="font-semibold text-[#16A34A]">10% giá khởi điểm</span>
+        </MoneyTile>
+      </div>
+      <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-[#FAFAF8] p-3 text-sm sm:grid-cols-2">
+        <p>
+          <span className="text-[#62626C]">Thời lượng phiên: </span>
+          <strong>{auction.durationHours ? `${auction.durationHours} giờ` : '—'}</strong>
+        </p>
+        <p>
+          <span className="text-[#62626C]">Thời điểm mở phiên: </span>
+          <strong>
+            {auction.startMode === 'AFTER_APPROVAL'
+              ? 'Ngay sau khi duyệt'
+              : formatDateTime(auction.startAt)}
+          </strong>
+        </p>
+        {auction.source === 'AUCTION' && auction.auctionId && (
+          <p className="sm:col-span-2">
+            <span className="text-[#62626C]">Phiên liên kết: </span>
+            <Link
+              to={paths.adminPortal.auctionAuction.getHref(auction.auctionId)}
+              className="font-semibold text-[#FE6807]"
+            >
+              #AUC-{auction.auctionId}
+            </Link>{' '}
+            <StatusBadge map={AUCTION_STATUS} value={auction.status} />
+          </p>
+        )}
+      </div>
+    </SectionCard>
+  );
+};
 
 export const ProductModerationDetail = ({ productId }) => {
   const query = useModerationProduct(productId);
@@ -34,11 +118,9 @@ export const ProductModerationDetail = ({ productId }) => {
   const p = query.data;
   const isPending = p?.approvalStatus === 'PENDING';
   const aiPassed = p?.aiCheckStatus === 'PASSED';
-  const canSupplement = ['PENDING', 'REJECTED'].includes(p?.approvalStatus);
   const images = p?.images || [];
   const current = images[activeImage] || images[0];
-
-  const closeDialog = () => setDialog(null);
+  const suspicious = images.filter((i) => i.isAiGenerated).length;
 
   return (
     <QueryState query={query}>
@@ -54,92 +136,65 @@ export const ProductModerationDetail = ({ productId }) => {
             <span className="text-[#09080E]">#PRD-{p.productId}</span>
           </nav>
 
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E9] pb-6 lg:flex-row lg:items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-bold text-[#09080E]">
-                  Chi tiết & xét duyệt sản phẩm #PRD-{p.productId}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              <section className="rounded-2xl border border-[#E5E5E9] bg-white p-5 shadow-[0_1px_2px_rgba(9,8,14,0.04)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FE6807]">
+                    Hồ sơ thẩm định mã #PRD-{p.productId}
+                  </p>
+                  <StatusBadge map={PRODUCT_STATUS} value={p.approvalStatus} />
+                </div>
+                <h1 className="mt-2 text-2xl font-bold leading-tight text-[#09080E]">
+                  {p.productName || `Sản phẩm #PRD-${p.productId}`}
                 </h1>
-                <StatusBadge map={PRODUCT_STATUS} value={p.approvalStatus} />
-              </div>
-              <p className="mt-1 text-sm text-[#62626C]">Gửi lúc {formatDateTime(p.createdAt)}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {canSupplement && (
-                <Button variant="outline" onClick={() => setDialog('supplement')}>
-                  Yêu cầu bổ sung
-                </Button>
-              )}
-              {isPending && (
-                <>
-                  <Button
-                    variant="outline"
-                    className="border-[#B91C1C] text-[#B91C1C]"
-                    disabled={!aiPassed}
-                    onClick={() => setDialog('reject')}
-                  >
-                    Từ chối
-                  </Button>
-                  <Button disabled={!aiPassed} onClick={() => setDialog('approve')}>
-                    Duyệt sản phẩm
-                  </Button>
-                </>
-              )}
-            </div>
-          </div>
-
-          {isPending && !aiPassed && (
-            <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-sm text-[#854D0E]">
-              Ảnh sản phẩm chưa đạt kiểm tra AI nên chưa thể ra quyết định duyệt/từ chối.
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
-              <Card title="Hình ảnh sản phẩm">
-                {current ? (
-                  <div className="space-y-3">
-                    <div className="relative overflow-hidden rounded-xl border border-[#E5E5E9] bg-[#F7F7F5]">
-                      <img
-                        src={current.imageUrl}
-                        alt={`Ảnh sản phẩm ${p.productId}`}
-                        className="mx-auto max-h-[380px] object-contain"
-                      />
-                      {current.isAiGenerated && (
-                        <span className="absolute left-3 top-3 rounded-full bg-[#B91C1C] px-2.5 py-1 text-[11px] font-bold text-white">
-                          Nghi ảnh tạo bởi AI
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {images.map((img, idx) => (
-                        <button
-                          key={img.imageId}
-                          type="button"
-                          onClick={() => setActiveImage(idx)}
-                          className={cn(
-                            'h-16 w-16 overflow-hidden rounded-lg border-2',
-                            idx === activeImage ? 'border-[#FE6807]' : 'border-transparent',
-                            img.isAiGenerated && 'ring-2 ring-[#B91C1C]',
-                          )}
-                        >
-                          <img src={img.imageUrl} alt="" className="h-full w-full object-cover" />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#62626C]">Sản phẩm chưa có ảnh.</p>
-                )}
-              </Card>
-              <Card title="Thông tin sản phẩm">
-                <p className="whitespace-pre-line text-sm leading-6 text-[#09080E]">
-                  {p.productInformation}
+                <p className="mt-1 text-xs text-[#62626C]">
+                  Gửi thẩm định lúc {formatDateTime(p.createdAt)}
                 </p>
-              </Card>
-              <Card
+
+                <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 rounded-xl border border-[#F1F1EF] bg-[#FAFAF8] p-4 sm:grid-cols-2">
+                  <FieldTile label="Danh mục giám định">{p.categoryName}</FieldTile>
+                  <FieldTile
+                    label="Tình trạng bảo tồn"
+                    icon="check_circle"
+                    valueClassName="text-[#16A34A]"
+                  >
+                    {p.conditionLabel
+                      ? `${p.conditionLabel}${p.conditionDescription ? ` (${p.conditionDescription})` : ''}`
+                      : p.condition}
+                  </FieldTile>
+                  <FieldTile label="Xuất xứ & niên đại">
+                    {originAndYear(p.origin, p.manufactureYear)}
+                  </FieldTile>
+                  <FieldTile label="Thương hiệu / Nghệ nhân">{p.brand}</FieldTile>
+                  <FieldTile label="Hình ảnh thực tế">
+                    {images.length} ảnh{suspicious ? ` · ${suspicious} ảnh nghi tạo bởi AI` : ''}
+                  </FieldTile>
+                  <FieldTile label="Kiểm tra AI">
+                    <StatusBadge map={AI_STATUS} value={p.aiCheckStatus} />
+                  </FieldTile>
+                </div>
+
+                <div className="mt-6">
+                  <h2 className="flex items-center gap-2 border-b border-[#F1F1EF] pb-2 text-sm font-bold text-[#09080E]">
+                    <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                      notes
+                    </span>
+                    Mô tả chi tiết từ Người bán
+                  </h2>
+                  <FormattedText
+                    text={p.description || p.productInformation}
+                    className="mt-3 text-sm leading-6 text-[#3A3A44]"
+                  />
+                </div>
+              </section>
+
+              <ProposedAuction auction={p.proposedAuction} />
+
+              <SectionCard
+                icon="history"
                 title="Lịch sử kiểm duyệt"
-                actions={
+                badge={
                   <Link
                     to={paths.adminPortal.moderationHistory.getHref()}
                     className="text-xs font-semibold text-[#FE6807]"
@@ -167,28 +222,110 @@ export const ProductModerationDetail = ({ productId }) => {
                     ))}
                   </ul>
                 )}
-              </Card>
+              </SectionCard>
             </div>
 
-            <aside className="space-y-6">
-              <Card title="Kết quả kiểm tra AI">
-                <StatusBadge map={AI_STATUS} value={p.aiCheckStatus} />
-                <p className="mt-2 text-xs text-[#62626C]">
-                  {images.filter((i) => i.isAiGenerated).length} / {images.length} ảnh bị nghi ngờ.
-                </p>
-              </Card>
-              <Card title="Thông tin chung">
-                <InfoRow label="Danh mục">{p.categoryName || '—'}</InfoRow>
-                <InfoRow label="Tình trạng">{p.condition || '—'}</InfoRow>
-                <InfoRow label="Người bán">{p.seller?.fullName || '—'}</InfoRow>
-                <InfoRow label="Email">{p.seller?.email || '—'}</InfoRow>
-                <InfoRow label="Uy tín">{p.seller?.reputation ?? '—'}</InfoRow>
-              </Card>
-              <Card title="Phiên liên kết">
-                {(p.linkedAuctions || []).length === 0 ? (
-                  <p className="text-sm text-[#62626C]">Chưa gắn phiên đấu giá.</p>
+            <aside className="space-y-6 lg:col-span-5">
+              <SectionCard
+                icon="photo_library"
+                title="Hình ảnh hiện vật"
+                badge={<StatusBadge map={AI_STATUS} value={p.aiCheckStatus} />}
+              >
+                {current ? (
+                  <div className="space-y-3">
+                    <div className="relative overflow-hidden rounded-xl border border-[#E5E5E9] bg-[#F7F7F5]">
+                      <img
+                        src={current.imageUrl}
+                        alt={`Ảnh sản phẩm ${p.productId}`}
+                        className="mx-auto max-h-[320px] object-contain"
+                      />
+                      {current.isAiGenerated && (
+                        <span className="absolute left-3 top-3 rounded-full bg-[#B91C1C] px-2.5 py-1 text-[11px] font-bold text-white">
+                          Nghi ảnh tạo bởi AI
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {images.map((img, idx) => (
+                        <button
+                          key={img.imageId}
+                          type="button"
+                          aria-label={`Xem ảnh ${idx + 1}`}
+                          onClick={() => setActiveImage(idx)}
+                          className={cn(
+                            'h-14 w-14 overflow-hidden rounded-lg border-2',
+                            idx === activeImage ? 'border-[#FE6807]' : 'border-transparent',
+                            img.isAiGenerated && 'ring-2 ring-[#B91C1C]',
+                          )}
+                        >
+                          <img src={img.imageUrl} alt="" className="h-full w-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 ) : (
-                  p.linkedAuctions.map((a) => (
+                  <p className="text-sm text-[#62626C]">Sản phẩm chưa có ảnh.</p>
+                )}
+              </SectionCard>
+
+              <SellerProfileCard seller={p.seller} />
+
+              {isPending ? (
+                <DecisionPanel
+                  title="Quyết định thẩm định sản phẩm"
+                  confirmText="Tôi đã đối chiếu hình ảnh, thông tin hiện vật và cấu trúc tài chính đề xuất của người bán."
+                  approveLabel="Phê duyệt sản phẩm"
+                  supplementLabel="Yêu cầu bổ sung hồ sơ"
+                  rejectLabel="Từ chối sản phẩm"
+                  approveDisabledReason={
+                    aiPassed ? null : 'Ảnh sản phẩm chưa đạt kiểm tra AI nên chưa thể phê duyệt.'
+                  }
+                  isLoading={moderate.isPending || supplement.isPending}
+                  onApprove={(note) =>
+                    moderate.mutate({
+                      productId: p.productId,
+                      decision: 'APPROVE',
+                      reason: note || undefined,
+                    })
+                  }
+                  onSupplement={(note) =>
+                    supplement.mutate({
+                      targetType: 'PRODUCT',
+                      targetId: p.productId,
+                      content: note,
+                    })
+                  }
+                  onReject={(note) =>
+                    moderate.mutate({ productId: p.productId, decision: 'REJECT', reason: note })
+                  }
+                  footnote={
+                    p.proposedAuction?.source === 'AUTO'
+                      ? 'Khi phê duyệt, phiên tự động của người bán chuyển sang Chờ duyệt phiên.'
+                      : null
+                  }
+                />
+              ) : (
+                <SectionCard icon="gavel" title="Kết quả thẩm định">
+                  <p className="text-sm text-[#62626C]">
+                    Sản phẩm đang ở trạng thái{' '}
+                    <StatusBadge map={PRODUCT_STATUS} value={p.approvalStatus} />, không cần ra
+                    quyết định.
+                  </p>
+                  {p.approvalStatus === 'REJECTED' && (
+                    <Button
+                      variant="outline"
+                      className="mt-3 w-full"
+                      onClick={() => setDialog('supplement')}
+                    >
+                      Yêu cầu bổ sung hồ sơ
+                    </Button>
+                  )}
+                </SectionCard>
+              )}
+
+              {(p.linkedAuctions || []).length > 0 && (
+                <SectionCard icon="link" title="Phiên liên kết">
+                  {p.linkedAuctions.map((a) => (
                     <Link
                       key={a.auctionId}
                       to={paths.adminPortal.auctionAuction.getHref(a.auctionId)}
@@ -197,51 +334,16 @@ export const ProductModerationDetail = ({ productId }) => {
                       <span className="font-semibold text-[#FE6807]">#AUC-{a.auctionId}</span>
                       <StatusBadge map={AUCTION_STATUS} value={a.status} />
                     </Link>
-                  ))
-                )}
-              </Card>
+                  ))}
+                </SectionCard>
+              )}
             </aside>
           </div>
 
           <ReasonDialog
-            key={`approve-${dialog === 'approve'}`}
-            isOpen={dialog === 'approve'}
-            onClose={closeDialog}
-            title="Duyệt sản phẩm"
-            description="Sản phẩm sẽ được phép đưa lên phiên đấu giá. Có thể ghi chú thêm (không bắt buộc)."
-            confirmText="Duyệt sản phẩm"
-            variant="primary"
-            icon="check_circle"
-            label="Ghi chú"
-            reasonOptional
-            isLoading={moderate.isPending}
-            onSubmit={({ reason }) =>
-              moderate.mutate(
-                { productId: p.productId, decision: 'APPROVE', reason },
-                { onSuccess: closeDialog },
-              )
-            }
-          />
-          <ReasonDialog
-            key={`reject-${dialog === 'reject'}`}
-            isOpen={dialog === 'reject'}
-            onClose={closeDialog}
-            title="Từ chối sản phẩm"
-            description="Người bán sẽ nhận được thông báo kèm lý do từ chối."
-            confirmText="Từ chối"
-            label="Lý do từ chối"
-            isLoading={moderate.isPending}
-            onSubmit={({ reason }) =>
-              moderate.mutate(
-                { productId: p.productId, decision: 'REJECT', reason },
-                { onSuccess: closeDialog },
-              )
-            }
-          />
-          <ReasonDialog
             key={`supplement-${dialog === 'supplement'}`}
             isOpen={dialog === 'supplement'}
-            onClose={closeDialog}
+            onClose={() => setDialog(null)}
             title="Yêu cầu bổ sung hồ sơ"
             description="Sản phẩm chuyển sang trạng thái Chờ bổ sung; người bán nhận thông báo với nội dung bên dưới."
             confirmText="Gửi yêu cầu"
@@ -252,7 +354,7 @@ export const ProductModerationDetail = ({ productId }) => {
             onSubmit={({ reason }) =>
               supplement.mutate(
                 { targetType: 'PRODUCT', targetId: p.productId, content: reason },
-                { onSuccess: closeDialog },
+                { onSuccess: () => setDialog(null) },
               )
             }
           />

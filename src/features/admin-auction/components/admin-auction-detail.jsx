@@ -1,19 +1,27 @@
 import { Link } from 'react-router';
 
 import { paths } from '@/config/paths';
-import { useAdminAuction } from '@/features/admin-auction/api/admin-auction';
 import {
-  Card,
-  InfoRow,
-  QueryState,
-  StatusBadge,
-} from '@/features/admin-auction/components/admin-ui';
+  useAdminAuction,
+  useModerateAuction,
+  useSupplementRequest,
+} from '@/features/admin-auction/api/admin-auction';
+import { QueryState, StatusBadge } from '@/features/admin-auction/components/admin-ui';
 import { AuctionActions } from '@/features/admin-auction/components/auction-actions';
 import {
-  ACTION_LABELS,
-  AUCTION_STATUS,
-  PRODUCT_STATUS,
-} from '@/features/admin-auction/utils/admin-auction-meta';
+  DecisionPanel,
+  MoneyTile,
+  Pill,
+  SectionCard,
+  SellerProfileCard,
+} from '@/features/admin-auction/components/review-ui';
+import { ACTION_LABELS, AUCTION_STATUS } from '@/features/admin-auction/utils/admin-auction-meta';
+import {
+  AUCTION_TYPE_LABELS,
+  depositOf,
+  percentOf,
+  toNumber,
+} from '@/features/admin-auction/utils/review-utils';
 import { formatCurrency, formatDateTime } from '@/utils/format';
 
 export const BidTable = ({ bids = [] }) =>
@@ -51,9 +59,36 @@ export const BidTable = ({ bids = [] }) =>
     </div>
   );
 
+const formatTime = (iso) => {
+  if (!iso) return { time: '—', date: '' };
+  const d = new Date(iso);
+  const opts = { timeZone: 'Asia/Ho_Chi_Minh' };
+  return {
+    time: d.toLocaleTimeString('vi-VN', { ...opts, hour: '2-digit', minute: '2-digit' }),
+    date: d.toLocaleDateString('vi-VN', {
+      ...opts,
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }),
+  };
+};
+
 export const AdminAuctionDetail = ({ auctionId }) => {
   const query = useAdminAuction(auctionId);
+  const moderate = useModerateAuction();
+  const supplement = useSupplementRequest();
   const a = query.data;
+
+  const product = a?.product || {};
+  const start = toNumber(a?.startingPrice);
+  const reserve = toNumber(a?.reservePrice);
+  const increment = toNumber(a?.bidIncrement);
+  const reserveValid = reserve === null || reserve >= start;
+  const startTime = formatTime(a?.startAt);
+  const endTime = formatTime(a?.endAt);
+  const productApproved = product.approvalStatus === 'APPROVED';
+  const meta = [product.brand, product.manufactureYear, product.origin].filter(Boolean).join(' • ');
 
   return (
     <QueryState query={query}>
@@ -68,13 +103,13 @@ export const AdminAuctionDetail = ({ auctionId }) => {
             </span>
             <span className="text-[#09080E]">#AUC-{a.auctionId}</span>
           </nav>
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E9] pb-6 lg:flex-row lg:items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-bold">Chi tiết phiên #AUC-{a.auctionId}</h1>
-                <StatusBadge map={AUCTION_STATUS} value={a.status} />
-              </div>
-              <p className="mt-1 text-sm text-[#62626C]">{a.product?.productInformation}</p>
+          <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E9] pb-5 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-2xl font-bold">
+                {a.status === 'PENDING_REVIEW' ? 'Xét duyệt phiên' : 'Chi tiết phiên'} #AUC-
+                {a.auctionId}
+              </h1>
+              <StatusBadge map={AUCTION_STATUS} value={a.status} />
             </div>
             <div className="flex flex-wrap gap-2">
               {['ACTIVE', 'PAUSED'].includes(a.status) && (
@@ -96,37 +131,183 @@ export const AdminAuctionDetail = ({ auctionId }) => {
             </div>
           </div>
 
-          <Card title="Thao tác quản trị">
-            {a.status === 'PENDING_REVIEW' && a.product?.approvalStatus !== 'APPROVED' && (
-              <p className="mb-3 text-sm text-[#854D0E]">
-                Sản phẩm của phiên chưa được duyệt nên chưa thể duyệt phiên.
-              </p>
-            )}
-            <AuctionActions auction={a} />
-          </Card>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
-              <Card title="Cấu hình giá & thời gian">
-                <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-                  <div>
-                    <InfoRow label="Giá khởi điểm">{formatCurrency(a.startingPrice)}</InfoRow>
-                    <InfoRow label="Giá dự trữ">
-                      {a.reservePrice ? formatCurrency(a.reservePrice) : '—'}
-                    </InfoRow>
-                    <InfoRow label="Bước giá">{formatCurrency(a.bidIncrement)}</InfoRow>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-8">
+              <SectionCard
+                icon="inventory_2"
+                title="Hiện vật được đấu giá"
+                badge={
+                  <span className="text-xs text-[#62626C]">
+                    Mã hiện vật: #PRD-{product.productId}
+                  </span>
+                }
+              >
+                <div className="flex flex-col gap-4 sm:flex-row">
+                  <div className="h-36 w-full shrink-0 overflow-hidden rounded-xl border border-[#E5E5E9] bg-[#F7F7F5] sm:w-44">
+                    {product.images?.[0] ? (
+                      <img
+                        src={product.images[0].imageUrl}
+                        alt={product.productName || ''}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-full items-center justify-center text-xs text-[#9E9EA7]">
+                        Chưa có ảnh
+                      </span>
+                    )}
                   </div>
-                  <div>
-                    <InfoRow label="Bắt đầu">{formatDateTime(a.startAt)}</InfoRow>
-                    <InfoRow label="Kết thúc">{formatDateTime(a.endAt)}</InfoRow>
-                    <InfoRow label="Giá hiện tại">{formatCurrency(a.currentPrice)}</InfoRow>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <p className="text-lg font-bold text-[#09080E]">
+                      {product.productName || `Sản phẩm #PRD-${product.productId}`}
+                    </p>
+                    <p className="text-xs text-[#62626C]">
+                      SKU: #PRD-{product.productId}
+                      {meta && ` • ${meta}`}
+                      {product.categoryName && ` • ${product.categoryName}`}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Pill
+                        tone={productApproved ? 'green' : 'amber'}
+                        icon={productApproved ? 'check_circle' : 'pending'}
+                      >
+                        {productApproved
+                          ? 'Sản phẩm đã được duyệt thẩm định'
+                          : 'Sản phẩm chưa được duyệt thẩm định'}
+                      </Pill>
+                      <Pill
+                        tone={product.aiCheckStatus === 'PASSED' ? 'green' : 'red'}
+                        icon="smart_toy"
+                      >
+                        {product.aiCheckStatus === 'PASSED'
+                          ? 'AI Vision: ảnh hợp lệ · Không can thiệp ảnh'
+                          : 'AI Vision: ảnh chưa đạt kiểm tra'}
+                      </Pill>
+                      {product.conditionLabel && <Pill>{product.conditionLabel}</Pill>}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                      <span className="text-[#62626C]">
+                        {product.images?.length || 0} ảnh thực tế
+                      </span>
+                      <Link
+                        to={paths.adminPortal.auctionProduct.getHref(product.productId)}
+                        className="inline-flex items-center gap-1 font-semibold text-[#FE6807]"
+                      >
+                        Xem hồ sơ thẩm định
+                        <span aria-hidden="true" className="material-symbols-outlined text-sm">
+                          open_in_new
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
-                <p className="mt-3 text-xs text-[#62626C]">
-                  {a.bidCount} lượt đặt giá hợp lệ · {a.bidderCount} người tham gia
+              </SectionCard>
+
+              <SectionCard
+                icon="payments"
+                title="Cấu hình thông số tài chính & Bước giá"
+                badge={
+                  <Pill tone="orange">{AUCTION_TYPE_LABELS[a.auctionType] || a.auctionType}</Pill>
+                }
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <MoneyTile label="Giá khởi điểm (Starting Bid)" icon="sell" value={start}>
+                    Mức giá thấp nhất có thể đặt
+                  </MoneyTile>
+                  <MoneyTile
+                    label="Giá bảo lưu (Reserve Price)"
+                    icon="lock"
+                    value={reserve}
+                    badge={
+                      reserve !== null && (
+                        <Pill tone={reserveValid ? 'green' : 'red'}>
+                          {reserveValid ? '✓ Hợp lệ (Reserve ≥ Start)' : '✕ Reserve < Start'}
+                        </Pill>
+                      )
+                    }
+                  >
+                    {reserve !== null
+                      ? `${reserve - start >= 0 ? '+' : ''}${formatCurrency(reserve - start)} so với giá khởi điểm`
+                      : 'Không đặt giá bảo lưu'}
+                  </MoneyTile>
+                  <MoneyTile
+                    label="Bước giá tối thiểu (Bid Increment)"
+                    icon="trending_up"
+                    value={increment}
+                    valueClassName="text-[#FE6807]"
+                  >
+                    Tỷ lệ {percentOf(increment, start) ?? '—'}% giá khởi điểm
+                  </MoneyTile>
+                  <MoneyTile
+                    label="Tiền đặt cọc (Escrow Deposit)"
+                    icon="account_balance"
+                    value={depositOf(start)}
+                  >
+                    Khóa tự động 10% giá khởi điểm khi bidder tham gia
+                  </MoneyTile>
+                </div>
+                {reserve !== null && (
+                  <p className="mt-4 flex items-start gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#854D0E]">
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">
+                      info
+                    </span>
+                    <span>
+                      <strong>Ghi chú bảo mật:</strong> Giá bảo lưu ({formatCurrency(reserve)}) được
+                      ẩn với người tham gia đấu giá trong suốt thời gian diễn ra phiên. Phiên chỉ
+                      chốt thành công khi giá cao nhất ≥ giá bảo lưu.
+                    </span>
+                  </p>
+                )}
+              </SectionCard>
+
+              <SectionCard
+                icon="schedule"
+                title="Lịch trình & Cơ chế kiểm soát phiên"
+                badge={<span className="text-xs text-[#62626C]">Múi giờ: GMT+7 (Hà Nội)</span>}
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {[
+                    {
+                      icon: 'event',
+                      label: 'Thời điểm mở sàn',
+                      t: startTime,
+                      hint: 'Tự động kích hoạt khi tới giờ',
+                    },
+                    {
+                      icon: 'event_busy',
+                      label: 'Thời điểm kết thúc dự kiến',
+                      t: endTime,
+                      hint: `Thời lượng: ${a.durationHours ?? '—'} giờ mở bid`,
+                    },
+                  ].map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-start gap-3 rounded-xl border border-[#E5E5E9] p-4"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF1E8] text-[#FE6807]">
+                        <span aria-hidden="true" className="material-symbols-outlined">
+                          {row.icon}
+                        </span>
+                      </span>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#62626C]">
+                          {row.label}
+                        </p>
+                        <p className="text-lg font-bold text-[#09080E]">
+                          {row.t.time} • {row.t.date}
+                        </p>
+                        <p className="text-xs text-[#62626C]">{row.hint}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs italic text-[#62626C]">
+                  * Hệ thống tự kích hoạt phiên lúc {startTime.time} {startTime.date} theo giờ máy
+                  chủ; không mở sớm hơn dù phiên đã được phê duyệt. Hiện có {a.bidCount ?? 0} lượt
+                  đặt giá hợp lệ từ {a.bidderCount ?? 0} người tham gia.
                 </p>
-              </Card>
-              <Card title="Lịch sử xét duyệt & can thiệp">
+              </SectionCard>
+
+              <SectionCard icon="history" title="Lịch sử xét duyệt & can thiệp">
                 {(a.moderationHistory || []).length === 0 ? (
                   <p className="text-sm text-[#62626C]">Chưa có thao tác nào.</p>
                 ) : (
@@ -149,38 +330,58 @@ export const AdminAuctionDetail = ({ auctionId }) => {
                     ))}
                   </ul>
                 )}
-              </Card>
-              <Card title="10 lượt đặt giá gần nhất">
-                <BidTable bids={a.recentBids} />
-              </Card>
+              </SectionCard>
+
+              {(a.recentBids || []).length > 0 && (
+                <SectionCard icon="format_list_numbered" title="10 lượt đặt giá gần nhất">
+                  <BidTable bids={a.recentBids} />
+                </SectionCard>
+              )}
             </div>
-            <aside className="space-y-6">
-              <Card title="Sản phẩm">
-                {a.product?.images?.[0] && (
-                  <img
-                    src={a.product.images[0].imageUrl}
-                    alt=""
-                    className="mb-3 w-full rounded-xl border border-[#E5E5E9] object-cover"
-                  />
-                )}
-                <InfoRow label="Mã">
-                  <Link
-                    to={paths.adminPortal.auctionProduct.getHref(a.product?.productId)}
-                    className="text-[#FE6807]"
-                  >
-                    #PRD-{a.product?.productId}
-                  </Link>
-                </InfoRow>
-                <InfoRow label="Danh mục">{a.product?.categoryName || '—'}</InfoRow>
-                <InfoRow label="Kiểm duyệt">
-                  <StatusBadge map={PRODUCT_STATUS} value={a.product?.approvalStatus} />
-                </InfoRow>
-                <InfoRow label="Người bán">{a.seller?.fullName || '—'}</InfoRow>
-              </Card>
-              <Card title="Cảnh báo bất thường">
-                {(a.fraudAlerts || []).length === 0 ? (
-                  <p className="text-sm text-[#62626C]">Không có cảnh báo.</p>
-                ) : (
+
+            <aside className="space-y-6 lg:col-span-4">
+              <SellerProfileCard seller={a.seller} />
+
+              {a.status === 'PENDING_REVIEW' ? (
+                <DecisionPanel
+                  title="Quyết định xét duyệt phiên đấu giá"
+                  confirmText="Tôi đã thẩm tra các thông số giá khởi điểm, bước giá, tiền cọc và lịch trình mở sàn."
+                  approveLabel="Phê duyệt phiên đấu giá"
+                  supplementLabel="Yêu cầu chỉnh sửa thông số"
+                  rejectLabel="Từ chối mở phiên"
+                  approveDisabledReason={
+                    productApproved
+                      ? null
+                      : 'Sản phẩm của phiên chưa được duyệt nên chưa thể duyệt phiên.'
+                  }
+                  isLoading={moderate.isPending || supplement.isPending}
+                  onApprove={(note) =>
+                    moderate.mutate({
+                      auctionId: a.auctionId,
+                      decision: 'APPROVE',
+                      reason: note || undefined,
+                    })
+                  }
+                  onSupplement={(note) =>
+                    supplement.mutate({
+                      targetType: 'AUCTION',
+                      targetId: a.auctionId,
+                      content: note,
+                    })
+                  }
+                  onReject={(note) =>
+                    moderate.mutate({ auctionId: a.auctionId, decision: 'REJECT', reason: note })
+                  }
+                  footnote="Quyết định phê duyệt sẽ được thông báo tới Người bán và ghi vào lịch sử xét duyệt."
+                />
+              ) : (
+                <SectionCard icon="admin_panel_settings" title="Thao tác quản trị">
+                  <AuctionActions auction={a} />
+                </SectionCard>
+              )}
+
+              {(a.fraudAlerts || []).length > 0 && (
+                <SectionCard icon="warning" title="Cảnh báo bất thường">
                   <ul className="space-y-2">
                     {a.fraudAlerts.map((f) => (
                       <li
@@ -193,8 +394,8 @@ export const AdminAuctionDetail = ({ auctionId }) => {
                       </li>
                     ))}
                   </ul>
-                )}
-              </Card>
+                </SectionCard>
+              )}
             </aside>
           </div>
         </div>
