@@ -1,22 +1,18 @@
-import { useNavigate } from 'react-router';
+import { Navigate, useLocation, useSearchParams } from 'react-router';
 
 import { paths } from '@/config/paths';
-import { AdminLoginForm } from '@/features/admin-auth/components/admin-login-form';
 
-import { AdminAuthShell } from './auth-shell';
-
+/**
+ * Hệ thống chỉ dùng một trang đăng nhập (/auth/login) cho mọi tài khoản.
+ * Giữ đường dẫn /admin/login cho link cũ: chuyển thẳng sang trang đăng nhập chung,
+ * sau khi đăng nhập tài khoản quản trị được đưa về Cổng quản trị theo role.
+ */
 const AdminLoginRoute = () => {
-  const navigate = useNavigate();
-  return (
-    <AdminAuthShell
-      title="Đăng nhập quản trị"
-      subtitle="Chỉ dành cho tài khoản quản trị viên đã được kích hoạt."
-    >
-      <AdminLoginForm
-        onSuccess={() => navigate(paths.adminPortal.root.getHref(), { replace: true })}
-      />
-    </AdminAuthShell>
-  );
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const from = location.state?.from?.pathname;
+  const redirectTo = searchParams.get('redirectTo') || from || paths.adminPortal.root.getHref();
+  return <Navigate to={paths.auth.login.getHref(redirectTo)} replace />;
 };
 
 export default AdminLoginRoute;
