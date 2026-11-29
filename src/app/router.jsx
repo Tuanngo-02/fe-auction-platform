@@ -62,6 +62,45 @@ export const createAppRouter = () =>
         },
       ],
     },
+    // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
+    {
+      path: paths.sellerPortal.root.path,
+      lazy: () => import('./routes/seller/root').then(convert),
+      children: [
+        {
+          index: true,
+          lazy: () => import('./routes/seller/overview').then(convert),
+        },
+        {
+          path: paths.sellerPortal.products.path,
+          lazy: () => import('./routes/seller/products').then(convert),
+        },
+        {
+          path: paths.sellerPortal.productNew.path,
+          lazy: () => import('./routes/seller/product-new').then(convert),
+        },
+        {
+          path: paths.sellerPortal.productDetail.path,
+          lazy: () => import('./routes/seller/product-detail').then(convert),
+        },
+        {
+          path: paths.sellerPortal.productEdit.path,
+          lazy: () => import('./routes/seller/product-edit').then(convert),
+        },
+        {
+          path: paths.sellerPortal.auctions.path,
+          lazy: () => import('./routes/seller/auctions').then(convert),
+        },
+        {
+          path: paths.sellerPortal.orders.path,
+          lazy: () => import('./routes/seller/orders').then(convert),
+        },
+        {
+          path: paths.sellerPortal.revenue.path,
+          lazy: () => import('./routes/seller/revenue').then(convert),
+        },
+      ],
+    },
     {
       path: '*',
       lazy: () => import('./routes/not-found').then(convert),
