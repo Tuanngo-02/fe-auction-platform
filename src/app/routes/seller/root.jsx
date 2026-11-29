@@ -3,6 +3,7 @@ import { Link, Outlet } from 'react-router';
 import { SellerLayout } from '@/components/layouts/seller-layout';
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
+import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { ProtectedRoute, useUser } from '@/lib/auth';
 import { Authorization, ROLES, useAuthorization } from '@/lib/authorization';
 
@@ -54,7 +55,9 @@ const SellerPortalRoot = () => {
   return (
     <ProtectedRoute>
       <SellerRoleGuard>
-        <SellerLayout>
+        <SellerLayout
+          headerActions={<NotificationBell viewAllHref={paths.sellerPortal.notifications.getHref()} />}
+        >
           <Outlet />
         </SellerLayout>
       </SellerRoleGuard>

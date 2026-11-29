@@ -60,6 +60,10 @@ export const createAppRouter = () =>
           path: paths.app.sellerHome.path,
           lazy: () => import('./routes/app/seller').then(convert),
         },
+        {
+          path: paths.app.notifications.path,
+          lazy: () => import('./routes/app/notifications').then(convert),
+        },
       ],
     },
     // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
@@ -122,6 +126,10 @@ export const createAppRouter = () =>
         {
           path: paths.sellerPortal.revenue.path,
           lazy: () => import('./routes/seller/revenue').then(convert),
+        },
+        {
+          path: paths.sellerPortal.notifications.path,
+          lazy: () => import('./routes/seller/notifications').then(convert),
         },
       ],
     },
