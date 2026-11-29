@@ -23,7 +23,8 @@ const AdminDashboardRoute = () => {
           Tài khoản: <span className="font-semibold text-[#09080E]">{u?.fullName || u?.email}</span>
         </p>
         <p className="mt-1 text-sm text-[#62626C]">
-          Vai trò: <span className="font-semibold text-[#09080E]">{(u?.roles || []).join(', ')}</span>
+          Vai trò:{' '}
+          <span className="font-semibold text-[#09080E]">{(u?.roles || []).join(', ')}</span>
         </p>
         <div className="mt-6">
           <Button

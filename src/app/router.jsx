@@ -64,6 +64,26 @@ export const createAppRouter = () =>
           path: paths.app.notifications.path,
           lazy: () => import('./routes/app/notifications').then(convert),
         },
+        {
+          path: paths.app.refunds.path,
+          lazy: () => import('./routes/app/refunds').then(convert),
+        },
+        {
+          path: paths.app.orderReview.path,
+          lazy: () => import('./routes/app/order-review').then(convert),
+        },
+        {
+          path: paths.app.complaints.path,
+          lazy: () => import('./routes/app/complaints').then(convert),
+        },
+        {
+          path: paths.app.complaintNew.path,
+          lazy: () => import('./routes/app/complaint-new').then(convert),
+        },
+        {
+          path: paths.app.complaintDetail.path,
+          lazy: () => import('./routes/app/complaint-detail').then(convert),
+        },
       ],
     },
     // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
