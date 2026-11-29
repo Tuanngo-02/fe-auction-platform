@@ -47,9 +47,7 @@ const formatUserRoleLabel = (roles = []) => {
   if (userRoles.includes('ROLE_BIDDER')) return ROLE_LABELS.ROLE_BIDDER;
   if (userRoles.includes('ROLE_SELLER')) return ROLE_LABELS.ROLE_SELLER;
 
-  return roles.length > 0
-    ? roles.map((r) => ROLE_LABELS[r] || r.replace(/^ROLE_/, '')).join(' & ')
-    : 'Thành viên';
+  return roles.length > 0 ? roles.map((r) => ROLE_LABELS[r] || r.replace(/^ROLE_/, '')).join(' & ') : 'Thành viên';
 };
 
 const ProfileOverview = ({ user, onTabChange }) => {
@@ -355,18 +353,8 @@ const ProfileRoute = () => {
       count: u.participatedCount ?? 0,
       to: paths.auctions.getHref(),
     },
-    {
-      id: 'bid-history',
-      label: 'Lịch sử đấu giá cá nhân',
-      icon: 'history',
-      to: paths.auctions.getHref(),
-    },
-    {
-      id: 'results',
-      label: 'Kết quả đấu giá của tôi',
-      icon: 'emoji_events',
-      to: paths.auctions.getHref(),
-    },
+    { id: 'bid-history', label: 'Lịch sử đấu giá cá nhân', icon: 'history', to: paths.auctions.getHref() },
+    { id: 'results', label: 'Kết quả đấu giá của tôi', icon: 'emoji_events', to: paths.auctions.getHref() },
     {
       id: 'watchlist',
       label: 'Danh sách phiên yêu thích',
@@ -381,12 +369,7 @@ const ProfileRoute = () => {
       count: u.ordersCount ?? 0,
       to: paths.auctions.getHref(),
     },
-    {
-      id: 'wallet',
-      label: 'Ví ký quỹ & thanh toán',
-      icon: 'account_balance_wallet',
-      to: paths.auctions.getHref(),
-    },
+    { id: 'wallet', label: 'Ví ký quỹ & thanh toán', icon: 'account_balance_wallet', to: paths.auctions.getHref() },
   ];
 
   const currentItem = profileMenuItems.find((m) => m.id === activeTab);
