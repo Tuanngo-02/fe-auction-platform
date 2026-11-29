@@ -116,7 +116,10 @@ const SellerOverviewRoute = () => {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#62626C]">
                   Tổng giá trị đơn
                 </span>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#FE6807]">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-lg text-[#FE6807]"
+                >
                   payments
                 </span>
               </div>
@@ -133,7 +136,10 @@ const SellerOverviewRoute = () => {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#62626C]">
                   Đơn hàng
                 </span>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#62626C]">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-lg text-[#62626C]"
+                >
                   receipt_long
                 </span>
               </div>
@@ -150,7 +156,10 @@ const SellerOverviewRoute = () => {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#62626C]">
                   Phiên đấu giá
                 </span>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#62626C]">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-lg text-[#62626C]"
+                >
                   gavel
                 </span>
               </div>
@@ -168,7 +177,10 @@ const SellerOverviewRoute = () => {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#62626C]">
                   Sản phẩm
                 </span>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#62626C]">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-lg text-[#62626C]"
+                >
                   inventory_2
                 </span>
               </div>
@@ -250,7 +262,8 @@ const SellerOverviewRoute = () => {
                       {order.productInformation || `Sản phẩm #${order.productId ?? '—'}`}
                     </Link>
                     <p className="mt-0.5 text-xs text-[#62626C]">
-                      Người mua: <span className="font-medium text-[#09080E]">{order.buyerAlias || '—'}</span>
+                      Người mua:{' '}
+                      <span className="font-medium text-[#09080E]">{order.buyerAlias || '—'}</span>
                     </p>
                   </div>
 
@@ -344,7 +357,9 @@ const SellerOverviewRoute = () => {
                       <span className="font-bold text-[#09080E]">
                         {formatCurrency(auction.currentPrice ?? auction.startingPrice)}
                       </span>
-                      <span className="ml-2 text-[#62626C]">({auction.bidCount ?? 0} lượt bid)</span>
+                      <span className="ml-2 text-[#62626C]">
+                        ({auction.bidCount ?? 0} lượt bid)
+                      </span>
                     </div>
                     <Link
                       to={paths.sellerPortal.auctionLive.getHref(auction.auctionId)}

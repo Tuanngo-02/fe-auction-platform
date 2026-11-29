@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { Spinner } from '@/components/ui/spinner/spinner';
-import { paths } from '@/config/paths';
+import { APP_COMPLAINT_LINKS } from '@/features/complaints/utils/complaint-links';
 import { useComplaintsList } from '@/features/complaints/api/get-complaints';
 import {
   COMPLAINT_STATUSES,
@@ -31,7 +31,7 @@ export const ComplaintStatusBadge = ({ status }) => {
   );
 };
 
-export const ComplaintsList = () => {
+export const ComplaintsList = ({ links = APP_COMPLAINT_LINKS }) => {
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(0);
 
@@ -52,7 +52,7 @@ export const ComplaintsList = () => {
           </p>
         </div>
         <Link
-          to={paths.app.complaintNew.getHref()}
+          to={links.create()}
           className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#FE6807] px-4 text-sm font-semibold text-white hover:bg-[#e55d06]"
         >
           <span className="material-symbols-outlined text-lg">add</span>
@@ -104,7 +104,7 @@ export const ComplaintsList = () => {
         {items.map((item) => (
           <Link
             key={item.complaintId}
-            to={paths.app.complaintDetail.getHref(item.complaintId)}
+            to={links.detail(item.complaintId)}
             className="block rounded-2xl border border-[#E5E5E9] bg-white p-5 shadow-xs transition hover:border-[#FE6807]/50"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">

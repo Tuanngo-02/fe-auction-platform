@@ -3,7 +3,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button/button';
-import { paths } from '@/config/paths';
+import { APP_COMPLAINT_LINKS } from '@/features/complaints/utils/complaint-links';
 import { useCreateComplaint } from '@/features/complaints/api/create-complaint';
 import { COMPLAINT_TYPES, createComplaintSchema } from '@/features/complaints/utils/complaint-meta';
 import { cn } from '@/utils/cn';
@@ -13,7 +13,11 @@ const fieldClass =
 
 const toOptionalNumber = (value) => (value && String(value).trim() ? Number(value) : null);
 
-export const ComplaintForm = ({ defaultOrderId = '', defaultAuctionId = '' }) => {
+export const ComplaintForm = ({
+  defaultOrderId = '',
+  defaultAuctionId = '',
+  links = APP_COMPLAINT_LINKS,
+}) => {
   const navigate = useNavigate();
   const {
     register,
@@ -34,9 +38,9 @@ export const ComplaintForm = ({ defaultOrderId = '', defaultAuctionId = '' }) =>
     mutationConfig: {
       onSuccess: (data) => {
         if (data?.complaintId) {
-          navigate(paths.app.complaintDetail.getHref(data.complaintId));
+          navigate(links.detail(data.complaintId));
         } else {
-          navigate(paths.app.complaints.getHref());
+          navigate(links.list());
         }
       },
     },
@@ -57,7 +61,7 @@ export const ComplaintForm = ({ defaultOrderId = '', defaultAuctionId = '' }) =>
   return (
     <div className="mx-auto w-full max-w-3xl py-2">
       <nav className="mb-3 flex items-center gap-1 text-xs font-medium text-[#62626C]">
-        <Link to={paths.app.complaints.getHref()} className="hover:text-[#FE6807]">
+        <Link to={links.list()} className="hover:text-[#FE6807]">
           Khiếu nại của tôi
         </Link>
         <span className="material-symbols-outlined text-sm">chevron_right</span>
@@ -159,11 +163,7 @@ export const ComplaintForm = ({ defaultOrderId = '', defaultAuctionId = '' }) =>
         </div>
 
         <div className="flex justify-end gap-3 border-t border-[#E5E5E9] pt-5">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => navigate(paths.app.complaints.getHref())}
-          >
+          <Button type="button" variant="outline" onClick={() => navigate(links.list())}>
             Hủy
           </Button>
           <Button type="submit" isLoading={createMutation.isPending}>

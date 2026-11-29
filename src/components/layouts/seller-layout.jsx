@@ -32,6 +32,11 @@ const SELLER_NAV_ITEMS = [
     to: paths.sellerPortal.revenue.getHref(),
     icon: 'account_balance_wallet',
   },
+  {
+    name: 'Hỗ trợ & khiếu nại',
+    to: paths.sellerPortal.complaints.getHref(),
+    icon: 'support_agent',
+  },
 ];
 
 export const SellerLayout = ({ children, headerActions }) => {
@@ -75,10 +80,7 @@ export const SellerLayout = ({ children, headerActions }) => {
             <>
               <span
                 aria-hidden="true"
-                className={cn(
-                  'material-symbols-outlined text-[20px]',
-                  isActive && 'filled-symbol',
-                )}
+                className={cn('material-symbols-outlined text-[20px]', isActive && 'filled-symbol')}
               >
                 {item.icon}
               </span>
@@ -108,12 +110,12 @@ export const SellerLayout = ({ children, headerActions }) => {
               </span>
             </button>
 
-            <Link
-              to={paths.sellerPortal.root.getHref()}
-              className="flex items-center gap-2.5"
-            >
+            <Link to={paths.sellerPortal.root.getHref()} className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FE6807] text-[#09080E] shadow-xs">
-                <span aria-hidden="true" className="material-symbols-outlined filled-symbol text-xl">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined filled-symbol text-xl"
+                >
                   gavel
                 </span>
               </div>
@@ -152,9 +154,7 @@ export const SellerLayout = ({ children, headerActions }) => {
                 <span className="truncate text-sm font-semibold leading-tight text-white">
                   {displayName}
                 </span>
-                {email && (
-                  <span className="truncate text-[11px] text-white/65">{email}</span>
-                )}
+                {email && <span className="truncate text-[11px] text-white/65">{email}</span>}
               </div>
             </div>
 
