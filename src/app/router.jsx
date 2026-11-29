@@ -153,6 +153,43 @@ export const createAppRouter = () =>
         },
       ],
     },
+    // Cổng Quản trị (ADM-01/02/03)
+    {
+      path: paths.adminPortal.login.path,
+      lazy: () => import('./routes/admin/login').then(convert),
+    },
+    {
+      path: paths.adminPortal.activate.path,
+      lazy: () => import('./routes/admin/activate').then(convert),
+    },
+    {
+      path: paths.adminPortal.root.path,
+      lazy: () => import('./routes/admin/root').then(convert),
+      children: [
+        { index: true, lazy: () => import('./routes/admin/overview').then(convert) },
+        {
+          path: paths.adminPortal.notifications.path,
+          lazy: () => import('./routes/admin/notifications').then(convert),
+        },
+        ...[
+          paths.adminPortal.auctionProducts,
+          paths.adminPortal.auctionProduct,
+          paths.adminPortal.auctionAuctions,
+          paths.adminPortal.auctionAuction,
+          paths.adminPortal.auctionLive,
+          paths.adminPortal.auctionResult,
+          paths.adminPortal.fraudAlerts,
+          paths.adminPortal.reports,
+          paths.adminPortal.statistics,
+          paths.adminPortal.moderationHistory,
+          paths.adminPortal.supportComplaints,
+          paths.adminPortal.supportComplaint,
+        ].map((route) => ({
+          path: route.path,
+          lazy: () => import('./routes/admin/coming-soon').then(convert),
+        })),
+      ],
+    },
     {
       path: '*',
       lazy: () => import('./routes/not-found').then(convert),

@@ -147,4 +147,59 @@ export const paths = {
       getHref: () => '/seller/notifications',
     },
   },
+  adminPortal: {
+    login: { path: '/admin/login', getHref: () => '/admin/login' },
+    activate: {
+      path: '/admin/activate',
+      getHref: (token) => `/admin/activate${token ? `?token=${encodeURIComponent(token)}` : ''}`,
+    },
+    root: { path: '/admin', getHref: () => '/admin' },
+    auctionProducts: {
+      path: 'auction/products',
+      getHref: (status) =>
+        `/admin/auction/products${status ? `?status=${encodeURIComponent(status)}` : ''}`,
+    },
+    auctionProduct: {
+      path: 'auction/products/:productId',
+      getHref: (id) => `/admin/auction/products/${id}`,
+    },
+    auctionAuctions: {
+      path: 'auction/auctions',
+      getHref: (status) =>
+        `/admin/auction/auctions${status ? `?status=${encodeURIComponent(status)}` : ''}`,
+    },
+    auctionAuction: {
+      path: 'auction/auctions/:auctionId',
+      getHref: (id) => `/admin/auction/auctions/${id}`,
+    },
+    auctionLive: {
+      path: 'auction/auctions/:auctionId/live',
+      getHref: (id) => `/admin/auction/auctions/${id}/live`,
+    },
+    auctionResult: {
+      path: 'auction/auctions/:auctionId/result',
+      getHref: (id) => `/admin/auction/auctions/${id}/result`,
+    },
+    fraudAlerts: { path: 'auction/fraud-alerts', getHref: () => '/admin/auction/fraud-alerts' },
+    reports: { path: 'auction/reports', getHref: () => '/admin/auction/reports' },
+    statistics: { path: 'auction/statistics', getHref: () => '/admin/auction/statistics' },
+    moderationHistory: {
+      path: 'auction/moderation-history',
+      getHref: () => '/admin/auction/moderation-history',
+    },
+    cancellationRequests: {
+      path: 'auction/cancellation-requests',
+      getHref: () => '/admin/auction/cancellation-requests',
+    },
+    supportComplaints: {
+      path: 'support/complaints',
+      getHref: (status) =>
+        `/admin/support/complaints${status ? `?status=${encodeURIComponent(status)}` : ''}`,
+    },
+    supportComplaint: {
+      path: 'support/complaints/:complaintId',
+      getHref: (id) => `/admin/support/complaints/${id}`,
+    },
+    notifications: { path: 'notifications', getHref: () => '/admin/notifications' },
+  },
 };
