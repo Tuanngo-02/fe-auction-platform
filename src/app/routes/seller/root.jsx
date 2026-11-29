@@ -56,7 +56,9 @@ const SellerPortalRoot = () => {
     <ProtectedRoute>
       <SellerRoleGuard>
         <SellerLayout
-          headerActions={<NotificationBell viewAllHref={paths.sellerPortal.notifications.getHref()} />}
+          headerActions={
+            <NotificationBell viewAllHref={paths.sellerPortal.notifications.getHref()} />
+          }
         >
           <Outlet />
         </SellerLayout>

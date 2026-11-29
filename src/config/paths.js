@@ -146,6 +146,24 @@ export const paths = {
       path: 'notifications',
       getHref: () => '/seller/notifications',
     },
+    complaints: {
+      path: 'complaints',
+      getHref: () => '/seller/complaints',
+    },
+    complaintNew: {
+      path: 'complaints/new',
+      getHref: ({ orderId, auctionId } = {}) => {
+        const params = new URLSearchParams();
+        if (orderId) params.set('orderId', String(orderId));
+        if (auctionId) params.set('auctionId', String(auctionId));
+        const query = params.toString();
+        return `/seller/complaints/new${query ? `?${query}` : ''}`;
+      },
+    },
+    complaintDetail: {
+      path: 'complaints/:complaintId',
+      getHref: (complaintId) => `/seller/complaints/${complaintId}`,
+    },
   },
   adminPortal: {
     login: { path: '/admin/login', getHref: () => '/admin/login' },

@@ -151,6 +151,18 @@ export const createAppRouter = () =>
           path: paths.sellerPortal.notifications.path,
           lazy: () => import('./routes/seller/notifications').then(convert),
         },
+        {
+          path: paths.sellerPortal.complaints.path,
+          lazy: () => import('./routes/seller/complaints').then(convert),
+        },
+        {
+          path: paths.sellerPortal.complaintNew.path,
+          lazy: () => import('./routes/seller/complaint-new').then(convert),
+        },
+        {
+          path: paths.sellerPortal.complaintDetail.path,
+          lazy: () => import('./routes/seller/complaint-detail').then(convert),
+        },
       ],
     },
     // Cổng Quản trị (ADM-01/02/03)

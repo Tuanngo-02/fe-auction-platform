@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 
 import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
+import { APP_COMPLAINT_LINKS } from '@/features/complaints/utils/complaint-links';
 import { useComplaintDetail } from '@/features/complaints/api/get-complaint';
 import { ComplaintStatusBadge } from '@/features/complaints/components/complaints-list';
 import { getComplaintTypeLabel } from '@/features/complaints/utils/complaint-meta';
@@ -23,7 +24,11 @@ const InfoRow = ({ label, children }) => (
   </div>
 );
 
-export const ComplaintDetail = ({ complaintId }) => {
+export const ComplaintDetail = ({
+  complaintId,
+  links = APP_COMPLAINT_LINKS,
+  showReviewLink = true,
+}) => {
   const query = useComplaintDetail({ complaintId });
 
   if (query.isLoading) {
@@ -45,10 +50,7 @@ export const ComplaintDetail = ({ complaintId }) => {
               ? 'Không tìm thấy khiếu nại.'
               : 'Không tải được chi tiết khiếu nại.'}
         </p>
-        <Link
-          to={paths.app.complaints.getHref()}
-          className="mt-4 inline-block text-sm font-semibold text-[#FE6807]"
-        >
+        <Link to={links.list()} className="mt-4 inline-block text-sm font-semibold text-[#FE6807]">
           Quay lại danh sách
         </Link>
       </div>
@@ -61,7 +63,7 @@ export const ComplaintDetail = ({ complaintId }) => {
   return (
     <div className="mx-auto w-full max-w-[1200px] py-2">
       <nav className="mb-3 flex items-center gap-1 text-xs font-medium text-[#62626C]">
-        <Link to={paths.app.complaints.getHref()} className="hover:text-[#FE6807]">
+        <Link to={links.list()} className="hover:text-[#FE6807]">
           Khiếu nại của tôi
         </Link>
         <span className="material-symbols-outlined text-sm">chevron_right</span>
@@ -79,7 +81,7 @@ export const ComplaintDetail = ({ complaintId }) => {
           <p className="mt-1 text-sm text-[#62626C]">Gửi lúc {formatDateTime(data.createdAt)}</p>
         </div>
         <Link
-          to={paths.app.complaints.getHref()}
+          to={links.list()}
           className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E5E5E9] bg-white px-4 text-sm font-semibold text-[#09080E]"
         >
           <span className="material-symbols-outlined text-lg">arrow_back</span>
@@ -173,7 +175,7 @@ export const ComplaintDetail = ({ complaintId }) => {
               {data.supportAdminAssigned ? 'Đã phân công' : 'Chưa tiếp nhận'}
             </InfoRow>
           </section>
-          {data.orderId && (
+          {showReviewLink && data.orderId && (
             <Link
               to={paths.app.orderReview.getHref(data.orderId)}
               className="flex items-center justify-between rounded-2xl border border-[#E5E5E9] bg-white p-4 text-sm font-semibold text-[#09080E] hover:border-[#FE6807]/50"
