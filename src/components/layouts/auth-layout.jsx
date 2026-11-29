@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
 import { useUser } from '@/lib/auth';
+import { getPostLoginPath } from '@/lib/post-login';
 
 export const AuthLayout = ({
   children,
@@ -25,9 +26,10 @@ export const AuthLayout = ({
   const redirectTo = searchParams.get('redirectTo');
   const isLoginPage = location.pathname.includes('/login');
 
+  // Đã đăng nhập (kể cả ngay sau khi submit form) → chuyển tới trang đúng với role
   useEffect(() => {
     if (user.data) {
-      navigate(redirectTo || paths.home.getHref(), { replace: true });
+      navigate(getPostLoginPath(user.data, redirectTo), { replace: true });
     }
   }, [user.data, navigate, redirectTo]);
 

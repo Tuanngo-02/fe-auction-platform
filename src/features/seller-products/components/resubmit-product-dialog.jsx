@@ -105,7 +105,7 @@ const ResubmitProductFormContent = ({ product, onClose, onResubmitted }) => {
                 {thumbnail ? (
                   <img
                     src={thumbnail}
-                    alt={product.productInformation}
+                    alt={product.productName || product.productInformation}
                     className="h-14 w-14 shrink-0 rounded-lg border border-[#E5E5E9] bg-white object-cover"
                   />
                 ) : (
@@ -117,7 +117,7 @@ const ResubmitProductFormContent = ({ product, onClose, onResubmitted }) => {
                 )}
                 <div className="min-w-0">
                   <p className="line-clamp-2 text-sm font-bold text-[#09080E]">
-                    {product.productInformation}
+                    {product.productName || product.productInformation}
                   </p>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#62626C]">
                     <span>{product.categoryName || '—'}</span>
@@ -212,10 +212,6 @@ const ResubmitProductFormContent = ({ product, onClose, onResubmitted }) => {
 export const ResubmitProductDialog = ({ product, isOpen, onClose, onResubmitted }) => {
   if (!isOpen || !product) return null;
   return (
-    <ResubmitProductFormContent
-      product={product}
-      onClose={onClose}
-      onResubmitted={onResubmitted}
-    />
+    <ResubmitProductFormContent product={product} onClose={onClose} onResubmitted={onResubmitted} />
   );
 };

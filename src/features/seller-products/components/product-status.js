@@ -1,4 +1,5 @@
 export const APPROVAL_STATUS_OPTIONS = [
+  { value: 'DRAFT', label: 'Bản nháp' },
   { value: 'PENDING', label: 'Chờ duyệt' },
   { value: 'APPROVED', label: 'Đã duyệt' },
   { value: 'REJECTED', label: 'Bị từ chối' },
@@ -7,6 +8,11 @@ export const APPROVAL_STATUS_OPTIONS = [
 ];
 
 export const APPROVAL_STATUS_CONFIG = {
+  DRAFT: {
+    label: 'Bản nháp',
+    icon: 'edit_note',
+    className: 'bg-[#F4F4F2] border-[#E5E5E9] text-[#62626C]',
+  },
   PENDING: {
     label: 'Chờ duyệt',
     icon: 'hourglass_empty',
@@ -134,4 +140,68 @@ export const getConditionLabel = (conditionCode, conditions = []) => {
   if (!conditionCode) return '—';
   const matched = conditions.find((c) => c.code === conditionCode);
   return matched ? matched.label : conditionCode;
+};
+
+export const AUCTION_STATUS_CONFIG = {
+  AUTO_AFTER_APPROVAL: {
+    label: 'Tự động sau duyệt',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
+  AUTO_SCHEDULED: {
+    label: 'Tự động theo lịch',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
+  DRAFT: {
+    label: 'Nháp',
+    icon: 'edit_note',
+    className: 'border-[#E5E5E9] bg-[#F4F4F2] text-[#62626C]',
+  },
+  PENDING_REVIEW: {
+    label: 'Chờ duyệt',
+    icon: 'hourglass_empty',
+    className: 'border-[#FDE68A] bg-[#FFFBEB] text-[#854D0E]',
+  },
+  SCHEDULED: {
+    label: 'Sắp diễn ra',
+    icon: 'event',
+    className: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+  },
+  ACTIVE: {
+    label: 'Đang diễn ra',
+    icon: 'gavel',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
+  PAUSED: {
+    label: 'Tạm dừng',
+    icon: 'pause_circle',
+    className: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#6D28D9]',
+  },
+  FINISHED: {
+    label: 'Đã kết thúc',
+    icon: 'flag',
+    className: 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]',
+  },
+  CANCELLED: {
+    label: 'Đã hủy',
+    icon: 'cancel',
+    className: 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]',
+  },
+  REJECTED: {
+    label: 'Bị từ chối',
+    icon: 'block',
+    className: 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]',
+  },
+};
+
+export const getAuctionStatusConfig = (status) => {
+  const key = String(status || '').toUpperCase();
+  return (
+    AUCTION_STATUS_CONFIG[key] || {
+      label: status || '—',
+      icon: 'help',
+      className: 'border-[#E5E5E9] bg-[#F4F4F2] text-[#62626C]',
+    }
+  );
 };

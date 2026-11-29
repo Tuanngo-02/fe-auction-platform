@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button/button';
 import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
+import { FormattedDescription } from '@/features/seller-products/components/formatted-description';
 import { useConditions } from '@/features/seller-products/api/get-conditions';
 import { useSellerProduct } from '@/features/seller-products/api/get-seller-product';
 import { DeleteProductDialog } from '@/features/seller-products/components/delete-product-dialog';
@@ -79,7 +80,8 @@ export const SellerProductDetail = ({ productId }) => {
   const safeIndex = images.length > 0 ? Math.min(selectedImageIndex, images.length - 1) : 0;
   const activeImage = images[safeIndex] || null;
   const aiSuspectedCount = images.filter((img) => img.isAiGenerated).length;
-  const hasLinkedAuction = product.linkedAuctionId !== null && product.linkedAuctionId !== undefined;
+  const hasLinkedAuction =
+    product.linkedAuctionId !== null && product.linkedAuctionId !== undefined;
 
   return (
     <div className="flex flex-col gap-6">
@@ -211,7 +213,8 @@ export const SellerProductDetail = ({ productId }) => {
                 <ApprovalStatusBadge status={product.approvalStatus} />
               </div>
               <span className="text-xs text-[#62626C]">
-                Tạo lúc: <strong className="text-[#09080E]">{formatDateTime(product.createdAt)}</strong>
+                Tạo lúc:{' '}
+                <strong className="text-[#09080E]">{formatDateTime(product.createdAt)}</strong>
               </span>
             </div>
 
@@ -236,11 +239,54 @@ export const SellerProductDetail = ({ productId }) => {
               </div>
             </div>
 
-            <div>
-              <h2 className="mb-2 text-sm font-bold text-[#09080E]">Thông tin sản phẩm</h2>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-[#09080E]">
-                {product.productInformation}
+            <div className="space-y-3">
+              <h2 className="text-sm font-bold text-[#09080E]">Thông tin sản phẩm</h2>
+              <p className="text-base font-semibold text-[#09080E]">
+                {product.productName || product.productInformation}
               </p>
+              {(product.brand || product.manufactureYear || product.origin) && (
+                <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
+                  {[
+                    ['Thương hiệu', product.brand],
+                    ['Năm sản xuất', product.manufactureYear],
+                    ['Xuất xứ', product.origin],
+                  ].map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] p-3"
+                    >
+                      <dt className="text-xs text-[#62626C]">{label}</dt>
+                      <dd className="mt-0.5 font-semibold text-[#09080E]">{value || '—'}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {product.description && (
+                <div>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#62626C]">
+                    Mô tả chi tiết
+                  </p>
+                  <FormattedDescription
+                    text={product.description}
+                    className="space-y-1 text-sm leading-relaxed text-[#09080E]"
+                  />
+                </div>
+              )}
+              {product.autoAuction && (
+                <div className="flex items-start gap-2 rounded-lg border border-[#FE6807]/30 bg-[#FFF1E8]/60 p-3 text-xs text-[#AD4300]">
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">
+                    event_upcoming
+                  </span>
+                  <span>
+                    Phiên đấu giá tự động ({product.autoAuction.durationHours} giờ) sẽ được tạo và
+                    gửi xét duyệt{' '}
+                    {product.autoAuction.startMode === 'SCHEDULED'
+                      ? 'theo thời điểm đã hẹn'
+                      : 'ngay khi sản phẩm được phê duyệt'}
+                    .
+                  </span>
+                </div>
+              )}
             </div>
           </section>
         </div>
@@ -312,11 +358,7 @@ export const SellerProductDetail = ({ productId }) => {
             <h2 className="text-sm font-bold text-[#09080E]">Thao tác sản phẩm</h2>
 
             {product.canResubmit && (
-              <Button
-                type="button"
-                className="w-full"
-                onClick={() => setShowResubmitDialog(true)}
-              >
+              <Button type="button" className="w-full" onClick={() => setShowResubmitDialog(true)}>
                 <span aria-hidden="true" className="material-symbols-outlined text-lg">
                   published_with_changes
                 </span>

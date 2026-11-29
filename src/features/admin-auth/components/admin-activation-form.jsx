@@ -23,10 +23,10 @@ const StateCard = ({ icon, tone, title, children }) => (
     <h2 className="text-lg font-bold text-[#09080E]">{title}</h2>
     <div className="mt-2 text-sm text-[#62626C]">{children}</div>
     <Link
-      to={paths.adminPortal.login.getHref()}
+      to={paths.auth.login.getHref(paths.adminPortal.root.getHref())}
       className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-[#FE6807] px-5 text-sm font-bold text-[#09080E]"
     >
-      Về trang đăng nhập quản trị
+      Về trang đăng nhập
     </Link>
   </div>
 );

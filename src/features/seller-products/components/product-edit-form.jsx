@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useId, useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button/button';
@@ -14,16 +14,20 @@ import { useSellerProduct } from '@/features/seller-products/api/get-seller-prod
 import { useUpdateSellerProduct } from '@/features/seller-products/api/update-seller-product';
 import { uploadProductImage } from '@/features/seller-products/api/upload-product-image';
 import { ApprovalStatusBadge } from '@/features/seller-products/components/product-status-badge';
-import { editSellerProductSchema } from '@/features/seller-products/components/product-schemas';
+import { AutoAuctionFields } from '@/features/seller-products/components/auto-auction-fields';
+import { ProductInfoFields } from '@/features/seller-products/components/product-info-fields';
+import {
+  autoAuctionToFormValues,
+  editSellerProductSchema,
+  toProductPayload,
+} from '@/features/seller-products/components/product-schemas';
 import { getErrorMessage } from '@/lib/api-client';
 import { cn } from '@/utils/cn';
 
 const MAX_IMAGES = 10;
 
-const ProductEditFormContent = ({ product, categories, conditions }) => {
+const ProductEditFormContent = ({ product }) => {
   const navigate = useNavigate();
-  const infoId = useId();
-  const categoryIdField = useId();
   const fileInputId = useId();
 
   const [newImages, setNewImages] = useState([]);
@@ -55,20 +59,24 @@ const ProductEditFormContent = ({ product, categories, conditions }) => {
     register,
     handleSubmit,
     control,
+    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(editSellerProductSchema),
     defaultValues: {
-      productInformation: product.productInformation || '',
-      categoryId: product.categoryId !== null && product.categoryId !== undefined
-        ? String(product.categoryId)
-        : '',
+      productName: product.productName || product.productInformation || '',
+      categoryId:
+        product.categoryId !== null && product.categoryId !== undefined
+          ? String(product.categoryId)
+          : '',
       condition: product.condition || '',
+      brand: product.brand || '',
+      manufactureYear: product.manufactureYear || '',
+      origin: product.origin || '',
+      description: product.description || '',
+      ...autoAuctionToFormValues(product.autoAuction),
     },
   });
-
-  const productInfoValue = useWatch({ control, name: 'productInformation' }) || '';
-  const selectedCondition = useWatch({ control, name: 'condition' }) || '';
 
   const handleUploadFiles = async (fileList) => {
     const files = Array.from(fileList || []);
@@ -133,9 +141,7 @@ const ProductEditFormContent = ({ product, categories, conditions }) => {
     setImageCountError('');
     updateMutation.mutate({
       productId: product.productId,
-      productInformation: values.productInformation,
-      categoryId: Number(values.categoryId),
-      condition: values.condition,
+      ...toProductPayload(values),
       imageUrls: newImages.map((img) => img.fileUrl),
     });
   };
@@ -201,98 +207,15 @@ const ProductEditFormContent = ({ product, categories, conditions }) => {
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* Cột trái: Thông tin sản phẩm */}
-          <div className="space-y-6 rounded-xl border border-[#E5E5E9] bg-white p-6 shadow-2xs lg:col-span-7">
-            <h2 className="flex items-center gap-2 border-b border-[#E5E5E9] pb-4 text-base font-bold text-[#09080E]">
-              <span aria-hidden="true" className="material-symbols-outlined text-[#FE6807]">
-                description
-              </span>
-              <span>Thông tin chi tiết sản phẩm</span>
-            </h2>
-
-            {/* Thông tin sản phẩm */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label htmlFor={infoId} className="block text-sm font-semibold text-[#09080E]">
-                  Thông tin sản phẩm <span className="text-[#ba1a1a]">*</span>
-                </label>
-                <span className="text-xs text-[#62626C]">{productInfoValue.length}/2000 ký tự</span>
-              </div>
-              <textarea
-                id={infoId}
-                rows={6}
-                className="w-full rounded-lg border border-[#E5E5E9] bg-white p-3.5 text-sm leading-relaxed text-[#09080E] focus:border-[#FE6807] focus:outline-none focus:ring-2 focus:ring-[#FE6807]/20"
-                {...register('productInformation')}
-              />
-              {errors.productInformation && (
-                <p role="alert" className="text-xs font-medium text-[#ba1a1a]">
-                  {errors.productInformation.message}
-                </p>
-              )}
-            </div>
-
-            {/* Danh mục */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor={categoryIdField}
-                className="block text-sm font-semibold text-[#09080E]"
-              >
-                Danh mục sản phẩm <span className="text-[#ba1a1a]">*</span>
-              </label>
-              <select
-                id={categoryIdField}
-                className="h-11 w-full rounded-lg border border-[#E5E5E9] bg-white px-3.5 text-sm text-[#09080E] focus:border-[#FE6807] focus:outline-none focus:ring-2 focus:ring-[#FE6807]/20"
-                {...register('categoryId')}
-              >
-                <option value="">-- Chọn danh mục --</option>
-                {categories.map((category) => (
-                  <option key={category.categoryId} value={String(category.categoryId)}>
-                    {category.categoryName}
-                  </option>
-                ))}
-              </select>
-              {errors.categoryId && (
-                <p role="alert" className="text-xs font-medium text-[#ba1a1a]">
-                  {errors.categoryId.message}
-                </p>
-              )}
-            </div>
-
-            {/* Tình trạng */}
-            <fieldset className="space-y-2">
-              <legend className="block text-sm font-semibold text-[#09080E]">
-                Tình trạng sản phẩm <span className="text-[#ba1a1a]">*</span>
-              </legend>
-              <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-                {conditions.map((item) => {
-                  const isSelected = selectedCondition === item.code;
-                  return (
-                    <label
-                      key={item.code}
-                      className={cn(
-                        'flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors',
-                        isSelected
-                          ? 'border-[#FE6807] bg-[#FFF1E8]/50'
-                          : 'border-[#E5E5E9] bg-white hover:border-[#FE6807]/60',
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        value={item.code}
-                        className="h-4 w-4 accent-[#FE6807]"
-                        {...register('condition')}
-                      />
-                      <span className="text-sm font-medium text-[#09080E]">{item.label}</span>
-                    </label>
-                  );
-                })}
-              </div>
-              {errors.condition && (
-                <p role="alert" className="text-xs font-medium text-[#ba1a1a]">
-                  {errors.condition.message}
-                </p>
-              )}
-            </fieldset>
+          {/* Cột trái: Thông tin sản phẩm + phiên tự động */}
+          <div className="space-y-6 lg:col-span-7">
+            <ProductInfoFields
+              register={register}
+              control={control}
+              setValue={setValue}
+              errors={errors}
+            />
+            <AutoAuctionFields register={register} control={control} errors={errors} />
           </div>
 
           {/* Cột phải: Quản lý ảnh */}
@@ -587,12 +510,5 @@ export const ProductEditForm = ({ productId }) => {
     );
   }
 
-  return (
-    <ProductEditFormContent
-      key={product.productId}
-      product={product}
-      categories={categoriesQuery.data || []}
-      conditions={conditionsQuery.data || []}
-    />
-  );
+  return <ProductEditFormContent key={product.productId} product={product} />;
 };

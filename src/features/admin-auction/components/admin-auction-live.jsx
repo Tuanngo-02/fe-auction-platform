@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
+import { AuctionProductCard } from '@/components/auction/auction-product-card';
 import { paths } from '@/config/paths';
 import { useAdminAuction, useAdminAuctionBids } from '@/features/admin-auction/api/admin-auction';
 import { BidTable } from '@/features/admin-auction/components/admin-auction-detail';
@@ -69,7 +70,9 @@ export const AdminAuctionLive = ({ auctionId }) => {
                   Tự làm mới mỗi 5 giây
                 </span>
               </div>
-              <p className="mt-1 text-sm text-[#62626C]">{a.product?.productInformation}</p>
+              <p className="mt-1 text-sm text-[#62626C]">
+                {a.product?.productName || a.product?.productInformation}
+              </p>
             </div>
             <AuctionActions auction={a} compact />
           </div>
@@ -98,30 +101,33 @@ export const AdminAuctionLive = ({ auctionId }) => {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
             <Card title="Diễn biến đặt giá" className="lg:col-span-2">
               <BidTable bids={bidsQuery.data?.items || []} />
             </Card>
-            <Card title="Cảnh báo liên quan">
-              {(a.fraudAlerts || []).length === 0 ? (
-                <p className="text-sm text-[#62626C]">Không có cảnh báo.</p>
-              ) : (
-                <ul className="space-y-2">
-                  {a.fraudAlerts.map((f) => (
-                    <li
-                      key={f.alertId}
-                      className="rounded-lg bg-[#FEF2F2] p-3 text-xs text-[#7F1D1D]"
-                    >
-                      {f.abnormalBehavior}
-                      <p className="mt-1 text-[#B91C1C]/70">{formatDateTime(f.createdAt)}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="mt-3 text-xs text-[#62626C]">
-                Kết thúc dự kiến: {formatDateTime(a.endAt)}
-              </p>
-            </Card>
+            <div className="space-y-6">
+              <AuctionProductCard product={a.product} seller={a.seller} />
+              <Card title="Cảnh báo liên quan">
+                {(a.fraudAlerts || []).length === 0 ? (
+                  <p className="text-sm text-[#62626C]">Không có cảnh báo.</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {a.fraudAlerts.map((f) => (
+                      <li
+                        key={f.alertId}
+                        className="rounded-lg bg-[#FEF2F2] p-3 text-xs text-[#7F1D1D]"
+                      >
+                        {f.abnormalBehavior}
+                        <p className="mt-1 text-[#B91C1C]/70">{formatDateTime(f.createdAt)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="mt-3 text-xs text-[#62626C]">
+                  Kết thúc dự kiến: {formatDateTime(a.endAt)}
+                </p>
+              </Card>
+            </div>
           </div>
         </div>
       )}

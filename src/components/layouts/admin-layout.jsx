@@ -39,7 +39,7 @@ export const AdminLayout = ({ children, headerActions, roles = [] }) => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const logout = useLogout({
-    onSuccess: () => navigate(paths.adminPortal.login.getHref(), { replace: true }),
+    onSuccess: () => navigate(paths.auth.login.getHref(), { replace: true }),
   });
 
   const nav = getAdminNav(roles);

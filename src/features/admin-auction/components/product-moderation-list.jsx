@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { paths } from '@/config/paths';
-import { useModerationProducts } from '@/features/admin-auction/api/admin-auction';
+import {
+  useAdminCategories,
+  useModerationProducts,
+} from '@/features/admin-auction/api/admin-auction';
 import {
   PageHeader,
   Pager,
@@ -25,6 +28,8 @@ const PAGE_SIZE = 10;
 export const ProductModerationList = ({ initialStatus = 'PENDING' }) => {
   const [status, setStatus] = useState(initialStatus);
   const [aiCheckStatus, setAiCheckStatus] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const categories = useAdminCategories();
   const [keywordInput, setKeywordInput] = useState('');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(0);
@@ -32,6 +37,7 @@ export const ProductModerationList = ({ initialStatus = 'PENDING' }) => {
   const query = useModerationProducts({
     approvalStatus: status,
     aiCheckStatus,
+    categoryId,
     keyword,
     page,
     size: PAGE_SIZE,
@@ -81,6 +87,22 @@ export const ProductModerationList = ({ initialStatus = 'PENDING' }) => {
           className="h-10 min-w-[260px] flex-1 rounded-lg border border-[#E5E5E9] bg-white px-3.5 text-sm focus:border-[#FE6807] focus:outline-none"
         />
         <select
+          aria-label="Danh mục"
+          value={categoryId}
+          onChange={(e) => {
+            setCategoryId(e.target.value);
+            setPage(0);
+          }}
+          className="h-10 rounded-lg border border-[#E5E5E9] bg-white px-3 text-sm"
+        >
+          <option value="">Tất cả danh mục</option>
+          {(categories.data || []).map((c) => (
+            <option key={c.categoryId} value={c.categoryId}>
+              {c.categoryName}
+            </option>
+          ))}
+        </select>
+        <select
           aria-label="Kết quả AI"
           value={aiCheckStatus}
           onChange={(e) => {
@@ -126,7 +148,7 @@ export const ProductModerationList = ({ initialStatus = 'PENDING' }) => {
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#62626C]">#PRD-{p.productId}</p>
                     <p className="line-clamp-2 max-w-[320px] font-semibold text-[#09080E]">
-                      {p.productInformation}
+                      {p.productName || p.productInformation}
                     </p>
                   </div>
                 </div>
