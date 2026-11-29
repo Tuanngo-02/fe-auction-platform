@@ -211,12 +211,14 @@ export const createAppRouter = () =>
           path: paths.adminPortal.moderationHistory.path,
           lazy: () => import('./routes/admin/auction/moderation-history').then(convert),
         },
-        ...[paths.adminPortal.supportComplaints, paths.adminPortal.supportComplaint].map(
-          (route) => ({
-            path: route.path,
-            lazy: () => import('./routes/admin/coming-soon').then(convert),
-          }),
-        ),
+        {
+          path: paths.adminPortal.supportComplaints.path,
+          lazy: () => import('./routes/admin/support/complaints').then(convert),
+        },
+        {
+          path: paths.adminPortal.supportComplaint.path,
+          lazy: () => import('./routes/admin/support/complaint-detail').then(convert),
+        },
       ],
     },
     {

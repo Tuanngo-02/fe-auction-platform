@@ -3,6 +3,7 @@ import { Link, useOutletContext } from 'react-router';
 import { Head } from '@/components/seo/head';
 import { canAccessAdminGroup, getAdminNavGroups } from '@/config/admin-nav';
 import { AuctionOverviewCards } from '@/features/admin-auction/components/auction-overview-cards';
+import { SupportOverviewCards } from '@/features/admin-support/components/support-overview-cards';
 import { useUser } from '@/lib/auth';
 
 const AdminOverviewRoute = () => {
@@ -22,6 +23,7 @@ const AdminOverviewRoute = () => {
       </div>
 
       {canAccessAdminGroup(roles, 'auction') && <AuctionOverviewCards />}
+      {canAccessAdminGroup(roles, 'support') && <SupportOverviewCards />}
 
       {groups.map((group) => (
         <section key={group.key}>
