@@ -1,28 +1,12 @@
 import { Head } from '@/components/seo/head';
+import { SellerRevenueDashboard } from '@/features/seller-statistics/components/seller-revenue-dashboard';
 
 const SellerRevenueRoute = () => {
   return (
-    <div className="space-y-6">
+    <>
       <Head title="Doanh thu - Kênh người bán" />
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#09080E]">Doanh thu</h1>
-        <p className="mt-1 text-sm text-[#62626C]">
-          Thống kê doanh thu, phí sàn và lịch sử đối soát thanh toán
-        </p>
-      </div>
-
-      <section className="rounded-xl border border-[#E5E5E9] bg-white p-10 text-center shadow-2xs">
-        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FE6807]/30 bg-[#FFF1E8] text-[#FE6807]">
-          <span aria-hidden="true" className="material-symbols-outlined text-3xl">
-            account_balance_wallet
-          </span>
-        </div>
-        <h2 className="text-lg font-bold text-[#09080E]">Đang phát triển</h2>
-        <p className="mx-auto mt-1.5 max-w-md text-sm text-[#62626C]">
-          Chức năng thống kê doanh thu dành cho người bán đang được phát triển.
-        </p>
-      </section>
-    </div>
+      <SellerRevenueDashboard />
+    </>
   );
 };
 

@@ -116,6 +116,10 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/seller/orders').then(convert),
         },
         {
+          path: paths.sellerPortal.order.path,
+          lazy: () => import('./routes/seller/order-detail').then(convert),
+        },
+        {
           path: paths.sellerPortal.revenue.path,
           lazy: () => import('./routes/seller/revenue').then(convert),
         },
