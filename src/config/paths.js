@@ -57,6 +57,32 @@ export const paths = {
       path: 'notifications',
       getHref: () => '/app/notifications',
     },
+    refunds: {
+      path: 'refunds',
+      getHref: () => '/app/refunds',
+    },
+    orderReview: {
+      path: 'orders/:orderId/review',
+      getHref: (orderId) => `/app/orders/${orderId}/review`,
+    },
+    complaints: {
+      path: 'complaints',
+      getHref: () => '/app/complaints',
+    },
+    complaintNew: {
+      path: 'complaints/new',
+      getHref: ({ orderId, auctionId } = {}) => {
+        const params = new URLSearchParams();
+        if (orderId) params.set('orderId', String(orderId));
+        if (auctionId) params.set('auctionId', String(auctionId));
+        const query = params.toString();
+        return `/app/complaints/new${query ? `?${query}` : ''}`;
+      },
+    },
+    complaintDetail: {
+      path: 'complaints/:complaintId',
+      getHref: (complaintId) => `/app/complaints/${complaintId}`,
+    },
   },
   sellerPortal: {
     root: {
