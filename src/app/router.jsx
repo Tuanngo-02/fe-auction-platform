@@ -171,23 +171,52 @@ export const createAppRouter = () =>
           path: paths.adminPortal.notifications.path,
           lazy: () => import('./routes/admin/notifications').then(convert),
         },
-        ...[
-          paths.adminPortal.auctionProducts,
-          paths.adminPortal.auctionProduct,
-          paths.adminPortal.auctionAuctions,
-          paths.adminPortal.auctionAuction,
-          paths.adminPortal.auctionLive,
-          paths.adminPortal.auctionResult,
-          paths.adminPortal.fraudAlerts,
-          paths.adminPortal.reports,
-          paths.adminPortal.statistics,
-          paths.adminPortal.moderationHistory,
-          paths.adminPortal.supportComplaints,
-          paths.adminPortal.supportComplaint,
-        ].map((route) => ({
-          path: route.path,
-          lazy: () => import('./routes/admin/coming-soon').then(convert),
-        })),
+        {
+          path: paths.adminPortal.auctionProducts.path,
+          lazy: () => import('./routes/admin/auction/products').then(convert),
+        },
+        {
+          path: paths.adminPortal.auctionProduct.path,
+          lazy: () => import('./routes/admin/auction/product-detail').then(convert),
+        },
+        {
+          path: paths.adminPortal.auctionAuctions.path,
+          lazy: () => import('./routes/admin/auction/auctions').then(convert),
+        },
+        {
+          path: paths.adminPortal.auctionAuction.path,
+          lazy: () => import('./routes/admin/auction/auction-detail').then(convert),
+        },
+        {
+          path: paths.adminPortal.auctionLive.path,
+          lazy: () => import('./routes/admin/auction/auction-live').then(convert),
+        },
+        {
+          path: paths.adminPortal.auctionResult.path,
+          lazy: () => import('./routes/admin/auction/auction-result').then(convert),
+        },
+        {
+          path: paths.adminPortal.fraudAlerts.path,
+          lazy: () => import('./routes/admin/auction/fraud-alerts').then(convert),
+        },
+        {
+          path: paths.adminPortal.reports.path,
+          lazy: () => import('./routes/admin/auction/reports').then(convert),
+        },
+        {
+          path: paths.adminPortal.statistics.path,
+          lazy: () => import('./routes/admin/auction/statistics').then(convert),
+        },
+        {
+          path: paths.adminPortal.moderationHistory.path,
+          lazy: () => import('./routes/admin/auction/moderation-history').then(convert),
+        },
+        ...[paths.adminPortal.supportComplaints, paths.adminPortal.supportComplaint].map(
+          (route) => ({
+            path: route.path,
+            lazy: () => import('./routes/admin/coming-soon').then(convert),
+          }),
+        ),
       ],
     },
     {

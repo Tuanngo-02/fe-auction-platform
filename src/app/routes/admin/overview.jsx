@@ -1,7 +1,8 @@
 import { Link, useOutletContext } from 'react-router';
 
 import { Head } from '@/components/seo/head';
-import { getAdminNavGroups } from '@/config/admin-nav';
+import { canAccessAdminGroup, getAdminNavGroups } from '@/config/admin-nav';
+import { AuctionOverviewCards } from '@/features/admin-auction/components/auction-overview-cards';
 import { useUser } from '@/lib/auth';
 
 const AdminOverviewRoute = () => {
@@ -19,6 +20,8 @@ const AdminOverviewRoute = () => {
           Truy cập nhanh các chức năng quản trị theo quyền được phân công.
         </p>
       </div>
+
+      {canAccessAdminGroup(roles, 'auction') && <AuctionOverviewCards />}
 
       {groups.map((group) => (
         <section key={group.key}>
