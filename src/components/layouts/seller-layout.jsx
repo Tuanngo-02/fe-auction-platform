@@ -34,7 +34,7 @@ const SELLER_NAV_ITEMS = [
   },
 ];
 
-export const SellerLayout = ({ children }) => {
+export const SellerLayout = ({ children, headerActions }) => {
   const user = useUser();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -139,6 +139,8 @@ export const SellerLayout = ({ children }) => {
               <span className="hidden sm:inline">Chuyển sang giao diện Bidder</span>
               <span className="sm:hidden">Bidder</span>
             </Link>
+
+            {headerActions}
 
             <div className="hidden h-6 w-px bg-white/15 md:block" />
 

@@ -53,6 +53,10 @@ export const paths = {
       path: 'seller',
       getHref: () => '/app/seller',
     },
+    notifications: {
+      path: 'notifications',
+      getHref: () => '/app/notifications',
+    },
   },
   sellerPortal: {
     root: {
@@ -111,6 +115,10 @@ export const paths = {
     revenue: {
       path: 'revenue',
       getHref: () => '/seller/revenue',
+    },
+    notifications: {
+      path: 'notifications',
+      getHref: () => '/seller/notifications',
     },
   },
 };
