@@ -5,17 +5,11 @@ import { useNotifications } from '@/stores/notifications';
 
 import { unwrapResponse } from './unwrap';
 
-export const updateSellerProduct = async ({
-  productId,
-  productInformation,
-  categoryId,
-  condition,
-  imageUrls = [],
-}) => {
+/** payload: { productId, ...toProductPayload(values), imageUrls (ảnh MỚI), saveAsDraft } */
+export const updateSellerProduct = async ({ productId, imageUrls = [], ...payload }) => {
   const res = await api.put(`/seller/products/${productId}`, {
-    productInformation,
-    categoryId: Number(categoryId),
-    condition,
+    ...payload,
+    categoryId: Number(payload.categoryId),
     imageUrls,
   });
   return unwrapResponse(res);

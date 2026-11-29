@@ -290,7 +290,7 @@ export const SellerProductList = () => {
                             {item.thumbnailUrl ? (
                               <img
                                 src={item.thumbnailUrl}
-                                alt={item.productInformation}
+                                alt={item.productName || item.productInformation}
                                 className="h-14 w-14 shrink-0 rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] object-cover"
                               />
                             ) : (
@@ -308,7 +308,7 @@ export const SellerProductList = () => {
                                 to={paths.sellerPortal.productDetail.getHref(item.productId)}
                                 className="line-clamp-2 font-semibold text-[#09080E] transition-colors hover:text-[#FE6807]"
                               >
-                                {item.productInformation}
+                                {item.productName || item.productInformation}
                               </Link>
                               <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#62626C]">
                                 <span className="font-mono font-semibold">

@@ -1,4 +1,14 @@
 export const AUCTION_STATUS_META = {
+  AUTO_AFTER_APPROVAL: {
+    label: 'Chờ duyệt sản phẩm',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
+  AUTO_SCHEDULED: {
+    label: 'Chờ duyệt sản phẩm (đã hẹn giờ)',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
   DRAFT: {
     label: 'Bản nháp',
     icon: 'edit_note',

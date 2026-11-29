@@ -1,4 +1,5 @@
 export const APPROVAL_STATUS_OPTIONS = [
+  { value: 'DRAFT', label: 'Bản nháp' },
   { value: 'PENDING', label: 'Chờ duyệt' },
   { value: 'APPROVED', label: 'Đã duyệt' },
   { value: 'REJECTED', label: 'Bị từ chối' },
@@ -7,6 +8,11 @@ export const APPROVAL_STATUS_OPTIONS = [
 ];
 
 export const APPROVAL_STATUS_CONFIG = {
+  DRAFT: {
+    label: 'Bản nháp',
+    icon: 'edit_note',
+    className: 'bg-[#F4F4F2] border-[#E5E5E9] text-[#62626C]',
+  },
   PENDING: {
     label: 'Chờ duyệt',
     icon: 'hourglass_empty',
@@ -137,6 +143,16 @@ export const getConditionLabel = (conditionCode, conditions = []) => {
 };
 
 export const AUCTION_STATUS_CONFIG = {
+  AUTO_AFTER_APPROVAL: {
+    label: 'Tự động sau duyệt',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
+  AUTO_SCHEDULED: {
+    label: 'Tự động theo lịch',
+    icon: 'event_upcoming',
+    className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]',
+  },
   DRAFT: {
     label: 'Nháp',
     icon: 'edit_note',

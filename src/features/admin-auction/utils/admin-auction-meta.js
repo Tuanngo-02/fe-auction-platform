@@ -19,6 +19,8 @@ export const PRODUCT_STATUS = {
 export const AUCTION_STATUS = {
   DRAFT: { label: 'Nháp', className: tone.gray },
   PENDING_REVIEW: { label: 'Chờ duyệt', className: tone.amber },
+  AUTO_AFTER_APPROVAL: { label: 'Chờ duyệt sản phẩm', className: tone.orange },
+  AUTO_SCHEDULED: { label: 'Chờ duyệt sản phẩm (hẹn giờ)', className: tone.orange },
   SCHEDULED: { label: 'Sắp diễn ra', className: tone.blue },
   ACTIVE: { label: 'Đang diễn ra', className: tone.orange },
   PAUSED: { label: 'Tạm dừng', className: tone.purple },

@@ -53,7 +53,7 @@ export const DeleteProductDialog = ({ product, isOpen, onClose, onDeleted }) => 
           )}
           <div className="flex min-w-0 flex-col">
             <p className="line-clamp-2 text-sm font-bold text-[#09080E]">
-              {product.productInformation}
+              {product.productName || product.productInformation}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#62626C]">
               <span className="font-mono font-semibold">#PRD-{product.productId}</span>
