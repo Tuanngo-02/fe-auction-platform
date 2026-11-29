@@ -1,0 +1,105 @@
+import { paths } from '@/config/paths';
+
+export const ADMIN_ROLES = [
+  'ROLE_SUPER_ADMIN',
+  'ROLE_SYSTEM_ADMIN',
+  'ROLE_AUCTION_ADMIN',
+  'ROLE_FINANCE_ADMIN',
+  'ROLE_SUPPORT_ADMIN',
+];
+
+export const ADMIN_ROLE_LABELS = {
+  ROLE_SUPER_ADMIN: 'Quản trị viên tổng',
+  ROLE_SYSTEM_ADMIN: 'Quản trị hệ thống',
+  ROLE_AUCTION_ADMIN: 'Quản trị đấu giá',
+  ROLE_FINANCE_ADMIN: 'Quản trị tài chính',
+  ROLE_SUPPORT_ADMIN: 'Quản trị hỗ trợ',
+};
+
+const OVERVIEW_ITEM = {
+  key: 'overview',
+  name: 'Tổng quan',
+  to: paths.adminPortal.root.getHref(),
+  icon: 'dashboard',
+  end: true,
+};
+
+/**
+ * Nhóm navbar của từng Admin riêng. Admin chung (ROLE_SUPER_ADMIN) nhận hợp của tất cả nhóm.
+ * Nhóm System/Finance (phần việc của thành viên khác) sẽ được bổ sung vào đây khi có.
+ */
+export const ADMIN_NAV_GROUPS = [
+  {
+    key: 'auction',
+    title: 'Quản trị đấu giá',
+    roles: ['ROLE_AUCTION_ADMIN'],
+    items: [
+      {
+        key: 'auction-products',
+        name: 'Kiểm duyệt sản phẩm',
+        to: paths.adminPortal.auctionProducts.getHref(),
+        icon: 'fact_check',
+      },
+      {
+        key: 'auction-auctions',
+        name: 'Danh sách phiên đấu giá',
+        to: paths.adminPortal.auctionAuctions.getHref(),
+        icon: 'gavel',
+      },
+      {
+        key: 'fraud-alerts',
+        name: 'Cảnh báo bất thường',
+        to: paths.adminPortal.fraudAlerts.getHref(),
+        icon: 'warning',
+      },
+      {
+        key: 'reports',
+        name: 'Báo cáo vi phạm',
+        to: paths.adminPortal.reports.getHref(),
+        icon: 'flag',
+      },
+      {
+        key: 'statistics',
+        name: 'Thống kê',
+        to: paths.adminPortal.statistics.getHref(),
+        icon: 'monitoring',
+      },
+    ],
+  },
+  {
+    key: 'support',
+    title: 'Hỗ trợ khách hàng',
+    roles: ['ROLE_SUPPORT_ADMIN'],
+    items: [
+      {
+        key: 'support-complaints',
+        name: 'Tiếp nhận khiếu nại',
+        to: paths.adminPortal.supportComplaints.getHref(),
+        icon: 'support_agent',
+      },
+    ],
+  },
+];
+
+export const hasAnyAdminRole = (roles = []) => roles.some((role) => ADMIN_ROLES.includes(role));
+
+export const isSuperAdmin = (roles = []) => roles.includes('ROLE_SUPER_ADMIN');
+
+/** Các nhóm navbar mà user được thấy (hợp theo role; Super Admin thấy tất cả). */
+export const getAdminNavGroups = (roles = []) => {
+  if (isSuperAdmin(roles)) return ADMIN_NAV_GROUPS;
+  return ADMIN_NAV_GROUPS.filter((group) => group.roles.some((role) => roles.includes(role)));
+};
+
+/** Danh sách mục navbar phẳng: "Tổng quan" đứng đầu đúng 1 lần, sau đó các nhóm. */
+export const getAdminNav = (roles = []) => {
+  const groups = getAdminNavGroups(roles);
+  return {
+    overview: OVERVIEW_ITEM,
+    groups,
+    showGroupTitles: groups.length > 1,
+  };
+};
+
+export const canAccessAdminGroup = (roles = [], groupKey) =>
+  getAdminNavGroups(roles).some((group) => group.key === groupKey);
