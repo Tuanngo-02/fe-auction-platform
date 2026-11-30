@@ -100,6 +100,14 @@ export const createAppRouter = () =>
           path: paths.app.walletSandbox.path,
           lazy: () => import('./routes/app/wallet-sandbox').then(convert),
         },
+        {
+          path: paths.app.walletWithdraw.path,
+          lazy: () => import('./routes/app/wallet-withdraw').then(convert),
+        },
+        {
+          path: paths.app.walletTransactions.path,
+          lazy: () => import('./routes/app/wallet-transactions').then(convert),
+        },
       ],
     },
     // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
@@ -178,6 +186,14 @@ export const createAppRouter = () =>
         {
           path: paths.sellerPortal.walletSandbox.path,
           lazy: () => import('./routes/seller/wallet-sandbox').then(convert),
+        },
+        {
+          path: paths.sellerPortal.walletWithdraw.path,
+          lazy: () => import('./routes/seller/wallet-withdraw').then(convert),
+        },
+        {
+          path: paths.sellerPortal.walletTransactions.path,
+          lazy: () => import('./routes/seller/wallet-transactions').then(convert),
         },
         {
           path: paths.sellerPortal.notifications.path,
