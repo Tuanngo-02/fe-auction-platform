@@ -8,6 +8,8 @@ import { formatCurrency, formatDateTime } from '@/utils/format';
 
 import { useAuction } from '../api/get-auction';
 
+import { AuctionDepositBox } from './auction-deposit-box';
+
 const STATUS = {
   SCHEDULED: { label: 'Sắp diễn ra', className: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]' },
   ACTIVE: { label: 'Đang diễn ra', className: 'border-[#FE6807]/30 bg-[#FFF1E8] text-[#AD4300]' },
@@ -108,6 +110,7 @@ export const AuctionView = ({ auctionId }) => {
               </p>
             )}
           </div>
+          <AuctionDepositBox auctionId={a.auctionId} auctionStatus={a.status} />
           {/* TODO: form đặt giá (feature "bids") – ghép ở tầng app */}
         </div>
       </div>
