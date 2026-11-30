@@ -108,6 +108,10 @@ export const createAppRouter = () =>
           path: paths.app.walletTransactions.path,
           lazy: () => import('./routes/app/wallet-transactions').then(convert),
         },
+        {
+          path: paths.app.deposits.path,
+          lazy: () => import('./routes/app/deposits').then(convert),
+        },
       ],
     },
     // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
