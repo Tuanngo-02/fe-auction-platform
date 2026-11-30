@@ -69,6 +69,34 @@ export const paths = {
       path: 'complaints',
       getHref: () => '/app/complaints',
     },
+    wallet: {
+      path: 'wallet',
+      getHref: () => '/app/wallet',
+    },
+    walletTopup: {
+      path: 'wallet/topup',
+      getHref: () => '/app/wallet/topup',
+    },
+    walletTopupResult: {
+      path: 'wallet/topup/result',
+      getHref: (ref) => `/app/wallet/topup/result${ref ? `?ref=${encodeURIComponent(ref)}` : ''}`,
+    },
+    walletSandbox: {
+      path: 'wallet/sandbox/:referenceCode',
+      getHref: (ref) => `/app/wallet/sandbox/${encodeURIComponent(ref)}`,
+    },
+    walletWithdraw: {
+      path: 'wallet/withdraw',
+      getHref: () => '/app/wallet/withdraw',
+    },
+    walletTransactions: {
+      path: 'wallet/transactions',
+      getHref: () => '/app/wallet/transactions',
+    },
+    deposits: {
+      path: 'deposits',
+      getHref: () => '/app/deposits',
+    },
     complaintNew: {
       path: 'complaints/new',
       getHref: ({ orderId, auctionId } = {}) => {
@@ -141,6 +169,31 @@ export const paths = {
     revenue: {
       path: 'revenue',
       getHref: () => '/seller/revenue',
+    },
+    wallet: {
+      path: 'wallet',
+      getHref: () => '/seller/wallet',
+    },
+    walletTopup: {
+      path: 'wallet/topup',
+      getHref: () => '/seller/wallet/topup',
+    },
+    walletTopupResult: {
+      path: 'wallet/topup/result',
+      getHref: (ref) =>
+        `/seller/wallet/topup/result${ref ? `?ref=${encodeURIComponent(ref)}` : ''}`,
+    },
+    walletSandbox: {
+      path: 'wallet/sandbox/:referenceCode',
+      getHref: (ref) => `/seller/wallet/sandbox/${encodeURIComponent(ref)}`,
+    },
+    walletWithdraw: {
+      path: 'wallet/withdraw',
+      getHref: () => '/seller/wallet/withdraw',
+    },
+    walletTransactions: {
+      path: 'wallet/transactions',
+      getHref: () => '/seller/wallet/transactions',
     },
     notifications: {
       path: 'notifications',

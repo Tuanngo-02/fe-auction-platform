@@ -33,6 +33,11 @@ const SELLER_NAV_ITEMS = [
     icon: 'account_balance_wallet',
   },
   {
+    name: 'Ví của tôi',
+    to: paths.sellerPortal.wallet.getHref(),
+    icon: 'wallet',
+  },
+  {
     name: 'Hỗ trợ & khiếu nại',
     to: paths.sellerPortal.complaints.getHref(),
     icon: 'support_agent',

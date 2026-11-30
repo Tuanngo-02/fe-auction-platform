@@ -95,6 +95,14 @@ export const MainLayout = ({ children }) => {
           <div className="flex items-center space-x-4">
             {user.data ? (
               <>
+                <Link
+                  to={paths.app.wallet.getHref()}
+                  title="Ví của tôi"
+                  aria-label="Ví của tôi"
+                  className="relative rounded-lg p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <span className="material-symbols-outlined text-2xl">account_balance_wallet</span>
+                </Link>
                 {/* Notification Bell */}
                 <button
                   type="button"

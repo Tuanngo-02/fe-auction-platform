@@ -84,6 +84,22 @@ export const createAppRouter = () =>
           path: paths.app.complaintDetail.path,
           lazy: () => import('./routes/app/complaint-detail').then(convert),
         },
+        {
+          path: paths.app.wallet.path,
+          lazy: () => import('./routes/app/wallet').then(convert),
+        },
+        {
+          path: paths.app.walletTopup.path,
+          lazy: () => import('./routes/app/wallet-topup').then(convert),
+        },
+        {
+          path: paths.app.walletTopupResult.path,
+          lazy: () => import('./routes/app/wallet-topup-result').then(convert),
+        },
+        {
+          path: paths.app.walletSandbox.path,
+          lazy: () => import('./routes/app/wallet-sandbox').then(convert),
+        },
       ],
     },
     // Cổng Người bán (yêu cầu đăng nhập + ROLE_SELLER)
@@ -146,6 +162,22 @@ export const createAppRouter = () =>
         {
           path: paths.sellerPortal.revenue.path,
           lazy: () => import('./routes/seller/revenue').then(convert),
+        },
+        {
+          path: paths.sellerPortal.wallet.path,
+          lazy: () => import('./routes/seller/wallet').then(convert),
+        },
+        {
+          path: paths.sellerPortal.walletTopup.path,
+          lazy: () => import('./routes/seller/wallet-topup').then(convert),
+        },
+        {
+          path: paths.sellerPortal.walletTopupResult.path,
+          lazy: () => import('./routes/seller/wallet-topup-result').then(convert),
+        },
+        {
+          path: paths.sellerPortal.walletSandbox.path,
+          lazy: () => import('./routes/seller/wallet-sandbox').then(convert),
         },
         {
           path: paths.sellerPortal.notifications.path,
