@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { api } from '@/lib/api-client';
+import { api, getErrorMessage } from '@/lib/api-client';
 import { useNotifications } from '@/stores/notifications';
 
 export const getMyWatchlist = async () => {
@@ -50,11 +50,7 @@ export const useAddToWatchlist = ({ onSuccess } = {}) => {
       onSuccess?.(data, auctionId);
     },
     onError: (err) => {
-      const msg =
-        err?.response?.data?.detail ||
-        err?.response?.data?.message ||
-        'Không thể thêm vào danh sách yêu thích';
-      addNotification({ type: 'error', title: 'Không thể thêm', message: msg });
+      addNotification({ type: 'error', title: 'Không thể thêm', message: getErrorMessage(err) });
     },
   });
 };

@@ -65,6 +65,15 @@ const AuctionRoute = () => {
               }
               if (isWatchlisted) {
                 removeWatchlist.mutate(a.auctionId);
+              } else if (
+                a.product?.seller?.sellerId &&
+                Number(a.product.seller.sellerId) === Number(user.data.userId)
+              ) {
+                addNotification({
+                  type: 'error',
+                  title: 'Không thể thêm',
+                  message: 'Không thể thêm phiên đấu giá từ sản phẩm của bạn.',
+                });
               } else if (a.status === 'FINISHED' || a.status === 'ENDED') {
                 addNotification({
                   type: 'error',

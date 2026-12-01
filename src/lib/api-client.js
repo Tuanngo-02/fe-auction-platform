@@ -31,13 +31,23 @@ const ERROR_KEY_MESSAGES = {
   'error.otpinvalid': 'Mã OTP không đúng hoặc đã hết hạn',
   'error.emailnotverified': 'Email chưa được xác minh',
   'error.alreadyverified': 'Email đã được xác minh trước đó',
+  'error.sellercannotwatchlist': 'Không thể thêm phiên đấu giá từ sản phẩm của bạn',
+  'error.auctionended': 'Không thể thêm vì phiên đấu giá đã kết thúc',
+  'error.auctionnotwatchable':
+    'Chỉ có thể thêm phiên đấu giá sắp diễn ra hoặc đang diễn ra vào danh sách yêu thích',
 };
 
 export const getErrorMessage = (error) => {
   const status = error?.response?.status;
   const data = error?.response?.data;
-  if (data?.message && ERROR_KEY_MESSAGES[data.message]) {
-    return ERROR_KEY_MESSAGES[data.message];
+  const key =
+    data?.message ||
+    data?.properties?.message ||
+    (typeof data?.detail === 'string'
+      ? Object.keys(ERROR_KEY_MESSAGES).find((k) => data.detail.includes(k))
+      : null);
+  if (key && ERROR_KEY_MESSAGES[key]) {
+    return ERROR_KEY_MESSAGES[key];
   }
   if (status === 403 && !data?.detail && !data?.message) {
     return 'Tài khoản hiện tại không có quyền thực hiện thao tác này (cần quyền ROLE_BIDDER).';
