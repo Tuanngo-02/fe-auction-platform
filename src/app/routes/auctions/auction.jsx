@@ -11,10 +11,12 @@ import { CancelRegistrationModal } from '@/features/bidding/components/cancel-re
 import { DepositConfirmModal } from '@/features/bidding/components/deposit-confirm-modal';
 import { RegisterAuctionModal } from '@/features/bidding/components/register-auction-modal';
 import { useUser } from '@/lib/auth';
+import { useNotifications } from '@/stores/notifications';
 
 const AuctionRoute = () => {
   const { auctionId } = useParams();
   const user = useUser();
+  const { addNotification } = useNotifications();
   const publicBidsQuery = useAuctionPublicBids({ auctionId });
   const participatedQuery = useParticipatedAuctions({ enabled: Boolean(user.data) });
 
@@ -90,6 +92,15 @@ const AuctionRoute = () => {
                   <button
                     type="button"
                     onClick={() => {
+                      const sellerId = a.product?.seller?.sellerId;
+                      if (sellerId && Number(sellerId) === Number(user.data?.userId)) {
+                        addNotification({
+                          type: 'error',
+                          title: 'Không thể tham gia',
+                          message: 'Không thể tham gia phiên đấu giá từ sản phẩm của bạn.',
+                        });
+                        return;
+                      }
                       setActiveAuction(a);
                       setShowRegisterModal(true);
                     }}

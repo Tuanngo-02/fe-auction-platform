@@ -31,13 +31,34 @@ const ERROR_KEY_MESSAGES = {
   'error.otpinvalid': 'Mã OTP không đúng hoặc đã hết hạn',
   'error.emailnotverified': 'Email chưa được xác minh',
   'error.alreadyverified': 'Email đã được xác minh trước đó',
+  'error.sellercannotbid': 'Không thể tham gia phiên đấu giá từ sản phẩm của bạn',
+  'error.auctionnotopen': 'Phiên đấu giá không ở trạng thái cho phép đăng ký hoặc đặt cọc',
+  'error.auctionended': 'Phiên đấu giá đã kết thúc',
+  'error.alreadyregistered': 'Bạn đã đăng ký tham gia phiên đấu giá này',
+  'error.notregistered': 'Bạn chưa đăng ký tham gia phiên này',
+  'error.alreadycancelled': 'Đăng ký đã được hủy trước đó',
+  'error.cannotcancel': 'Không thể hủy đăng ký khi phiên đã kết thúc hoặc bị hủy',
+  'error.alreadybid': 'Không thể hủy đăng ký sau khi đã đặt giá',
+  'error.registrationcancelled': 'Đăng ký tham gia đã bị hủy',
+  'error.alreadydeposited': 'Bạn đã đặt cọc cho phiên đấu giá này',
+  'error.walletnotfound': 'Ví người dùng chưa được khởi tạo',
+  'error.insufficientbalance': 'Số dư ví không đủ để đặt cọc',
+  'error.auctionnotfound': 'Phiên đấu giá không tồn tại',
+  'error.unauthorized': 'Bạn chưa đăng nhập',
+  'error.usernotfound': 'Tài khoản không tồn tại',
 };
 
 export const getErrorMessage = (error) => {
   const status = error?.response?.status;
   const data = error?.response?.data;
-  if (data?.message && ERROR_KEY_MESSAGES[data.message]) {
-    return ERROR_KEY_MESSAGES[data.message];
+  const key =
+    data?.message ||
+    data?.properties?.message ||
+    (typeof data?.detail === 'string'
+      ? Object.keys(ERROR_KEY_MESSAGES).find((k) => data.detail.includes(k))
+      : null);
+  if (key && ERROR_KEY_MESSAGES[key]) {
+    return ERROR_KEY_MESSAGES[key];
   }
   if (status === 403 && !data?.detail && !data?.message) {
     return 'Tài khoản hiện tại không có quyền thực hiện thao tác này (cần quyền ROLE_BIDDER).';
