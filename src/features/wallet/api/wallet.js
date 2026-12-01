@@ -127,6 +127,16 @@ export const useCompleteSandbox = (options) =>
     options,
   );
 
+/** Chỉ dev/test: giả lập SePay báo đã nhận tiền (backend trả 404 khi tắt). */
+export const useSimulateSepay = (options) =>
+  useWalletMutation(
+    async (referenceCode) =>
+      unwrap(
+        await api.post(`/payment-gateway/sepay/simulate/${encodeURIComponent(referenceCode)}`),
+      ),
+    options,
+  );
+
 export const useRequestWithdrawal = (options) =>
   useWalletMutation(
     async (body) => unwrap(await api.post('/me/wallet/withdrawals', body)),

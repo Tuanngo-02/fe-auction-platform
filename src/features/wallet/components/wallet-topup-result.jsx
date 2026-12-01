@@ -125,7 +125,7 @@ export const WalletTopupResult = ({ referenceCode }) => {
             </ActionButton>
           )}
           {tx.status === 'PENDING' && (
-            <ActionLink to={wp.sandbox(tx.referenceCode)} icon="open_in_new">
+            <ActionLink to={wp.gatewayPage(tx.gateway, tx.referenceCode)} icon="open_in_new">
               Mở lại cổng thanh toán
             </ActionLink>
           )}
