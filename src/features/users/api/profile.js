@@ -4,6 +4,14 @@ import { useNotifications } from '@/stores/notifications';
 
 export const updateProfile = (data) => api.put('/users/me', data);
 
+export const uploadAvatar = (file) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  return api.post('/users/me/avatar', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+};
+
 export const changePassword = (data) => api.patch('/users/me/password', data);
 
 export const submitSellerVerification = (data) => api.post('/users/me/seller-verification', data);
@@ -47,6 +55,22 @@ export const useSubmitSellerVerification = () => {
         type: 'success',
         title: 'Đã gửi yêu cầu',
         message: 'Hồ sơ xác minh người bán đang chờ duyệt',
+      });
+    },
+  });
+};
+
+export const useUploadAvatar = () => {
+  const queryClient = useQueryClient();
+  const { addNotification } = useNotifications();
+  return useMutation({
+    mutationFn: uploadAvatar,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['authenticated-user'] });
+      addNotification({
+        type: 'success',
+        title: 'Thành công',
+        message: 'Đã cập nhật ảnh đại diện',
       });
     },
   });

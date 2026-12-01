@@ -117,10 +117,18 @@ export const MainLayout = ({ children }) => {
                   to={paths.app.profile.getHref()}
                   className="flex items-center gap-3 rounded-lg pl-1 transition-colors hover:bg-white/5"
                 >
-                  <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#FE6807] to-amber-500 p-[1.5px]">
-                    <div className="flex h-full w-full items-center justify-center rounded-full border border-white/20 bg-[#1A1A24] text-xs font-bold text-white">
-                      {initials}
-                    </div>
+                  <div className="h-9 w-9 overflow-hidden rounded-full bg-gradient-to-tr from-[#FE6807] to-amber-500 p-[1.5px]">
+                    {user.data.avatarUrl ? (
+                      <img
+                        src={user.data.avatarUrl}
+                        alt={displayName}
+                        className="h-full w-full rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center rounded-full border border-white/20 bg-[#1A1A24] text-xs font-bold text-white">
+                        {initials}
+                      </div>
+                    )}
                   </div>
                   <div className="hidden flex-col text-left sm:flex">
                     <span className="text-sm font-semibold leading-tight text-white">
