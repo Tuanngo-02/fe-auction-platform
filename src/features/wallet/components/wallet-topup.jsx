@@ -16,6 +16,17 @@ import {
   TopupStepper,
 } from './wallet-ui';
 
+const GATEWAY_META = {
+  SEPAY: {
+    icon: 'account_balance',
+    note: 'Quét QR hoặc chuyển khoản tới tài khoản của sàn; tiền được cộng tự động khi ngân hàng xác nhận.',
+  },
+  SANDBOX: {
+    icon: 'terminal',
+    note: 'Môi trường thử nghiệm: chọn kết quả Thành công / Thất bại / Hủy để kiểm thử luồng nạp, không trừ tiền thật.',
+  },
+};
+
 const UPCOMING_GATEWAYS = [
   { code: 'VNPAY', name: 'VNPay QR', icon: 'qr_code_2' },
   { code: 'MOMO', name: 'Ví MoMo', icon: 'smartphone' },
@@ -26,13 +37,13 @@ export const WalletTopup = () => {
   const navigate = useNavigate();
   const overview = useWalletOverview();
   const [digits, setDigits] = useState('');
-  const [gateway, setGateway] = useState('SANDBOX');
+  const [picked, setPicked] = useState(null);
   const [touched, setTouched] = useState(false);
 
   const createTopup = useCreateTopup({
     onSuccess: (data) => {
       const ref = data?.transaction?.referenceCode;
-      if (ref) navigate(wp.sandbox(ref));
+      if (ref) navigate(wp.gatewayPage(data?.transaction?.gateway, ref));
     },
   });
 
@@ -49,6 +60,9 @@ export const WalletTopup = () => {
       ? `Số tiền không hợp lệ: tối thiểu ${formatCurrency(min)}, tối đa ${formatCurrency(max)}`
       : null;
   const gateways = (overview.data?.gateways || []).filter((g) => g.enabled);
+  // Mặc định ưu tiên chuyển khoản SePay khi đã được cấu hình.
+  const gateway =
+    picked ?? (gateways.find((g) => g.code === 'SEPAY') || gateways[0])?.code ?? 'SANDBOX';
   const available = Number(overview.data?.availableBalance ?? 0);
 
   const submit = (event) => {
@@ -141,15 +155,16 @@ export const WalletTopup = () => {
                     name="gateway"
                     value={g.code}
                     checked={gateway === g.code}
-                    onChange={() => setGateway(g.code)}
+                    onChange={() => setPicked(g.code)}
                     className="mt-1 accent-[#FE6807]"
                   />
-                  <span className="material-symbols-outlined text-[#AD4300]">terminal</span>
+                  <span className="material-symbols-outlined text-[#AD4300]">
+                    {(GATEWAY_META[g.code] || GATEWAY_META.SANDBOX).icon}
+                  </span>
                   <span>
                     <span className="block text-sm font-bold text-[#09080E]">{g.name}</span>
                     <span className="block text-xs text-[#62626C]">
-                      Môi trường thử nghiệm: chọn kết quả Thành công / Thất bại / Hủy để kiểm thử
-                      luồng nạp, không trừ tiền thật.
+                      {(GATEWAY_META[g.code] || GATEWAY_META.SANDBOX).note}
                     </span>
                   </span>
                 </label>

@@ -105,6 +105,10 @@ export const useWalletPaths = () => {
     topup: p.walletTopup.getHref(),
     topupResult: (ref) => p.walletTopupResult.getHref(ref),
     sandbox: (ref) => p.walletSandbox.getHref(ref),
+    sepay: (ref) => p.walletSepay.getHref(ref),
+    /** Trang thanh toán theo cổng của giao dịch nạp. */
+    gatewayPage: (gateway, ref) =>
+      gateway === 'SEPAY' ? p.walletSepay.getHref(ref) : p.walletSandbox.getHref(ref),
     withdraw: p.walletWithdraw.getHref(),
     transactions: p.walletTransactions.getHref(),
     deposits: paths.app.deposits.getHref(),

@@ -107,6 +107,10 @@ export const paths = {
       path: 'wallet/sandbox/:referenceCode',
       getHref: (ref) => `/app/wallet/sandbox/${encodeURIComponent(ref)}`,
     },
+    walletSepay: {
+      path: 'wallet/sepay/:referenceCode',
+      getHref: (ref) => `/app/wallet/sepay/${encodeURIComponent(ref)}`,
+    },
     walletWithdraw: {
       path: 'wallet/withdraw',
       getHref: () => '/app/wallet/withdraw',
@@ -208,6 +212,10 @@ export const paths = {
     walletSandbox: {
       path: 'wallet/sandbox/:referenceCode',
       getHref: (ref) => `/seller/wallet/sandbox/${encodeURIComponent(ref)}`,
+    },
+    walletSepay: {
+      path: 'wallet/sepay/:referenceCode',
+      getHref: (ref) => `/seller/wallet/sepay/${encodeURIComponent(ref)}`,
     },
     walletWithdraw: {
       path: 'wallet/withdraw',
