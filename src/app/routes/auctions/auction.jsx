@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '@/config/paths';
 import { AuctionView } from '@/features/auctions/components/auction-view';
@@ -10,13 +10,29 @@ import {
 import { CancelRegistrationModal } from '@/features/bidding/components/cancel-registration-modal';
 import { DepositConfirmModal } from '@/features/bidding/components/deposit-confirm-modal';
 import { RegisterAuctionModal } from '@/features/bidding/components/register-auction-modal';
+import {
+  useAddToWatchlist,
+  useRemoveFromWatchlist,
+  useWatchlist,
+} from '@/features/watchlist/api/watchlist-api';
 import { useUser } from '@/lib/auth';
+import { useNotifications } from '@/stores/notifications';
 
 const AuctionRoute = () => {
   const { auctionId } = useParams();
+  const navigate = useNavigate();
   const user = useUser();
+  const { addNotification } = useNotifications();
   const publicBidsQuery = useAuctionPublicBids({ auctionId });
   const participatedQuery = useParticipatedAuctions({ enabled: Boolean(user.data) });
+  const watchlistQuery = useWatchlist({ enabled: Boolean(user.data) });
+  const addWatchlist = useAddToWatchlist();
+  const removeWatchlist = useRemoveFromWatchlist();
+
+  const isWatchlisted = useMemo(() => {
+    const items = Array.isArray(watchlistQuery.data) ? watchlistQuery.data : [];
+    return items.some((item) => String(item.auctionId) === String(auctionId));
+  }, [watchlistQuery.data, auctionId]);
 
   const [activeAuction, setActiveAuction] = useState(null);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
@@ -38,6 +54,38 @@ const AuctionRoute = () => {
       <AuctionView
         auctionId={auctionId}
         publicBids={publicBids}
+        renderFavoriteButton={(a) => (
+          <button
+            type="button"
+            disabled={addWatchlist.isPending || removeWatchlist.isPending}
+            onClick={() => {
+              if (!user.data) {
+                navigate(paths.auth.login.getHref(paths.auction.getHref(a.auctionId)));
+                return;
+              }
+              if (isWatchlisted) {
+                removeWatchlist.mutate(a.auctionId);
+              } else if (a.status === 'FINISHED' || a.status === 'ENDED') {
+                addNotification({
+                  type: 'error',
+                  title: 'Không thể thêm',
+                  message: 'Không thể thêm vì phiên đấu giá đã kết thúc.',
+                });
+              } else {
+                addWatchlist.mutate(a.auctionId);
+              }
+            }}
+            className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full border border-[#E5E5E9] bg-white/95 px-3 py-1.5 text-xs font-bold text-[#B91C1C] shadow-sm backdrop-blur transition hover:bg-white"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              style={isWatchlisted ? { fontVariationSettings: "'FILL' 1" } : undefined}
+            >
+              favorite
+            </span>
+            <span>{isWatchlisted ? 'Đã yêu thích' : 'Yêu thích'}</span>
+          </button>
+        )}
         renderBiddingActions={(a) => {
           const upcoming = a.status === 'SCHEDULED';
           const running = a.status === 'ACTIVE';

@@ -17,7 +17,7 @@ const STATUS_TABS = [
   { value: 'FINISHED', label: 'Đã kết thúc' },
 ];
 
-export const AuctionsList = () => {
+export const AuctionsList = ({ renderFavoriteButton }) => {
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState('');
   const [keyword, setKeyword] = useState('');
@@ -66,7 +66,11 @@ export const AuctionsList = () => {
       <div className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((auction) => (
-            <AuctionCard key={auction.auctionId ?? auction.id} auction={auction} />
+            <AuctionCard
+              key={auction.auctionId ?? auction.id}
+              auction={auction}
+              renderFavoriteButton={renderFavoriteButton}
+            />
           ))}
         </div>
         <div className="flex items-center justify-center gap-3">
