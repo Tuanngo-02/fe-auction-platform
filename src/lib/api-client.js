@@ -34,9 +34,13 @@ const ERROR_KEY_MESSAGES = {
 };
 
 export const getErrorMessage = (error) => {
+  const status = error?.response?.status;
   const data = error?.response?.data;
   if (data?.message && ERROR_KEY_MESSAGES[data.message]) {
     return ERROR_KEY_MESSAGES[data.message];
+  }
+  if (status === 403 && !data?.detail && !data?.message) {
+    return 'Tài khoản hiện tại không có quyền thực hiện thao tác này (cần quyền ROLE_BIDDER).';
   }
   return data?.detail || data?.title || data?.message || error?.message || 'Đã có lỗi xảy ra';
 };
