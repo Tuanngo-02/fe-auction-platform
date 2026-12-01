@@ -3,10 +3,17 @@ import { useNavigate } from 'react-router';
 
 import { formatCurrency, formatDateTime } from '@/utils/format';
 
-import { useTopup } from '../api/wallet';
+import { useSimulateSepay, useTopup } from '../api/wallet';
 import { useWalletPaths } from '../utils/wallet-meta';
 
-import { ActionLink, Card, ErrorBlock, LoadingBlock, TopupStepper } from './wallet-ui';
+import {
+  ActionButton,
+  ActionLink,
+  Card,
+  ErrorBlock,
+  LoadingBlock,
+  TopupStepper,
+} from './wallet-ui';
 
 const POLL_MS = 4000;
 
@@ -64,6 +71,7 @@ export const WalletSepayGateway = ({ referenceCode }) => {
     refetchIntervalInBackground: true,
   });
   const status = topup.data?.transaction?.status;
+  const simulate = useSimulateSepay();
 
   useEffect(() => {
     if (status && status !== 'PENDING') {
@@ -152,6 +160,31 @@ export const WalletSepayGateway = ({ referenceCode }) => {
             Tự động cập nhật khi nhận được tiền
           </span>
         </div>
+
+        {info.simulatorEnabled && (
+          <div className="flex flex-col gap-3 border-t border-dashed border-[#FE6807]/40 bg-[#FFFBF5] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-sm">
+              <p className="font-bold text-[#AD4300]">Môi trường test</p>
+              <p className="text-xs text-[#62626C]">
+                Giả lập SePay báo đã nhận đủ {formatCurrency(info.amount)}, không chuyển tiền thật.
+                Nút này không có ở môi trường chạy thật.
+              </p>
+              {simulate.isError && (
+                <p role="alert" className="mt-1 text-xs text-[#B91C1C]">
+                  Không giả lập được giao dịch, vui lòng thử lại.
+                </p>
+              )}
+            </div>
+            <ActionButton
+              icon="science"
+              loading={simulate.isPending}
+              disabled={simulate.isPending}
+              onClick={() => simulate.mutate(referenceCode)}
+            >
+              Giả lập: đã chuyển khoản
+            </ActionButton>
+          </div>
+        )}
       </Card>
 
       <div className="flex flex-col justify-center gap-3 sm:flex-row">
