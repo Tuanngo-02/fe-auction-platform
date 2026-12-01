@@ -370,7 +370,7 @@ const ProfileRoute = () => {
       label: 'Danh sách phiên yêu thích',
       icon: 'favorite',
       count: u.watchlistCount ?? 0,
-      to: paths.auctions.getHref(),
+      to: paths.app.bidding.watchlist.getHref(),
     },
     {
       id: 'orders',

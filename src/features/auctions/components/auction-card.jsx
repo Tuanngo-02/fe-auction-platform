@@ -11,7 +11,7 @@ const STATUS_META = {
   CANCELLED: { label: 'Đã hủy', className: 'bg-red-100 text-red-700' },
 };
 
-export const AuctionCard = ({ auction }) => {
+export const AuctionCard = ({ auction, renderFavoriteButton }) => {
   const auctionId = auction.auctionId ?? auction.id;
   const title = auction.productTitle ?? auction.title ?? `Phiên #${auctionId}`;
   const endTime = auction.endAt ?? auction.endTime;
@@ -43,6 +43,7 @@ export const AuctionCard = ({ auction }) => {
         >
           {statusInfo.label}
         </span>
+        {renderFavoriteButton?.(auction)}
       </div>
       <div className="space-y-1 p-4">
         {auction.categoryName && (

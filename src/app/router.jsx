@@ -77,6 +77,10 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/app/bidding/results').then(convert),
         },
         {
+          path: paths.app.bidding.watchlist.path,
+          lazy: () => import('./routes/app/bidding/watchlist').then(convert),
+        },
+        {
           path: paths.app.notifications.path,
           lazy: () => import('./routes/app/notifications').then(convert),
         },

@@ -42,7 +42,12 @@ const splitTime = (target, now) => {
   };
 };
 
-export const AuctionView = ({ auctionId, publicBids = [], renderBiddingActions }) => {
+export const AuctionView = ({
+  auctionId,
+  publicBids = [],
+  renderBiddingActions,
+  renderFavoriteButton,
+}) => {
   const auction = useAuction({ auctionId, queryConfig: { refetchInterval: 5000 } });
 
   const [selectedImgIdx, setSelectedImgIdx] = useState(0);
@@ -119,6 +124,8 @@ export const AuctionView = ({ auctionId, publicBids = [], renderBiddingActions }
                 Lô số: #AUC-{a.auctionId}
               </span>
             </div>
+
+            {renderFavoriteButton?.(a)}
 
             <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-lg border border-[#E5E5E9] bg-white/95 p-2.5 text-[#09080E] shadow-sm backdrop-blur-md">
               <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#166534] bg-[#F0FDF4] text-[#166534]">

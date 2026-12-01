@@ -70,6 +70,10 @@ export const paths = {
         path: 'bidding/results',
         getHref: () => '/app/bidding/results',
       },
+      watchlist: {
+        path: 'bidding/watchlist',
+        getHref: () => '/app/bidding/watchlist',
+      },
     },
     notifications: {
       path: 'notifications',

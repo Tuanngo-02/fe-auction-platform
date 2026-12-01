@@ -42,10 +42,13 @@ const ERROR_KEY_MESSAGES = {
   'error.registrationcancelled': 'Đăng ký tham gia đã bị hủy',
   'error.alreadydeposited': 'Bạn đã đặt cọc cho phiên đấu giá này',
   'error.walletnotfound': 'Ví người dùng chưa được khởi tạo',
-  'error.insufficientbalance': 'Số dư ví không đủ để đặt cọc',
+  'error.insufficientbalance': 'Số dư ví khả dụng không đủ để thực hiện giao dịch',
   'error.auctionnotfound': 'Phiên đấu giá không tồn tại',
   'error.unauthorized': 'Bạn chưa đăng nhập',
   'error.usernotfound': 'Tài khoản không tồn tại',
+  'error.sellercannotwatchlist': 'Không thể thêm phiên đấu giá từ sản phẩm của bạn',
+  'error.auctionnotwatchable':
+    'Chỉ có thể thêm phiên đấu giá sắp diễn ra hoặc đang diễn ra vào danh sách yêu thích',
 };
 
 export const getErrorMessage = (error) => {
