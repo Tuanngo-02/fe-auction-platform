@@ -8,6 +8,7 @@ import { AddressBook } from '@/features/users/components/address-book';
 import { ChangePasswordForm } from '@/features/users/components/change-password-form';
 import { ProfileEditForm } from '@/features/users/components/profile-edit-form';
 import { SellerVerificationForm } from '@/features/users/components/seller-verification-form';
+import { useUploadAvatar } from '@/features/users/api/profile';
 import { useUser } from '@/lib/auth';
 import { cn } from '@/utils/cn';
 import { formatCurrency } from '@/utils/format';
@@ -62,10 +63,18 @@ const ProfileOverview = ({ user, onTabChange }) => {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-5">
             <div className="relative shrink-0">
-              <div className="h-20 w-20 rounded-full border-2 border-[#FE6807] bg-white p-1 shadow-sm">
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#FE6807] to-[#E05600] text-2xl font-extrabold tracking-wider text-white">
-                  {initial}
-                </div>
+              <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-[#FE6807] bg-white p-1 shadow-sm">
+                {user.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={displayName}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#FE6807] to-[#E05600] text-2xl font-extrabold tracking-wider text-white">
+                    {initial}
+                  </div>
+                )}
               </div>
               <div
                 className="absolute bottom-0 right-0 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#166534] text-white shadow-xs"
@@ -334,6 +343,7 @@ const ProfileRoute = () => {
   const activeTab = searchParams.get('tab') || 'overview';
   const setActiveTab = (tab) => setSearchParams(tab === 'overview' ? {} : { tab });
   const user = useUser();
+  const uploadAvatar = useUploadAvatar();
   const u = user.data;
   if (!u) return null;
 
@@ -414,12 +424,36 @@ const ProfileRoute = () => {
           <div className="border-b border-[#E5E5E9] pb-4">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-[#FE6807] bg-[#FFF7ED] text-lg font-bold text-[#FE6807] shadow-sm">
-                  {initials}
-                </div>
-                <div className="absolute -bottom-1 -right-1 rounded-full border-2 border-white bg-[#166534] p-0.5 text-white shadow-xs">
-                  <span className="material-symbols-outlined block text-[12px]">verified</span>
-                </div>
+                {u.avatarUrl ? (
+                  <img
+                    src={u.avatarUrl}
+                    alt={displayName}
+                    className="h-[52px] w-[52px] rounded-full border-2 border-[#FE6807] object-cover shadow-sm"
+                  />
+                ) : (
+                  <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-[#FE6807] bg-[#FFF7ED] text-lg font-bold text-[#FE6807] shadow-sm">
+                    {initials}
+                  </div>
+                )}
+                <label
+                  title="Đổi ảnh đại diện"
+                  className="absolute -bottom-1 -right-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#09080E] text-white shadow-xs transition hover:bg-[#FE6807]"
+                >
+                  <span className="material-symbols-outlined block text-[13px]">photo_camera</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="hidden"
+                    disabled={uploadAvatar.isPending}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        uploadAvatar.mutate(file);
+                        e.target.value = '';
+                      }
+                    }}
+                  />
+                </label>
               </div>
               <div className="min-w-0 flex-1">
                 <h2 className="truncate text-sm font-bold text-[#09080E]">{displayName}</h2>
