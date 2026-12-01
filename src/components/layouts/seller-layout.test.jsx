@@ -27,7 +27,7 @@ describe('SellerLayout', () => {
     vi.clearAllMocks();
   });
 
-  it('hiển thị đúng 6 mục navbar bên trái theo đúng thứ tự', () => {
+  it('hiển thị đúng 7 mục navbar bên trái theo đúng thứ tự', () => {
     renderWithProviders(
       <SellerLayout>
         <div>Nội dung trang</div>
@@ -43,6 +43,7 @@ describe('SellerLayout', () => {
       'Phiên đấu giá',
       'Đơn hàng bán',
       'Doanh thu',
+      'Ví của tôi',
       'Hỗ trợ & khiếu nại',
     ];
     expect(links).toHaveLength(expectedLabels.length);
@@ -55,6 +56,7 @@ describe('SellerLayout', () => {
       '/seller/auctions',
       '/seller/orders',
       '/seller/revenue',
+      '/seller/wallet',
       '/seller/complaints',
     ]);
   });
