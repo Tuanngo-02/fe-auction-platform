@@ -32,6 +32,10 @@ export const paths = {
     path: '/auctions/:auctionId',
     getHref: (id) => `/auctions/${id}`,
   },
+  auctionLive: {
+    path: '/auctions/:auctionId/live',
+    getHref: (id) => `/auctions/${id}/live`,
+  },
   seller: {
     path: '/sellers/:sellerId',
     getHref: (id) => `/sellers/${id}`,
@@ -52,6 +56,20 @@ export const paths = {
     sellerHome: {
       path: 'seller',
       getHref: () => '/app/seller',
+    },
+    bidding: {
+      participated: {
+        path: 'bidding/participated',
+        getHref: () => '/app/bidding/participated',
+      },
+      history: {
+        path: 'bidding/history',
+        getHref: () => '/app/bidding/history',
+      },
+      results: {
+        path: 'bidding/results',
+        getHref: () => '/app/bidding/results',
+      },
     },
     notifications: {
       path: 'notifications',

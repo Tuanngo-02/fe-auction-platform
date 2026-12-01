@@ -7,6 +7,9 @@ export const TX_TYPES = {
   WITHDRAWAL: { label: 'Rút tiền', icon: 'north_east', tone: 'out' },
   DEPOSIT_LOCK: { label: 'Khóa cọc', icon: 'lock', tone: 'out' },
   DEPOSIT_RELEASE: { label: 'Hoàn cọc', icon: 'lock_open', tone: 'in' },
+  DEPOSIT_REFUND: { label: 'Hoàn cọc (hủy đăng ký)', icon: 'lock_open', tone: 'in' },
+  BID_HOLD: { label: 'Giữ tiền đặt giá', icon: 'gavel', tone: 'out' },
+  BID_REFUND: { label: 'Hoàn tiền đặt giá', icon: 'undo', tone: 'in' },
   DEPOSIT_DEDUCT: { label: 'Khấu trừ cọc', icon: 'price_check', tone: 'neutral' },
   ORDER_PAYMENT: { label: 'Thanh toán đơn', icon: 'shopping_bag', tone: 'out' },
   REFUND: { label: 'Hoàn tiền', icon: 'currency_exchange', tone: 'in' },
@@ -17,6 +20,7 @@ export const TX_TYPE_TABS = [
   { value: 'TOPUP', label: 'Nạp tiền' },
   { value: 'WITHDRAWAL', label: 'Rút tiền' },
   { value: 'DEPOSIT', label: 'Cọc' },
+  { value: 'BID', label: 'Đặt giá' },
   { value: 'PAYMENT', label: 'Thanh toán' },
   { value: 'REFUND', label: 'Hoàn tiền' },
 ];
@@ -47,6 +51,7 @@ export const WITHDRAWAL_STATUSES = {
 export const DEPOSIT_STATUSES = {
   LOCKED: { label: 'Đang khóa', tone: 'brand' },
   RELEASED: { label: 'Đã hoàn', tone: 'success' },
+  REFUNDED: { label: 'Đã hoàn (hủy đăng ký)', tone: 'success' },
   DEDUCTED: { label: 'Đã khấu trừ', tone: 'neutral' },
   REFUNDING: { label: 'Đang xử lý hoàn', tone: 'pending' },
 };

@@ -150,6 +150,9 @@ export const WalletOverview = () => {
         <p className="text-xs text-[#62626C]">
           {formatCurrency(w.availableBalance)} khả dụng + {formatCurrency(w.lockedBalance)} khóa cọc
           + {formatCurrency(w.pendingWithdrawal)} chờ rút
+          {Number(w.bidHoldBalance) > 0 && (
+            <> + {formatCurrency(w.bidHoldBalance)} đang giữ cho giá đặt cao nhất</>
+          )}
         </p>
       </Card>
 

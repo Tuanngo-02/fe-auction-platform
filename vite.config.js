@@ -21,6 +21,11 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_APP_BACKEND_URL || 'http://localhost:8081',
           changeOrigin: true,
         },
+        '/ws': {
+          target: env.VITE_APP_BACKEND_URL || 'http://localhost:8081',
+          changeOrigin: true,
+          ws: true,
+        },
       },
     },
     preview: { port: 3000 },

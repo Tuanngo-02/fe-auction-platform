@@ -351,10 +351,20 @@ const ProfileRoute = () => {
       label: 'Các phiên đã tham gia',
       icon: 'gavel',
       count: u.participatedCount ?? 0,
-      to: paths.auctions.getHref(),
+      to: paths.app.bidding.participated.getHref(),
     },
-    { id: 'bid-history', label: 'Lịch sử đấu giá cá nhân', icon: 'history', to: paths.auctions.getHref() },
-    { id: 'results', label: 'Kết quả đấu giá của tôi', icon: 'emoji_events', to: paths.auctions.getHref() },
+    {
+      id: 'bid-history',
+      label: 'Lịch sử đấu giá cá nhân',
+      icon: 'history',
+      to: paths.app.bidding.history.getHref(),
+    },
+    {
+      id: 'results',
+      label: 'Kết quả đấu giá của tôi',
+      icon: 'emoji_events',
+      to: paths.app.bidding.results.getHref(),
+    },
     {
       id: 'watchlist',
       label: 'Danh sách phiên yêu thích',
