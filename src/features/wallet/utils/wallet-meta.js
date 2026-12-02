@@ -102,13 +102,15 @@ export const useWalletPaths = () => {
   return {
     seller,
     wallet: p.wallet.getHref(),
-    topup: p.walletTopup.getHref(),
-    topupResult: (ref) => p.walletTopupResult.getHref(ref),
-    sandbox: (ref) => p.walletSandbox.getHref(ref),
-    sepay: (ref) => p.walletSepay.getHref(ref),
-    /** Trang thanh toán theo cổng của giao dịch nạp. */
+    topup: paths.app.walletTopup.getHref(),
+    topupResult: (ref) => paths.app.walletTopupResult.getHref(ref),
+    sandbox: (ref) => paths.app.walletSandbox.getHref(ref),
+    sepay: (ref) => paths.app.walletSepay.getHref(ref),
+    /** Trang thanh toán theo cổng của giao dịch nạp (chỉ ở cổng Bidder /app). */
     gatewayPage: (gateway, ref) =>
-      gateway === 'SEPAY' ? p.walletSepay.getHref(ref) : p.walletSandbox.getHref(ref),
+      gateway === 'SEPAY'
+        ? paths.app.walletSepay.getHref(ref)
+        : paths.app.walletSandbox.getHref(ref),
     withdraw: p.walletWithdraw.getHref(),
     transactions: p.walletTransactions.getHref(),
     deposits: paths.app.deposits.getHref(),
