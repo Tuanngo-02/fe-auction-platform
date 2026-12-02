@@ -327,6 +327,58 @@ export const createAppRouter = () =>
           path: paths.adminPortal.supportComplaint.path,
           lazy: () => import('./routes/admin/support/complaint-detail').then(convert),
         },
+        {
+          path: paths.adminPortal.financeOverview.path,
+          lazy: () => import('./routes/admin/finance/overview').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeTopups.path,
+          lazy: () => import('./routes/admin/finance/topups').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeWithdrawals.path,
+          lazy: () => import('./routes/admin/finance/withdrawals').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeWithdrawal.path,
+          lazy: () => import('./routes/admin/finance/withdrawal-detail').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeDeposits.path,
+          lazy: () => import('./routes/admin/finance/deposits').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeDeposit.path,
+          lazy: () => import('./routes/admin/finance/deposit-detail').then(convert),
+        },
+        {
+          path: paths.adminPortal.financePayments.path,
+          lazy: () => import('./routes/admin/finance/payments').then(convert),
+        },
+        {
+          path: paths.adminPortal.financePayment.path,
+          lazy: () => import('./routes/admin/finance/payment-detail').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeRevenue.path,
+          lazy: () => import('./routes/admin/finance/revenue').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeFeePolicy.path,
+          lazy: () => import('./routes/admin/finance/fee-policy').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeTransactions.path,
+          lazy: () => import('./routes/admin/finance/transactions').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeAbnormal.path,
+          lazy: () => import('./routes/admin/finance/abnormal').then(convert),
+        },
+        {
+          path: paths.adminPortal.financeRefunds.path,
+          lazy: () => import('./routes/admin/finance/refunds').then(convert),
+        },
       ],
     },
     {
