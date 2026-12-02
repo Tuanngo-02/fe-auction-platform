@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import { Button } from '@/components/ui/button/button';
 import { getErrorMessage } from '@/lib/api-client';
 import { useUser } from '@/lib/auth';
@@ -9,8 +7,7 @@ import { useConfirmDeposit } from '../api/bidding-api';
 
 export const DepositConfirmModal = ({ auction, open, onClose, onDeposited }) => {
   const user = useUser();
-  const defaultAmount = Math.max(100000, Math.round(Number(auction?.startingPrice || 0) * 0.1));
-  const [amount, setAmount] = useState(defaultAmount);
+  const amount = Math.round(Number(auction?.startingPrice || 0) * 0.1);
 
   const depositMutation = useConfirmDeposit({
     onSuccess: (data) => {
@@ -66,18 +63,17 @@ export const DepositConfirmModal = ({ auction, open, onClose, onDeposited }) => 
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#09080E]">
-              Số tiền đặt cọc (VNĐ)
-            </label>
-            <input
-              type="number"
-              min={1000}
-              step={1000}
-              value={amount}
-              onChange={(e) => setAmount(Number(e.target.value))}
-              className="h-11 w-full rounded-lg border border-[#7B7B85] px-3.5 font-mono text-sm font-bold text-[#09080E] focus:border-[#09080E] focus:outline-none"
-            />
+          <div className="rounded-xl border border-[#E5E5E9] bg-[#F7F7F5] p-3.5 text-xs text-[#62626C]">
+            <div className="flex items-center justify-between">
+              <span>Giá khởi điểm phiên đấu giá:</span>
+              <strong className="font-mono text-[#09080E]">
+                {formatCurrency(auction.startingPrice ?? 0)}
+              </strong>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between">
+              <span>Quy định tiền đặt cọc (10% giá khởi điểm):</span>
+              <strong className="font-mono text-[#FE6807]">{formatCurrency(amount)}</strong>
+            </div>
           </div>
 
           {insufficient && (

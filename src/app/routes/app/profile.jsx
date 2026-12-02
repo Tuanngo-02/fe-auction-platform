@@ -387,14 +387,9 @@ const ProfileRoute = () => {
       label: 'Đơn hàng của tôi',
       icon: 'receipt_long',
       count: u.ordersCount ?? 0,
-      to: paths.auctions.getHref(),
+      to: paths.app.orders.getHref(),
     },
-    {
-      id: 'wallet',
-      label: 'Ví ký quỹ & thanh toán',
-      icon: 'account_balance_wallet',
-      to: paths.app.wallet.getHref(),
-    },
+    { id: 'wallet', label: 'Ví ký quỹ & thanh toán', icon: 'account_balance_wallet', to: paths.app.wallet.getHref() },
   ];
 
   const currentItem = profileMenuItems.find((m) => m.id === activeTab);

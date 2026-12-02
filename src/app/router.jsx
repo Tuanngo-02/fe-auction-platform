@@ -93,6 +93,14 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/app/order-review').then(convert),
         },
         {
+          path: paths.app.orderPay.path,
+          lazy: () => import('./routes/app/order-pay').then(convert),
+        },
+        {
+          path: paths.app.orderPaymentResult.path,
+          lazy: () => import('./routes/app/order-payment-result').then(convert),
+        },
+        {
           path: paths.app.complaints.path,
           lazy: () => import('./routes/app/complaints').then(convert),
         },
@@ -135,6 +143,14 @@ export const createAppRouter = () =>
         {
           path: paths.app.deposits.path,
           lazy: () => import('./routes/app/deposits').then(convert),
+        },
+        {
+          path: paths.app.orders.path,
+          lazy: () => import('./routes/app/orders').then(convert),
+        },
+        {
+          path: paths.app.orderDetail.path,
+          lazy: () => import('./routes/app/order-detail').then(convert),
         },
       ],
     },

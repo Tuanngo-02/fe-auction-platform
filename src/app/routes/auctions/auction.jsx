@@ -10,6 +10,7 @@ import {
 import { CancelRegistrationModal } from '@/features/bidding/components/cancel-registration-modal';
 import { DepositConfirmModal } from '@/features/bidding/components/deposit-confirm-modal';
 import { RegisterAuctionModal } from '@/features/bidding/components/register-auction-modal';
+import { ReportAuctionModal } from '@/features/reports/components/report-auction-modal';
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
@@ -38,6 +39,7 @@ const AuctionRoute = () => {
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showDepositModal, setShowDepositModal] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   const publicBidsRaw = publicBidsQuery.data?.items ?? publicBidsQuery.data ?? [];
   const publicBids = Array.isArray(publicBidsRaw) ? publicBidsRaw : [];
@@ -189,6 +191,32 @@ const AuctionRoute = () => {
             </>
           );
         }}
+        renderReportAction={(a) => (
+          <button
+            type="button"
+            onClick={() => {
+              if (!user.data) {
+                navigate(paths.auth.login.getHref(paths.auction.getHref(a.auctionId)));
+                return;
+              }
+              const sellerId = a.product?.seller?.sellerId;
+              if (sellerId && Number(sellerId) === Number(user.data?.userId)) {
+                addNotification({
+                  type: 'error',
+                  title: 'Không thể báo cáo',
+                  message: 'Không thể báo cáo phiên đấu giá từ sản phẩm của bạn.',
+                });
+                return;
+              }
+              setActiveAuction(a);
+              setShowReportModal(true);
+            }}
+            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] text-xs font-semibold text-[#62626C] transition-colors hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+          >
+            <span className="material-symbols-outlined text-base">flag</span>
+            <span>Báo cáo vi phạm phiên đấu giá</span>
+          </button>
+        )}
       />
 
       <RegisterAuctionModal
@@ -214,6 +242,12 @@ const AuctionRoute = () => {
         open={showCancelModal}
         onClose={() => setShowCancelModal(false)}
         onCancelled={() => setShowCancelModal(false)}
+      />
+
+      <ReportAuctionModal
+        auction={activeAuction}
+        open={showReportModal}
+        onClose={() => setShowReportModal(false)}
       />
     </>
   );
