@@ -308,6 +308,34 @@ export const paths = {
       path: 'auction/cancellation-requests',
       getHref: () => '/admin/auction/cancellation-requests',
     },
+    financeOverview: { path: 'finance', getHref: () => '/admin/finance' },
+    financeTopups: { path: 'finance/topups', getHref: () => '/admin/finance/topups' },
+    financeWithdrawals: {
+      path: 'finance/withdrawals',
+      getHref: () => '/admin/finance/withdrawals',
+    },
+    financeWithdrawal: {
+      path: 'finance/withdrawals/:withdrawalId',
+      getHref: (id) => `/admin/finance/withdrawals/${id}`,
+    },
+    financeDeposits: { path: 'finance/deposits', getHref: () => '/admin/finance/deposits' },
+    financeDeposit: {
+      path: 'finance/deposits/:depositId',
+      getHref: (id) => `/admin/finance/deposits/${id}`,
+    },
+    financePayments: { path: 'finance/payments', getHref: () => '/admin/finance/payments' },
+    financePayment: {
+      path: 'finance/payments/:paymentId',
+      getHref: (id) => `/admin/finance/payments/${id}`,
+    },
+    financeRevenue: { path: 'finance/revenue', getHref: () => '/admin/finance/revenue' },
+    financeFeePolicy: { path: 'finance/fee-policy', getHref: () => '/admin/finance/fee-policy' },
+    financeTransactions: {
+      path: 'finance/transactions',
+      getHref: () => '/admin/finance/transactions',
+    },
+    financeAbnormal: { path: 'finance/abnormal', getHref: () => '/admin/finance/abnormal' },
+    financeRefunds: { path: 'finance/refunds', getHref: () => '/admin/finance/refunds' },
     supportComplaints: {
       path: 'support/complaints',
       getHref: (status) =>
