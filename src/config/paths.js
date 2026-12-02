@@ -87,6 +87,14 @@ export const paths = {
       path: 'orders/:orderId/review',
       getHref: (orderId) => `/app/orders/${orderId}/review`,
     },
+    orderPay: {
+      path: 'orders/:orderId/pay',
+      getHref: (orderId) => `/app/orders/${orderId}/pay`,
+    },
+    orderPaymentResult: {
+      path: 'orders/:orderId/payment-result',
+      getHref: (orderId) => `/app/orders/${orderId}/payment-result`,
+    },
     complaints: {
       path: 'complaints',
       getHref: () => '/app/complaints',
@@ -122,6 +130,14 @@ export const paths = {
     deposits: {
       path: 'deposits',
       getHref: () => '/app/deposits',
+    },
+    orders: {
+      path: 'orders',
+      getHref: () => '/app/orders',
+    },
+    orderDetail: {
+      path: 'orders/:orderId',
+      getHref: (orderId) => `/app/orders/${orderId}`,
     },
     complaintNew: {
       path: 'complaints/new',

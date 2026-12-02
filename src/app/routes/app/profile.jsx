@@ -387,9 +387,9 @@ const ProfileRoute = () => {
       label: 'Đơn hàng của tôi',
       icon: 'receipt_long',
       count: u.ordersCount ?? 0,
-      to: paths.auctions.getHref(),
+      to: paths.app.orders.getHref(),
     },
-    { id: 'wallet', label: 'Ví ký quỹ & thanh toán', icon: 'account_balance_wallet', to: paths.auctions.getHref() },
+    { id: 'wallet', label: 'Ví ký quỹ & thanh toán', icon: 'account_balance_wallet', to: paths.app.wallet.getHref() },
   ];
 
   const currentItem = profileMenuItems.find((m) => m.id === activeTab);
@@ -469,12 +469,12 @@ const ProfileRoute = () => {
             <div className="mt-3.5 rounded-xl border border-[#E5E5E9] bg-[#F7F7F5] p-3">
               <div className="flex items-center justify-between text-xs font-medium text-[#62626C]">
                 <span>Ví ký quỹ khả dụng</span>
-                <button
-                  type="button"
+                <Link
+                  to={paths.app.walletTopup.getHref()}
                   className="flex items-center gap-0.5 text-[11px] font-bold text-[#FE6807] hover:underline"
                 >
                   + Nạp thêm
-                </button>
+                </Link>
               </div>
               <div className="mt-1 font-mono text-base font-bold text-[#09080E]">
                 {formatCurrency(u.availableBalance ?? 0)}
