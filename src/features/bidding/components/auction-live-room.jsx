@@ -89,7 +89,9 @@ export const AuctionLiveRoom = ({ auctionId }) => {
       setPendingConfirmAmount(amount);
       return;
     }
-    placeBid(amount);
+    if (placeBid(amount)) {
+      setCustomBid('');
+    }
   };
 
   return (
@@ -451,7 +453,9 @@ export const AuctionLiveRoom = ({ auctionId }) => {
                 onClick={() => {
                   const amt = pendingConfirmAmount;
                   setPendingConfirmAmount(null);
-                  placeBid(amt);
+                  if (placeBid(amt)) {
+                    setCustomBid('');
+                  }
                 }}
               >
                 Xác nhận đặt giá

@@ -39,6 +39,26 @@ export const useAuctionRoomWs = ({ auctionId, bidderId, enabled = true }) => {
           try {
             const payload = JSON.parse(msg.body);
             setLastEvent(payload);
+            if (payload?.event === 'NEW_BID' && payload?.currentPrice != null) {
+              qc.setQueryData(['auction', String(auctionId)], (prev) => {
+                if (!prev) return prev;
+                const inner = prev.data ?? prev;
+                const updated = {
+                  ...inner,
+                  currentPrice: payload.currentPrice,
+                  bidCount: Number(inner.bidCount ?? 0) + 1,
+                };
+                return prev.data ? { ...prev, data: updated } : updated;
+              });
+            }
+            if (payload?.event === 'AUCTION_EXTENDED' && payload?.newEndAt) {
+              qc.setQueryData(['auction', String(auctionId)], (prev) => {
+                if (!prev) return prev;
+                const inner = prev.data ?? prev;
+                const updated = { ...inner, endAt: payload.newEndAt };
+                return prev.data ? { ...prev, data: updated } : updated;
+              });
+            }
             qc.invalidateQueries({ queryKey: ['auction', String(auctionId)] });
             qc.invalidateQueries({ queryKey: ['auction-bids', String(auctionId)] });
             qc.invalidateQueries({ queryKey: ['authenticated-user'] });
