@@ -346,5 +346,6 @@ export const paths = {
       getHref: (id) => `/admin/support/complaints/${id}`,
     },
     notifications: { path: 'notifications', getHref: () => '/admin/notifications' },
+    accounts: { path: 'accounts', getHref: () => '/admin/accounts' },
   },
 };

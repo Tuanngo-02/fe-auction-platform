@@ -9,9 +9,9 @@ import { getUserRoles } from '@/features/admin-auth/utils/admin-auth-utils';
 import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { useUser } from '@/lib/auth';
 
-/** Nhóm chức năng theo đường dẫn: /admin/auction/** → auction, /admin/support/** → support, /admin/finance/** → finance. */
+/** Nhóm chức năng theo đường dẫn: /admin/auction/** → auction, /admin/support/** → support, /admin/finance/** → finance, /admin/accounts → accounts. */
 const groupOfPath = (pathname) => {
-  const match = pathname.match(/^\/admin\/(auction|support|finance)(\/|$)/);
+  const match = pathname.match(/^\/admin\/(auction|support|finance|accounts)(\/|$)/);
   return match ? match[1] : null;
 };
 

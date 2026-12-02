@@ -30,6 +30,19 @@ const OVERVIEW_ITEM = {
  */
 export const ADMIN_NAV_GROUPS = [
   {
+    key: 'accounts',
+    title: 'Quản trị hệ thống',
+    roles: ['ROLE_SUPER_ADMIN'],
+    items: [
+      {
+        key: 'accounts',
+        name: 'Quản lý tài khoản',
+        to: paths.adminPortal.accounts.getHref(),
+        icon: 'manage_accounts',
+      },
+    ],
+  },
+  {
     key: 'auction',
     title: 'Quản trị đấu giá',
     roles: ['ROLE_AUCTION_ADMIN'],
