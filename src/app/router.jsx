@@ -204,22 +204,6 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/seller/wallet').then(convert),
         },
         {
-          path: paths.sellerPortal.walletTopup.path,
-          lazy: () => import('./routes/seller/wallet-topup').then(convert),
-        },
-        {
-          path: paths.sellerPortal.walletTopupResult.path,
-          lazy: () => import('./routes/seller/wallet-topup-result').then(convert),
-        },
-        {
-          path: paths.sellerPortal.walletSandbox.path,
-          lazy: () => import('./routes/seller/wallet-sandbox').then(convert),
-        },
-        {
-          path: paths.sellerPortal.walletSepay.path,
-          lazy: () => import('./routes/seller/wallet-sepay').then(convert),
-        },
-        {
           path: paths.sellerPortal.walletWithdraw.path,
           lazy: () => import('./routes/seller/wallet-withdraw').then(convert),
         },
