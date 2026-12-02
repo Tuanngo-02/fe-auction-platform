@@ -33,6 +33,18 @@ describe('admin navbar theo vai trò', () => {
     expect(all).toContain('Kiểm duyệt sản phẩm');
     expect(all).toContain('Tiếp nhận khiếu nại');
     expect(nav.showGroupTitles).toBe(true);
+    expect(all).toContain('Quản lý tài khoản');
+  });
+
+  it('Chỉ Super Admin thấy Quản lý tài khoản', () => {
+    for (const role of [
+      'ROLE_SYSTEM_ADMIN',
+      'ROLE_AUCTION_ADMIN',
+      'ROLE_FINANCE_ADMIN',
+      'ROLE_SUPPORT_ADMIN',
+    ]) {
+      expect(names(getAdminNav([role]))).not.toContain('Quản lý tài khoản');
+    }
   });
 
   it('Bidder không phải admin', () => {
