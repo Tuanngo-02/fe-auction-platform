@@ -49,6 +49,12 @@ const ERROR_KEY_MESSAGES = {
   'error.sellercannotwatchlist': 'Không thể thêm phiên đấu giá từ sản phẩm của bạn',
   'error.auctionnotwatchable':
     'Chỉ có thể thêm phiên đấu giá sắp diễn ra hoặc đang diễn ra vào danh sách yêu thích',
+  'error.sellercannotreport': 'Không thể báo cáo phiên đấu giá từ sản phẩm của bạn',
+  'error.alreadyreported': 'Bạn đã gửi báo cáo cho phiên đấu giá này rồi',
+  'error.alreadycompleted': 'Đơn hàng đã được thanh toán trước đó',
+  'error.gatewaydisabled': 'Cổng thanh toán này chưa được kích hoạt, vui lòng chọn phương thức khác',
+  'error.invalidamount': 'Số tiền thanh toán không khớp với số tiền cần trả',
+  'error.invalidpaymentmethod': 'Phương thức thanh toán không hợp lệ',
 };
 
 export const getErrorMessage = (error) => {

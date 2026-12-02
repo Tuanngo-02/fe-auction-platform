@@ -47,6 +47,7 @@ export const AuctionView = ({
   publicBids = [],
   renderBiddingActions,
   renderFavoriteButton,
+  renderReportAction,
 }) => {
   const auction = useAuction({ auctionId, queryConfig: { refetchInterval: 5000 } });
 
@@ -317,6 +318,8 @@ export const AuctionView = ({
                 </Link>
               </div>
             )}
+
+            {renderReportAction?.(a)}
           </div>
         </div>
       </div>
