@@ -82,10 +82,12 @@ export const WalletOverview = () => {
         description="1 coin = 1 VNĐ. Số dư khả dụng dùng để đặt cọc, thanh toán hoặc rút về ngân hàng."
         actions={
           <>
-            <ActionLink to={wp.topup} variant="primary" icon="add_circle">
-              Nạp tiền
-            </ActionLink>
-            <ActionLink to={wp.withdraw} icon="payments">
+            {!wp.seller && (
+              <ActionLink to={wp.topup} variant="primary" icon="add_circle">
+                Nạp tiền
+              </ActionLink>
+            )}
+            <ActionLink to={wp.withdraw} variant={wp.seller ? 'primary' : 'secondary'} icon="payments">
               Rút tiền
             </ActionLink>
             <ActionLink to={wp.transactions} icon="receipt_long">
@@ -170,7 +172,11 @@ export const WalletOverview = () => {
           {recent.length === 0 ? (
             <EmptyBlock
               title="Chưa có giao dịch nào"
-              description="Nạp tiền vào ví để bắt đầu đặt cọc tham gia các phiên đấu giá."
+              description={
+                wp.seller
+                  ? 'Các giao dịch thanh toán đơn hàng và rút tiền từ ví sẽ hiển thị tại đây.'
+                  : 'Nạp tiền vào ví để bắt đầu đặt cọc tham gia các phiên đấu giá.'
+              }
             />
           ) : (
             <ul className="divide-y divide-[#E5E5E9] border-t border-[#E5E5E9]">
