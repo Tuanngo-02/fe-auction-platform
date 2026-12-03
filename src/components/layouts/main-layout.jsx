@@ -11,7 +11,7 @@ const navItems = [
   { name: 'Quy chế đấu giá', to: paths.home.getHref(), icon: 'policy', end: true },
 ];
 
-export const MainLayout = ({ children }) => {
+export const MainLayout = ({ children, notificationBell }) => {
   const user = useUser();
   const navigate = useNavigate();
   const [showSellerPopup, setShowSellerPopup] = useState(false);
@@ -104,14 +104,16 @@ export const MainLayout = ({ children }) => {
                   <span className="material-symbols-outlined text-2xl">account_balance_wallet</span>
                 </Link>
                 {/* Notification Bell */}
-                <button
-                  type="button"
-                  title="Thông báo hệ thống"
-                  className="relative rounded-lg p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  <span className="material-symbols-outlined text-2xl">notifications</span>
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#FE6807] ring-2 ring-[#09080E]" />
-                </button>
+                {notificationBell ?? (
+                  <Link
+                    to={paths.app.notifications.getHref()}
+                    title="Thông báo hệ thống"
+                    aria-label="Thông báo"
+                    className="relative rounded-lg p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <span className="material-symbols-outlined text-2xl">notifications</span>
+                  </Link>
+                )}
                 <div className="h-6 w-px bg-white/20" />
                 <Link
                   to={paths.app.profile.getHref()}
