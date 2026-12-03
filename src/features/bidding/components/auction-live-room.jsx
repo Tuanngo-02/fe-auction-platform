@@ -131,6 +131,43 @@ export const AuctionLiveRoom = ({ auctionId }) => {
         </div>
       )}
 
+      {lastEvent?.event === 'AUCTION_ENDED' && (
+        <div
+          role="status"
+          className={cn(
+            'mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium',
+            bidderId && lastEvent.winnerId && Number(lastEvent.winnerId) === bidderId
+              ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
+              : 'border-[#E5E5E9] bg-[#F7F7F5] text-[#09080E]',
+          )}
+        >
+          <div>
+            {lastEvent.winnerId != null ? (
+              bidderId && Number(lastEvent.winnerId) === bidderId ? (
+                <span>
+                  🎉 Chúc mừng! Phiên đấu giá đã kết thúc và bạn là người thắng cuộc với mức giá{' '}
+                  <strong className="font-mono">{formatCurrency(lastEvent.winningPrice)}</strong>.
+                </span>
+              ) : (
+                <span>
+                  Phiên đấu giá đã kết thúc. Người thắng cuộc:{' '}
+                  <strong className="font-mono">BID-{lastEvent.winnerId}</strong> với mức giá{' '}
+                  <strong className="font-mono">{formatCurrency(lastEvent.winningPrice)}</strong>.
+                </span>
+              )
+            ) : (
+              <span>Phiên đấu giá đã kết thúc — Không có lượt trả giá thắng cuộc hợp lệ.</span>
+            )}
+          </div>
+          <Link
+            to={paths.app.bidding.results.getHref()}
+            className="inline-flex items-center rounded-lg bg-[#09080E] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
+          >
+            Xem kết quả đấu giá
+          </Link>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* CỘT TRÁI (7 cols): Ảnh 16:9 + Lịch sử đặt giá Live */}
         <div className="flex flex-col gap-6 lg:col-span-7">
@@ -425,7 +462,7 @@ export const AuctionLiveRoom = ({ auctionId }) => {
       </div>
 
       {/* Confirm Bid Dialog */}
-      {pendingConfirmAmount !== null && (
+      {pendingConfirmAmount !== null && isActive && (
         <div
           role="dialog"
           aria-modal="true"
