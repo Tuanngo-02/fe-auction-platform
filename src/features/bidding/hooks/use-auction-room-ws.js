@@ -59,6 +59,21 @@ export const useAuctionRoomWs = ({ auctionId, bidderId, enabled = true }) => {
                 return prev.data ? { ...prev, data: updated } : updated;
               });
             }
+            if (payload?.event === 'AUCTION_ENDED') {
+              qc.setQueryData(['auction', String(auctionId)], (prev) => {
+                if (!prev) return prev;
+                const inner = prev.data ?? prev;
+                const updated = {
+                  ...inner,
+                  status: payload.status || 'FINISHED',
+                  ...(payload.winningPrice != null ? { currentPrice: payload.winningPrice } : {}),
+                };
+                return prev.data ? { ...prev, data: updated } : updated;
+              });
+              qc.invalidateQueries({ queryKey: ['my-auction-results'] });
+              qc.invalidateQueries({ queryKey: ['my-notifications'] });
+              qc.invalidateQueries({ queryKey: ['notifications-unread-count'] });
+            }
             qc.invalidateQueries({ queryKey: ['auction', String(auctionId)] });
             qc.invalidateQueries({ queryKey: ['auction-bids', String(auctionId)] });
             qc.invalidateQueries({ queryKey: ['authenticated-user'] });
