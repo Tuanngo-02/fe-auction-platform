@@ -13,6 +13,7 @@ import { useConditions } from '@/features/seller-products/api/get-conditions';
 import { useSellerProduct } from '@/features/seller-products/api/get-seller-product';
 import { useUpdateSellerProduct } from '@/features/seller-products/api/update-seller-product';
 import { uploadProductImage } from '@/features/seller-products/api/upload-product-image';
+import { AiImageVerificationList } from '@/features/seller-products/components/ai-image-verification-list';
 import { ApprovalStatusBadge } from '@/features/seller-products/components/product-status-badge';
 import { AutoAuctionFields } from '@/features/seller-products/components/auto-auction-fields';
 import { ProductInfoFields } from '@/features/seller-products/components/product-info-fields';
@@ -21,7 +22,13 @@ import {
   editSellerProductSchema,
   toProductPayload,
 } from '@/features/seller-products/components/product-schemas';
+import {
+  parseAiUploadError,
+  safeCreatePreviewUrl,
+  safeRevokePreviewUrl,
+} from '@/features/seller-products/utils/ai-image-upload';
 import { getErrorMessage } from '@/lib/api-client';
+import { useNotifications } from '@/stores/notifications';
 import { cn } from '@/utils/cn';
 
 const MAX_IMAGES = 10;
@@ -31,6 +38,7 @@ const ProductEditFormContent = ({ product }) => {
   const fileInputId = useId();
 
   const [newImages, setNewImages] = useState([]);
+  const [rejectedAiImages, setRejectedAiImages] = useState([]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
   const [imageCountError, setImageCountError] = useState('');
@@ -94,6 +102,7 @@ const ProductEditFormContent = ({ product }) => {
     setIsUploading(true);
 
     const uploaded = [];
+    const newRejectedAi = [];
     const failedMessages = [];
 
     for (const file of filesToUpload) {
@@ -103,10 +112,22 @@ const ProductEditFormContent = ({ product }) => {
           uploaded.push({
             fileUrl: result.fileUrl,
             fileName: result.fileName || file.name,
+            aiProbability: result.aiProbability ?? null,
+            aiLabel: result.aiLabel ?? null,
           });
         }
       } catch (error) {
-        failedMessages.push(`${file.name}: ${getErrorMessage(error)}`);
+        const parsed = parseAiUploadError(error, getErrorMessage);
+        if (parsed.isAiRejected) {
+          newRejectedAi.push({
+            id: `${file.name}-${Date.now()}-${Math.random()}`,
+            fileName: file.name,
+            aiPercent: parsed.aiPercent,
+            previewUrl: safeCreatePreviewUrl(file),
+          });
+        } else {
+          failedMessages.push(`${file.name}: ${parsed.message}`);
+        }
       }
     }
 
@@ -114,8 +135,32 @@ const ProductEditFormContent = ({ product }) => {
       setNewImages((prev) => [...prev, ...uploaded]);
     }
 
+    if (newRejectedAi.length > 0) {
+      setRejectedAiImages((prev) => [...prev, ...newRejectedAi]);
+    }
+
     if (failedMessages.length > 0) {
       setUploadError(`Một số ảnh không tải lên được: ${failedMessages.join('. ')}`);
+      useNotifications.getState().addNotification({
+        type: 'error',
+        title: 'Không thể tải ảnh',
+        message: failedMessages.join('. '),
+      });
+    } else if (newRejectedAi.length > 0) {
+      useNotifications.getState().addNotification({
+        type: 'warning',
+        title: 'Đã kiểm tra xong ảnh tải lên',
+        message:
+          uploaded.length > 0
+            ? `Đã tải ${uploaded.length} ảnh thật lên; phát hiện ${newRejectedAi.length} ảnh nghi ngờ AI.`
+            : `Phát hiện ${newRejectedAi.length} ảnh nghi ngờ do AI tạo (chưa lưu lên máy chủ).`,
+      });
+    } else if (uploaded.length > 0) {
+      useNotifications.getState().addNotification({
+        type: 'success',
+        title: 'Đã tải ảnh lên',
+        message: `Đã tải ${uploaded.length} ảnh thật lên thành công.`,
+      });
     }
 
     setIsUploading(false);
@@ -370,6 +415,25 @@ const ProductEditFormContent = ({ product }) => {
               <p role="alert" className="text-xs font-medium text-[#ba1a1a]">
                 {imageCountError}
               </p>
+            )}
+
+            {(newImages.length > 0 || rejectedAiImages.length > 0) && (
+              <AiImageVerificationList
+                realImages={newImages}
+                rejectedAiImages={rejectedAiImages}
+                onRemoveRealImage={(idx) =>
+                  setNewImages((prev) => prev.filter((_, i) => i !== idx))
+                }
+                onRemoveRejectedImage={(idToRemove) =>
+                  setRejectedAiImages((prev) => {
+                    const target = prev.find((item) => item.id === idToRemove);
+                    if (target?.previewUrl) {
+                      safeRevokePreviewUrl(target.previewUrl);
+                    }
+                    return prev.filter((item) => item.id !== idToRemove);
+                  })
+                }
+              />
             )}
           </div>
         </div>
