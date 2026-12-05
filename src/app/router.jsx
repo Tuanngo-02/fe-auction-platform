@@ -34,6 +34,10 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/auctions/auctions').then(convert),
         },
         {
+          path: paths.hotAuctions.path,
+          lazy: () => import('./routes/auctions/hot-auctions').then(convert),
+        },
+        {
           path: paths.auction.path,
           lazy: () => import('./routes/auctions/auction').then(convert),
         },

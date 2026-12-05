@@ -28,6 +28,10 @@ export const paths = {
     path: '/auctions',
     getHref: () => '/auctions',
   },
+  hotAuctions: {
+    path: '/auctions/hot',
+    getHref: (categoryId) => `/auctions/hot${categoryId ? `?categoryId=${categoryId}` : ''}`,
+  },
   auction: {
     path: '/auctions/:auctionId',
     getHref: (id) => `/auctions/${id}`,

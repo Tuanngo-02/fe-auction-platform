@@ -2,6 +2,12 @@ import { Link } from 'react-router';
 
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
+import { AuctionCard } from '@/features/auctions/components/auction-card';
+import {
+  HotAuctionsLink,
+  HotAuctionsSection,
+  RankBadge,
+} from '@/features/hot-auctions/components/hot-auctions-section';
 import { useUser } from '@/lib/auth';
 
 const LandingRoute = () => {
@@ -34,6 +40,20 @@ const LandingRoute = () => {
           )}
         </div>
       </section>
+      <div className="pb-16">
+        <HotAuctionsSection
+          limit={4}
+          renderCard={(auction) => (
+            <AuctionCard
+              auction={auction}
+              renderFavoriteButton={(a) => <RankBadge rank={a.rank} />}
+            />
+          )}
+          action={
+            <HotAuctionsLink to={paths.hotAuctions.getHref()}>Xem theo danh mục →</HotAuctionsLink>
+          }
+        />
+      </div>
     </>
   );
 };
