@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
 import { useCreateSellerProduct } from '@/features/seller-products/api/create-seller-product';
 import { uploadProductImage } from '@/features/seller-products/api/upload-product-image';
+import { AiImageVerificationList } from '@/features/seller-products/components/ai-image-verification-list';
 import { AutoAuctionFields } from '@/features/seller-products/components/auto-auction-fields';
 import { ProductInfoFields } from '@/features/seller-products/components/product-info-fields';
 import {
@@ -15,7 +16,13 @@ import {
   createSellerProductSchema,
   toProductPayload,
 } from '@/features/seller-products/components/product-schemas';
+import {
+  parseAiUploadError,
+  safeCreatePreviewUrl,
+  safeRevokePreviewUrl,
+} from '@/features/seller-products/utils/ai-image-upload';
 import { getErrorMessage } from '@/lib/api-client';
+import { useNotifications } from '@/stores/notifications';
 import { cn } from '@/utils/cn';
 
 const MAX_IMAGES = 10;
@@ -25,6 +32,7 @@ export const ProductCreateForm = () => {
   const fileInputId = useId();
 
   const [uploadedImages, setUploadedImages] = useState([]);
+  const [rejectedAiImages, setRejectedAiImages] = useState([]);
   const uploadedImagesRef = useRef([]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
@@ -78,15 +86,31 @@ export const ProductCreateForm = () => {
     setImageError('');
     setIsUploading(true);
     const newImages = [];
+    const newRejectedAi = [];
     const failed = [];
     for (const file of files.slice(0, remainingSlots)) {
       try {
         const result = await uploadProductImage(file);
         if (result?.fileUrl) {
-          newImages.push({ fileUrl: result.fileUrl, fileName: result.fileName || file.name });
+          newImages.push({
+            fileUrl: result.fileUrl,
+            fileName: result.fileName || file.name,
+            aiProbability: result.aiProbability ?? null,
+            aiLabel: result.aiLabel ?? null,
+          });
         }
       } catch (error) {
-        failed.push(`${file.name}: ${getErrorMessage(error)}`);
+        const parsed = parseAiUploadError(error, getErrorMessage);
+        if (parsed.isAiRejected) {
+          newRejectedAi.push({
+            id: `${file.name}-${Date.now()}-${Math.random()}`,
+            fileName: file.name,
+            aiPercent: parsed.aiPercent,
+            previewUrl: safeCreatePreviewUrl(file),
+          });
+        } else {
+          failed.push(`${file.name}: ${parsed.message}`);
+        }
       }
     }
     if (newImages.length > 0) {
@@ -99,10 +123,43 @@ export const ProductCreateForm = () => {
         { shouldValidate: true },
       );
     }
+    if (newRejectedAi.length > 0) {
+      setRejectedAiImages((prev) => [...prev, ...newRejectedAi]);
+    }
     if (failed.length > 0) {
       setUploadError(`Một số ảnh không tải lên được: ${failed.join('. ')}`);
+      useNotifications.getState().addNotification({
+        type: 'error',
+        title: 'Không thể tải ảnh',
+        message: failed.join('. '),
+      });
+    } else if (newRejectedAi.length > 0) {
+      useNotifications.getState().addNotification({
+        type: 'warning',
+        title: 'Đã kiểm tra xong ảnh tải lên',
+        message:
+          newImages.length > 0
+            ? `Đã tải ${newImages.length} ảnh thật lên; phát hiện ${newRejectedAi.length} ảnh nghi ngờ AI.`
+            : `Phát hiện ${newRejectedAi.length} ảnh nghi ngờ do AI tạo (chưa lưu lên máy chủ).`,
+      });
+    } else if (newImages.length > 0) {
+      useNotifications.getState().addNotification({
+        type: 'success',
+        title: 'Đã tải ảnh lên',
+        message: `Đã tải ${newImages.length} ảnh thật lên thành công.`,
+      });
     }
     setIsUploading(false);
+  };
+
+  const handleRemoveRejectedImage = (idToRemove) => {
+    setRejectedAiImages((prev) => {
+      const target = prev.find((item) => item.id === idToRemove);
+      if (target?.previewUrl) {
+        safeRevokePreviewUrl(target.previewUrl);
+      }
+      return prev.filter((item) => item.id !== idToRemove);
+    });
   };
 
   const handleRemoveImage = (indexToRemove) => {
@@ -278,33 +335,12 @@ export const ProductCreateForm = () => {
               )}
             </div>
 
-            <div className="space-y-3 rounded-xl border border-[#E5E5E9] bg-white p-5 shadow-[0_1px_2px_rgba(9,8,14,0.04)]">
-              <div className="flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined shrink-0 text-2xl text-[#FE6807]"
-                >
-                  smart_toy
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-[#09080E]">
-                    Kiểm tra tự động bằng AI (AI Image Verification)
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#62626C]">
-                    Hệ thống AI quét ảnh để phát hiện ảnh giả mạo hoặc ảnh do AI tạo. Chỉ có thể gửi
-                    duyệt khi ảnh đạt chuẩn.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center justify-between rounded-lg bg-[#F7F7F5] px-3 py-2 text-xs">
-                <span className="text-[#62626C]">Trạng thái xác thực ảnh:</span>
-                <span className="font-semibold text-[#09080E]">
-                  {uploadedImages.length === 0
-                    ? 'Chưa có ảnh'
-                    : `${uploadedImages.length} ảnh sẽ được kiểm tra khi gửi`}
-                </span>
-              </div>
-            </div>
+            <AiImageVerificationList
+              realImages={uploadedImages}
+              rejectedAiImages={rejectedAiImages}
+              onRemoveRealImage={handleRemoveImage}
+              onRemoveRejectedImage={handleRemoveRejectedImage}
+            />
           </div>
         </div>
 

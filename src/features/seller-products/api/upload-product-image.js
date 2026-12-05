@@ -9,7 +9,7 @@ export const uploadProductImage = async (file) => {
   formData.append('file', file);
   formData.append('purpose', 'PRODUCT_IMAGE');
 
-  const res = await api.post('/files', formData);
+  const res = await api.post('/files', formData, { skipErrorNotification: true });
   return unwrapResponse(res);
 };
 

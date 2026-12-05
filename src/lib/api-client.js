@@ -55,6 +55,8 @@ const ERROR_KEY_MESSAGES = {
   'error.gatewaydisabled': 'Cổng thanh toán này chưa được kích hoạt, vui lòng chọn phương thức khác',
   'error.invalidamount': 'Số tiền thanh toán không khớp với số tiền cần trả',
   'error.invalidpaymentmethod': 'Phương thức thanh toán không hợp lệ',
+  'error.aigeneratedimage': 'Ảnh có dấu hiệu do AI tạo và chưa được lưu lên máy chủ',
+  'error.aicheckunavailable': 'Không thể kết nối dịch vụ kiểm tra AI lúc này, vui lòng thử lại sau',
 };
 
 export const getErrorMessage = (error) => {
