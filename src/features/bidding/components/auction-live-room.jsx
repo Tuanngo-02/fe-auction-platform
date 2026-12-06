@@ -126,7 +126,8 @@ export const AuctionLiveRoom = ({ auctionId }) => {
 
       {lastEvent?.event === 'AUCTION_EXTENDED' && (
         <div className="mb-4 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-sm font-medium text-[#854D0E]">
-          Phiên vừa được tự động gia hạn tới {formatDateTime(lastEvent.newEndAt)} ({lastEvent.reason}
+          Phiên vừa được tự động gia hạn tới {formatDateTime(lastEvent.newEndAt)} (
+          {lastEvent.reason}
           ).
         </div>
       )}
@@ -478,11 +479,7 @@ export const AuctionLiveRoom = ({ auctionId }) => {
               cho phiên #AUC-{a.auctionId}? Lệnh hợp lệ không thể rút lại.
             </p>
             <div className="mt-6 flex justify-end gap-3">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setPendingConfirmAmount(null)}
-              >
+              <Button type="button" variant="outline" onClick={() => setPendingConfirmAmount(null)}>
                 Hủy
               </Button>
               <Button

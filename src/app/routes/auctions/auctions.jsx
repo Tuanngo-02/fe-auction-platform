@@ -39,10 +39,7 @@ const AuctionsRoute = () => {
                   navigate(paths.auth.login.getHref(paths.auctions.getHref()));
                   return;
                 }
-                if (
-                  auction.sellerId &&
-                  Number(auction.sellerId) === Number(user.data.userId)
-                ) {
+                if (auction.sellerId && Number(auction.sellerId) === Number(user.data.userId)) {
                   addNotification({
                     type: 'error',
                     title: 'Không thể thêm',

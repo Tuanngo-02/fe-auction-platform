@@ -72,10 +72,16 @@ export const WatchlistList = () => {
       })
       .sort((a, b) => {
         if (sortBy === 'PRICE_DESC') {
-          return Number(b.currentPrice ?? b.startingPrice ?? 0) - Number(a.currentPrice ?? a.startingPrice ?? 0);
+          return (
+            Number(b.currentPrice ?? b.startingPrice ?? 0) -
+            Number(a.currentPrice ?? a.startingPrice ?? 0)
+          );
         }
         if (sortBy === 'PRICE_ASC') {
-          return Number(a.currentPrice ?? a.startingPrice ?? 0) - Number(b.currentPrice ?? b.startingPrice ?? 0);
+          return (
+            Number(a.currentPrice ?? a.startingPrice ?? 0) -
+            Number(b.currentPrice ?? b.startingPrice ?? 0)
+          );
         }
         return new Date(a.endAt || 0).getTime() - new Date(b.endAt || 0).getTime();
       });
@@ -156,9 +162,7 @@ export const WatchlistList = () => {
                     : 'text-[#62626C] hover:text-[#09080E]',
                 )}
               >
-                {tab.dot && (
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#B91C1C]" />
-                )}
+                {tab.dot && <span className="h-2 w-2 animate-pulse rounded-full bg-[#B91C1C]" />}
                 <span>{tab.label}</span>
                 <span className="tabular-nums opacity-80">({tab.count})</span>
               </button>
@@ -210,7 +214,9 @@ export const WatchlistList = () => {
       {/* Cards Grid */}
       {filteredItems.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#E5E5E9] bg-white p-12 text-center">
-          <span className="material-symbols-outlined text-4xl text-[#62626C]/50">favorite_border</span>
+          <span className="material-symbols-outlined text-4xl text-[#62626C]/50">
+            favorite_border
+          </span>
           <p className="mt-2 text-sm font-semibold text-[#09080E]">
             Chưa có phiên đấu giá nào trong danh sách yêu thích
           </p>

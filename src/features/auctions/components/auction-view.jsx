@@ -202,7 +202,8 @@ export const AuctionView = ({
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-lg">category</span>
                 <span>
-                  Danh mục: <strong className="text-[#09080E]">{product.categoryName || '—'}</strong>
+                  Danh mục:{' '}
+                  <strong className="text-[#09080E]">{product.categoryName || '—'}</strong>
                 </span>
               </div>
               <div className="flex items-center gap-2">

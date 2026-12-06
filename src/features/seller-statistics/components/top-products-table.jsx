@@ -63,7 +63,9 @@ export const TopProductsTable = ({ products = [] }) => {
                       </span>
                     )}
                     {product.productId && (
-                      <p className="font-mono text-[11px] text-[#62626C]">#PRD-{product.productId}</p>
+                      <p className="font-mono text-[11px] text-[#62626C]">
+                        #PRD-{product.productId}
+                      </p>
                     )}
                   </td>
                   <td className="whitespace-nowrap px-6 py-3 text-right font-bold text-[#09080E]">

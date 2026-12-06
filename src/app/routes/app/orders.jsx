@@ -179,7 +179,8 @@ const BidderOrdersRoute = () => {
                         </span>
                         <span className="text-[#E5E5E9]">|</span>
                         <span className="text-[#62626C]">
-                          Mã phiên: <strong className="text-[#09080E]">#AUC-{order.auctionId}</strong>
+                          Mã phiên:{' '}
+                          <strong className="text-[#09080E]">#AUC-{order.auctionId}</strong>
                         </span>
                         <span className="text-[#E5E5E9]">|</span>
                         <span className="text-[#62626C]">
@@ -245,7 +246,10 @@ const BidderOrdersRoute = () => {
                             </Link>
                             {order.trackingCode && (
                               <p className="text-xs text-[#62626C]">
-                                Vận đơn: <strong className="font-mono text-[#09080E]">{order.trackingCode}</strong>
+                                Vận đơn:{' '}
+                                <strong className="font-mono text-[#09080E]">
+                                  {order.trackingCode}
+                                </strong>
                                 {order.carrierName ? ` (${order.carrierName})` : ''}
                               </p>
                             )}

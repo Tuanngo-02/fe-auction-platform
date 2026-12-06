@@ -64,8 +64,7 @@ export const OrderPaymentView = ({ orderId }) => {
   }
 
   const s = summaryQuery.data;
-  const isPaid =
-    s.orderStatus && s.orderStatus !== 'PENDING_PAYMENT' && s.orderStatus !== 'UNPAID';
+  const isPaid = s.orderStatus && s.orderStatus !== 'PENDING_PAYMENT' && s.orderStatus !== 'UNPAID';
   const methods = Array.isArray(s.paymentMethods) ? s.paymentMethods : [];
   const insufficientWallet =
     paymentMethod === 'WALLET' && Number(s.availableBalance ?? 0) < Number(s.payableAmount ?? 0);
@@ -89,9 +88,7 @@ export const OrderPaymentView = ({ orderId }) => {
       <div className="rounded-xl border border-[#E5E5E9] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#09080E]">
-              Thanh toán sản phẩm thắng đấu giá
-            </h1>
+            <h1 className="text-2xl font-bold text-[#09080E]">Thanh toán sản phẩm thắng đấu giá</h1>
             <p className="mt-1 text-xs text-[#62626C]">
               Đơn hàng <strong className="font-mono text-[#09080E]">#ORD-{s.orderId}</strong> • Lô{' '}
               <strong className="font-mono text-[#09080E]">#AUC-{s.auctionId}</strong>
@@ -152,13 +149,11 @@ export const OrderPaymentView = ({ orderId }) => {
           {/* LEFT: Payment Methods */}
           <div className="space-y-4 lg:col-span-7">
             <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-xs text-[#854D0E]">
-              <strong className="block font-bold">
-                Nghĩa vụ thanh toán tài sản trúng đấu giá
-              </strong>
+              <strong className="block font-bold">Nghĩa vụ thanh toán tài sản trúng đấu giá</strong>
               <p className="mt-1 leading-relaxed">
                 Số tiền phải thanh toán được tính bằng{' '}
-                <strong>Giá thắng đấu giá - Tiền đặt cọc đã khóa</strong> (không thu thêm phí).
-                Sau khi thanh toán thành công, đơn hàng chuyển sang trạng thái{' '}
+                <strong>Giá thắng đấu giá - Tiền đặt cọc đã khóa</strong> (không thu thêm phí). Sau
+                khi thanh toán thành công, đơn hàng chuyển sang trạng thái{' '}
                 <strong>AWAITTING DELIVERY</strong>.
               </p>
             </div>
@@ -375,11 +370,7 @@ export const OrderPaymentView = ({ orderId }) => {
                   </p>
                 )}
                 <div className="flex justify-end gap-2 pt-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => setOtpModalOpen(false)}
-                  >
+                  <Button type="button" variant="outline" onClick={() => setOtpModalOpen(false)}>
                     Hủy
                   </Button>
                   <Button
@@ -451,11 +442,7 @@ export const OrderPaymentView = ({ orderId }) => {
                     Gửi lại OTP
                   </button>
                   <div className="flex gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => setOtpModalOpen(false)}
-                    >
+                    <Button type="button" variant="outline" onClick={() => setOtpModalOpen(false)}>
                       Đóng
                     </Button>
                     <Button

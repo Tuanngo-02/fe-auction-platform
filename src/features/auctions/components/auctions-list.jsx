@@ -101,7 +101,11 @@ export const AuctionsList = ({ renderFavoriteButton }) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Lọc trạng thái">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Lọc trạng thái"
+        >
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.value || 'ALL'}

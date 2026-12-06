@@ -12,11 +12,7 @@ import {
   useProcessWithdrawal,
 } from '../api/admin-finance';
 
-import {
-  FinancePagination,
-  FinanceSearchInput,
-  FinanceStatusBadge,
-} from './finance-status-badge';
+import { FinancePagination, FinanceSearchInput, FinanceStatusBadge } from './finance-status-badge';
 
 export const FinanceWithdrawalsView = () => {
   const [status, setStatus] = useState('');
@@ -181,9 +177,7 @@ export const FinanceWithdrawalDetailView = ({ withdrawalId }) => {
           </h2>
           <div className="flex justify-between">
             <span className="text-[#62626C]">Số tiền rút:</span>
-            <strong className="font-mono text-lg text-[#FE6807]">
-              {formatCurrency(w.amount)}
-            </strong>
+            <strong className="font-mono text-lg text-[#FE6807]">{formatCurrency(w.amount)}</strong>
           </div>
           <div className="flex justify-between">
             <span className="text-[#62626C]">Ngân hàng:</span>

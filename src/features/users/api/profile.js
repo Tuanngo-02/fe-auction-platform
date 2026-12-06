@@ -38,7 +38,11 @@ export const useChangePassword = ({ onSuccess } = {}) => {
   return useMutation({
     mutationFn: changePassword,
     onSuccess: (...args) => {
-      addNotification({ type: 'success', title: 'Thành công', message: 'Đã đổi mật khẩu, vui lòng đăng nhập lại' });
+      addNotification({
+        type: 'success',
+        title: 'Thành công',
+        message: 'Đã đổi mật khẩu, vui lòng đăng nhập lại',
+      });
       onSuccess?.(...args);
     },
   });

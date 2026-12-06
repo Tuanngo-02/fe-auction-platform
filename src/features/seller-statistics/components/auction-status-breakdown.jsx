@@ -37,8 +37,7 @@ export const AuctionStatusBreakdown = ({ items = [] }) => {
                     {meta.label}
                   </span>
                   <span className="font-semibold text-[#09080E]">
-                    {count} phiên{' '}
-                    <span className="font-normal text-[#62626C]">({percent}%)</span>
+                    {count} phiên <span className="font-normal text-[#62626C]">({percent}%)</span>
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#F0F0F2]">

@@ -47,7 +47,8 @@ const AuctionResultsRoute = () => {
                   Kết quả đấu giá của tôi
                 </h1>
                 <p className="mt-1 text-xs text-[#62626C]">
-                  Theo dõi các phiên đấu giá đã kết thúc, nghĩa vụ thanh toán và trạng thái bàn giao.
+                  Theo dõi các phiên đấu giá đã kết thúc, nghĩa vụ thanh toán và trạng thái bàn
+                  giao.
                 </p>
               </div>
               <Link
@@ -173,8 +174,8 @@ const AuctionResultsRoute = () => {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h4 className="text-sm font-bold text-[#854D0E]">
-                      Chúc mừng! Bạn có {unpaidWonRows.length} phiên trúng đấu giá cần hoàn tất thanh
-                      toán.
+                      Chúc mừng! Bạn có {unpaidWonRows.length} phiên trúng đấu giá cần hoàn tất
+                      thanh toán.
                     </h4>
                     <span className="rounded bg-[#FEF08A] px-2 py-0.5 text-[10px] font-bold uppercase text-[#854D0E]">
                       Cần hành động
@@ -283,7 +284,8 @@ const AuctionResultsRoute = () => {
                                 verified
                               </span>
                               <span>
-                                Người bán: <strong className="text-[#09080E]">{r.sellerName}</strong>
+                                Người bán:{' '}
+                                <strong className="text-[#09080E]">{r.sellerName}</strong>
                               </span>
                             </p>
                           )}

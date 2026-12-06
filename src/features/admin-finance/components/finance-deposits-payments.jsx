@@ -12,11 +12,7 @@ import {
   useFinancePaymentDetail,
 } from '../api/admin-finance';
 
-import {
-  FinancePagination,
-  FinanceSearchInput,
-  FinanceStatusBadge,
-} from './finance-status-badge';
+import { FinancePagination, FinanceSearchInput, FinanceStatusBadge } from './finance-status-badge';
 
 export const FinanceDepositsView = () => {
   const [status, setStatus] = useState('');
@@ -223,9 +219,7 @@ export const FinanceAuctionPaymentsView = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#09080E]">
-            FIN-07: Theo dõi thanh toán đấu giá
-          </h1>
+          <h1 className="text-2xl font-bold text-[#09080E]">FIN-07: Theo dõi thanh toán đấu giá</h1>
           <p className="mt-1 text-xs text-[#62626C]">
             Danh sách thanh toán đơn hàng thắng đấu giá từ người mua.
           </p>

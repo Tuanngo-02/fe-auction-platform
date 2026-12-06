@@ -41,7 +41,8 @@ export const RevenueChart = ({ data = [] }) => {
   const safeMax = maxValue > 0 ? maxValue : 1;
 
   const peakItem = data.reduce(
-    (best, item) => ((Number(item.orderValue) || 0) > (Number(best?.orderValue) || 0) ? item : best),
+    (best, item) =>
+      (Number(item.orderValue) || 0) > (Number(best?.orderValue) || 0) ? item : best,
     data[0],
   );
   const totalOrdersInPeriod = data.reduce((sum, item) => sum + (Number(item.orderCount) || 0), 0);
@@ -104,13 +105,7 @@ export const RevenueChart = ({ data = [] }) => {
                   stroke={step === 0 ? '#E5E5E9' : '#F0F0F2'}
                   strokeWidth="1"
                 />
-                <text
-                  x={PADDING_LEFT - 8}
-                  y={y + 4}
-                  textAnchor="end"
-                  fill="#62626C"
-                  fontSize="11"
-                >
+                <text x={PADDING_LEFT - 8} y={y + 4} textAnchor="end" fill="#62626C" fontSize="11">
                   {formatCompactVnd(tickValue)}
                 </text>
               </g>
@@ -147,7 +142,11 @@ export const RevenueChart = ({ data = [] }) => {
                 />
                 <rect
                   x={x}
-                  y={barHeight > 0 ? Math.min(y, PADDING_TOP + plotHeight - 2) : PADDING_TOP + plotHeight}
+                  y={
+                    barHeight > 0
+                      ? Math.min(y, PADDING_TOP + plotHeight - 2)
+                      : PADDING_TOP + plotHeight
+                  }
                   width={barWidth}
                   height={barHeight > 0 ? Math.max(2, barHeight) : 0}
                   rx="4"

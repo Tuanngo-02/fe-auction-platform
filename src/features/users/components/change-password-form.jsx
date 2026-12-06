@@ -31,7 +31,9 @@ export const ChangePasswordForm = () => {
   });
 
   const navigate = useNavigate();
-  const logout = useLogout({ onSuccess: () => navigate(paths.auth.login.getHref(), { replace: true }) });
+  const logout = useLogout({
+    onSuccess: () => navigate(paths.auth.login.getHref(), { replace: true }),
+  });
   // Backend thu hồi mọi phiên đăng nhập sau khi đổi mật khẩu -> đăng xuất và về trang đăng nhập.
   const changePwd = useChangePassword({
     onSuccess: () => {

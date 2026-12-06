@@ -5,10 +5,7 @@ import { paths } from '@/config/paths';
 import { AlsoInterestedSection } from '@/features/also-interested/components/also-interested-section';
 import { AuctionCard } from '@/features/auctions/components/auction-card';
 import { AuctionView } from '@/features/auctions/components/auction-view';
-import {
-  useAuctionPublicBids,
-  useParticipatedAuctions,
-} from '@/features/bidding/api/bidding-api';
+import { useAuctionPublicBids, useParticipatedAuctions } from '@/features/bidding/api/bidding-api';
 import { CancelRegistrationModal } from '@/features/bidding/components/cancel-registration-modal';
 import { DepositConfirmModal } from '@/features/bidding/components/deposit-confirm-modal';
 import { RegisterAuctionModal } from '@/features/bidding/components/register-auction-modal';

@@ -369,7 +369,9 @@ export const OrderReviewView = ({ orderId }) => {
                     </span>
                   ))}
                 </div>
-                <span className="text-sm font-bold text-[#AD4300]">{existingReview.rating} / 5</span>
+                <span className="text-sm font-bold text-[#AD4300]">
+                  {existingReview.rating} / 5
+                </span>
                 {RATING_LABELS[existingReview.rating] && (
                   <span className="text-xs font-medium text-[#62626C]">
                     ({RATING_LABELS[existingReview.rating]})
@@ -389,7 +391,10 @@ export const OrderReviewView = ({ orderId }) => {
           ) : (
             /* Trạng thái 3: Không được phép đánh giá */
             <section className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-6 py-12 text-center">
-              <span aria-hidden="true" className="material-symbols-outlined text-4xl text-[#854D0E]">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined text-4xl text-[#854D0E]"
+              >
                 info
               </span>
               <h2 className="text-base font-bold text-[#854D0E]">

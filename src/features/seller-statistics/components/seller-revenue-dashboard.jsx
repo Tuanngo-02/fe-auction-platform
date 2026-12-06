@@ -66,7 +66,8 @@ export const SellerRevenueDashboard = () => {
             Thống kê hiệu quả bán hàng
           </h1>
           <p className="mt-1 text-sm text-[#62626C]">
-            Theo dõi tổng giá trị đơn hàng, doanh thu đã thanh toán, tỉ lệ chốt phiên và top sản phẩm
+            Theo dõi tổng giá trị đơn hàng, doanh thu đã thanh toán, tỉ lệ chốt phiên và top sản
+            phẩm
           </p>
         </div>
 
@@ -260,7 +261,8 @@ export const SellerRevenueDashboard = () => {
               <p className="mt-2 border-t border-[#F0F0F2] pt-2 text-xs text-[#62626C]">
                 Đang diễn ra:{' '}
                 <span className="font-semibold text-[#FE6807]">{stats.activeAuctions}</span> · Đã
-                kết thúc: <span className="font-semibold text-[#09080E]">{stats.finishedAuctions}</span>
+                kết thúc:{' '}
+                <span className="font-semibold text-[#09080E]">{stats.finishedAuctions}</span>
               </p>
             </div>
 

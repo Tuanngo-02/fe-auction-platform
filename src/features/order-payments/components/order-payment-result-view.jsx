@@ -179,9 +179,7 @@ export const OrderPaymentResultView = ({ orderId }) => {
           </div>
           <div className="flex justify-between border-t border-[#E5E5E9] pt-3 text-base font-extrabold text-[#09080E]">
             <span>Số tiền thanh toán:</span>
-            <span className="font-mono text-xl text-[#FE6807]">
-              {formatCurrency(r.paidAmount)}
-            </span>
+            <span className="font-mono text-xl text-[#FE6807]">{formatCurrency(r.paidAmount)}</span>
           </div>
         </div>
 
