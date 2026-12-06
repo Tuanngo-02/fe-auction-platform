@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router';
 
 import { Head } from '@/components/seo/head';
 import { AuctionCard } from '@/features/auctions/components/auction-card';
+import { RelatedCategoriesLine } from '@/features/category-related/components/related-categories-line';
 import {
   HotAuctionsSection,
   RankBadge,
@@ -53,6 +54,7 @@ const HotAuctionsRoute = () => {
             );
           })}
         </div>
+        <RelatedCategoriesLine categoryId={categoryId} onSelect={select} />
         <HotAuctionsSection
           categoryId={categoryId || undefined}
           title={current ? `Phiên hot · ${current.categoryName}` : 'Phiên hot toàn sàn'}

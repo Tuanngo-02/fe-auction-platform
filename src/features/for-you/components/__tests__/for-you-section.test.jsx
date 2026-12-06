@@ -1,4 +1,6 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { api } from '@/lib/api-client';
@@ -51,6 +53,61 @@ describe('ForYouSection', () => {
       '/auctions/21',
       '/auctions/22',
     ]);
+  });
+
+  it('thẻ khám phá có nhãn "vì bạn quan tâm", thẻ thường không có', async () => {
+    api.get.mockResolvedValue({
+      data: {
+        source: 'HISTORY',
+        items: [
+          { ...ITEMS[0], reason: 'PERSONAL' },
+          {
+            auctionId: 23,
+            productTitle: 'Máy ảnh Canon AE-1',
+            reason: 'EXPLORE',
+            exploreFrom: 'Đồng hồ',
+          },
+        ],
+      },
+    });
+    renderWithProviders(<ForYouSection renderCard={renderCard} />);
+
+    expect(await screen.findByText(/Khám phá · vì bạn quan tâm Đồng hồ/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Khám phá/)).toHaveLength(1);
+  });
+
+  it.each([
+    ['Máy ảnh Canon AE-1', '/auctions/23?ref=foryou_explore'],
+    ['Đồng hồ Longines Master', '/auctions/21?ref=foryou_personal'],
+  ])('bấm "%s" thì mở %s', async (name, expected) => {
+    api.get.mockResolvedValue({
+      data: {
+        source: 'HISTORY',
+        items: [
+          { ...ITEMS[0], reason: 'PERSONAL' },
+          {
+            auctionId: 23,
+            productTitle: 'Máy ảnh Canon AE-1',
+            reason: 'EXPLORE',
+            exploreFrom: 'Đồng hồ',
+          },
+        ],
+      },
+    });
+    const LocationProbe = () => {
+      const location = useLocation();
+      return <p data-testid="location">{`${location.pathname}${location.search}`}</p>;
+    };
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/" element={<ForYouSection renderCard={renderCard} />} />
+        <Route path="/auctions/:id" element={<LocationProbe />} />
+      </Routes>,
+    );
+
+    await user.click(await screen.findByRole('link', { name }));
+    expect(await screen.findByTestId('location')).toHaveTextContent(expected);
   });
 
   it('báo trống khi không có phiên', async () => {
