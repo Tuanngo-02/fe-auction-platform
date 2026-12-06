@@ -76,9 +76,7 @@ describe('AuctionCreateForm', () => {
     expect(
       await screen.findByText('Giá dự trữ phải lớn hơn hoặc bằng giá khởi điểm'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('Thời gian kết thúc phải sau thời gian bắt đầu'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Thời gian kết thúc phải sau thời gian bắt đầu')).toBeInTheDocument();
     expect(api.post).not.toHaveBeenCalled();
   });
 

@@ -87,7 +87,11 @@ export const WalletOverview = () => {
                 Nạp tiền
               </ActionLink>
             )}
-            <ActionLink to={wp.withdraw} variant={wp.seller ? 'primary' : 'secondary'} icon="payments">
+            <ActionLink
+              to={wp.withdraw}
+              variant={wp.seller ? 'primary' : 'secondary'}
+              icon="payments"
+            >
               Rút tiền
             </ActionLink>
             <ActionLink to={wp.transactions} icon="receipt_long">

@@ -19,10 +19,7 @@ export const RefundDetailPanel = ({ refundId, onClose }) => {
     >
       <div className="flex items-center justify-between gap-3 border-b border-[#E5E5E9] pb-4">
         <div className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="material-symbols-outlined text-[22px] text-[#FE6807]"
-          >
+          <span aria-hidden="true" className="material-symbols-outlined text-[22px] text-[#FE6807]">
             account_balance
           </span>
           <h2 className="text-base font-bold text-[#09080E]">

@@ -166,7 +166,6 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
           </Button>
         </div>
 
-        
         {/* Redirect to Sign-up */}
         <div className="border-t border-[#E5E5E9] pt-4 text-center">
           <p className="text-sm text-[#62626C]">

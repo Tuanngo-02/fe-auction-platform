@@ -206,7 +206,9 @@ export const SellerAuctionList = () => {
               </span>
             </div>
             <h2 className="text-base font-bold text-[#09080E]">
-              {hasActiveFilters ? 'Không tìm thấy phiên đấu giá phù hợp' : 'Chưa có phiên đấu giá nào'}
+              {hasActiveFilters
+                ? 'Không tìm thấy phiên đấu giá phù hợp'
+                : 'Chưa có phiên đấu giá nào'}
             </h2>
             <p className="max-w-md text-sm text-[#62626C]">
               {hasActiveFilters
@@ -408,8 +410,8 @@ export const SellerAuctionList = () => {
                 <span className="font-semibold text-[#09080E]">
                   {startIndex}–{endIndex}
                 </span>{' '}
-                trong tổng số{' '}
-                <span className="font-semibold text-[#09080E]">{totalElements}</span> phiên
+                trong tổng số <span className="font-semibold text-[#09080E]">{totalElements}</span>{' '}
+                phiên
               </p>
 
               <div className="flex items-center gap-1.5">

@@ -6,7 +6,7 @@ import { useNotifications } from '@/stores/notifications';
 export const getMyWatchlist = async () => {
   const res = await api.get('/me/watchlist');
   const data = res?.data ?? res;
-  return Array.isArray(data) ? data : data?.items ?? data?.content ?? [];
+  return Array.isArray(data) ? data : (data?.items ?? data?.content ?? []);
 };
 
 export const addToWatchlist = async (auctionId) => {

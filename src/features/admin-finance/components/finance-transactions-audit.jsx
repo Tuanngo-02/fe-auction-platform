@@ -13,11 +13,7 @@ import {
   useProcessRefund,
 } from '../api/admin-finance';
 
-import {
-  FinancePagination,
-  FinanceSearchInput,
-  FinanceStatusBadge,
-} from './finance-status-badge';
+import { FinancePagination, FinanceSearchInput, FinanceStatusBadge } from './finance-status-badge';
 
 const TransactionsTable = ({ query, onPageChange }) => {
   const items = Array.isArray(query.data?.items) ? query.data.items : [];
@@ -138,9 +134,7 @@ export const FinanceAllTransactionsView = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#09080E]">
-            FIN-11: Tra cứu toàn bộ giao dịch
-          </h1>
+          <h1 className="text-2xl font-bold text-[#09080E]">FIN-11: Tra cứu toàn bộ giao dịch</h1>
           <p className="mt-1 text-xs text-[#62626C]">
             Lịch sử toàn bộ biến động số dư ví trên toàn hệ thống.
           </p>

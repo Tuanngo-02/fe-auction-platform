@@ -80,7 +80,9 @@ export const FinanceOverviewDashboard = () => {
               </div>
             </div>
             <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-5 shadow-xs">
-              <span className="text-xs font-semibold text-[#854D0E]">Tiền cọc đang khóa (Escrow)</span>
+              <span className="text-xs font-semibold text-[#854D0E]">
+                Tiền cọc đang khóa (Escrow)
+              </span>
               <div className="mt-2 font-mono text-2xl font-bold text-[#854D0E]">
                 {formatCurrency(o.totalEscrow ?? 0)}
               </div>
@@ -124,7 +126,9 @@ export const FinanceOverviewDashboard = () => {
               className="flex items-center justify-between rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 hover:border-[#B91C1C]"
             >
               <div>
-                <p className="text-xs font-semibold text-[#B91C1C]">Cảnh báo giao dịch bất thường</p>
+                <p className="text-xs font-semibold text-[#B91C1C]">
+                  Cảnh báo giao dịch bất thường
+                </p>
                 <p className="mt-1 font-mono text-xl font-bold text-[#B91C1C]">
                   {o.openAbnormalAlerts ?? 0}
                 </p>

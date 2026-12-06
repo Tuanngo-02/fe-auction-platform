@@ -28,7 +28,11 @@ const validateAuctionPricingAndSchedule = (data, ctx) => {
         path: ['reservePrice'],
         message: 'Giá dự trữ phải lớn hơn 0',
       });
-    } else if (Number.isFinite(startingPrice) && startingPrice > 0 && reservePrice < startingPrice) {
+    } else if (
+      Number.isFinite(startingPrice) &&
+      startingPrice > 0 &&
+      reservePrice < startingPrice
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['reservePrice'],

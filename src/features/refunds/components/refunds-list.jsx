@@ -88,7 +88,10 @@ export const RefundsList = () => {
             </div>
           ) : refundsQuery.isError ? (
             <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-6 py-12 text-center">
-              <span aria-hidden="true" className="material-symbols-outlined text-4xl text-[#B91C1C]">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined text-4xl text-[#B91C1C]"
+              >
                 error
               </span>
               <p className="text-sm font-semibold text-[#B91C1C]">

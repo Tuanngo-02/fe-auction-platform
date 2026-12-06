@@ -273,7 +273,9 @@ export const SellerAuctionResult = ({ auctionId }) => {
                 <div className="divide-y divide-[#F0F0F2] rounded-xl border border-[#E5E5E9] bg-[#F7F7F5] px-4 text-sm">
                   <div className="flex items-center justify-between py-3">
                     <span className="text-[#62626C]">Mã đơn hàng</span>
-                    <span className="font-mono font-bold text-[#09080E]">#ORD-{result.orderId}</span>
+                    <span className="font-mono font-bold text-[#09080E]">
+                      #ORD-{result.orderId}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between py-3">
                     <span className="text-[#62626C]">Trạng thái đơn hàng</span>

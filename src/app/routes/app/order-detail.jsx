@@ -179,7 +179,8 @@ const BidderOrderDetailRoute = () => {
                         <strong className="font-mono text-[#B91C1C]">
                           {formatCurrency(d.payableAmount)}
                         </strong>{' '}
-                        và nhập mã OTP gửi về email để chuyển đơn hàng sang trạng thái chờ giao hàng.
+                        và nhập mã OTP gửi về email để chuyển đơn hàng sang trạng thái chờ giao
+                        hàng.
                       </p>
                     </div>
                   </div>
@@ -346,9 +347,7 @@ const BidderOrderDetailRoute = () => {
                   </div>
                   <div className="flex justify-between text-[#166534]">
                     <span>Tiền đặt cọc đã khấu trừ</span>
-                    <span className="font-mono font-bold">
-                      -{formatCurrency(d.lockedDeposit)}
-                    </span>
+                    <span className="font-mono font-bold">-{formatCurrency(d.lockedDeposit)}</span>
                   </div>
                   <div className="flex justify-between border-t border-[#E5E5E9] pt-3 text-sm font-extrabold text-[#09080E]">
                     <span>{isUnpaid ? 'Còn phải thanh toán' : 'Số tiền đã thanh toán'}</span>

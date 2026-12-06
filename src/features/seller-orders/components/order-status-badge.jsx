@@ -1,10 +1,6 @@
 import { cn } from '@/utils/cn';
 
-import {
-  getDeliveryStatusMeta,
-  getOrderStatusMeta,
-  getPaymentStatusMeta,
-} from './order-status';
+import { getDeliveryStatusMeta, getOrderStatusMeta, getPaymentStatusMeta } from './order-status';
 
 export const OrderStatusBadge = ({ status, className }) => {
   const meta = getOrderStatusMeta(status);

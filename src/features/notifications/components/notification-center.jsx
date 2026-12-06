@@ -306,7 +306,10 @@ export const NotificationCenter = () => {
                     : 'border-[#E5E5E9] bg-white text-[#09080E] hover:border-[#D4D4D8] hover:bg-[#F7F7F5]',
                 )}
               >
-                <span aria-hidden="true" className={cn('h-2 w-2 rounded-full', typeMeta.dotClass)} />
+                <span
+                  aria-hidden="true"
+                  className={cn('h-2 w-2 rounded-full', typeMeta.dotClass)}
+                />
                 <span>{typeMeta.label}</span>
               </button>
             );

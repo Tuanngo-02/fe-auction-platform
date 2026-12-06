@@ -61,9 +61,7 @@ describe('NotificationBell', () => {
     });
     api.patch.mockResolvedValue({ data: { updatedCount: 120 } });
 
-    const { user } = renderWithProviders(
-      <NotificationBell viewAllHref="/seller/notifications" />,
-    );
+    const { user } = renderWithProviders(<NotificationBell viewAllHref="/seller/notifications" />);
 
     const badge = await screen.findByTestId('notification-badge');
     expect(badge).toHaveTextContent('99+');

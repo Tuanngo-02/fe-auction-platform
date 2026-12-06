@@ -124,7 +124,8 @@ export const SellerOrderDetail = ({ orderId }) => {
             <PaymentStatusBadge status={order.paymentStatus} />
           </div>
           <p className="mt-1 text-xs text-[#62626C]">
-            Ngày tạo đơn: <span className="font-semibold text-[#09080E]">{formatDateTime(order.createdAt)}</span>
+            Ngày tạo đơn:{' '}
+            <span className="font-semibold text-[#09080E]">{formatDateTime(order.createdAt)}</span>
           </p>
         </div>
 
@@ -442,7 +443,10 @@ export const SellerOrderDetail = ({ orderId }) => {
             </dl>
 
             <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] p-3 text-xs leading-relaxed text-[#62626C]">
-              <span aria-hidden="true" className="material-symbols-outlined mt-0.5 shrink-0 text-base">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined mt-0.5 shrink-0 text-base"
+              >
                 info
               </span>
               <p>

@@ -52,7 +52,8 @@ const ERROR_KEY_MESSAGES = {
   'error.sellercannotreport': 'Không thể báo cáo phiên đấu giá từ sản phẩm của bạn',
   'error.alreadyreported': 'Bạn đã gửi báo cáo cho phiên đấu giá này rồi',
   'error.alreadycompleted': 'Đơn hàng đã được thanh toán trước đó',
-  'error.gatewaydisabled': 'Cổng thanh toán này chưa được kích hoạt, vui lòng chọn phương thức khác',
+  'error.gatewaydisabled':
+    'Cổng thanh toán này chưa được kích hoạt, vui lòng chọn phương thức khác',
   'error.invalidamount': 'Số tiền thanh toán không khớp với số tiền cần trả',
   'error.invalidpaymentmethod': 'Phương thức thanh toán không hợp lệ',
   'error.aigeneratedimage': 'Ảnh có dấu hiệu do AI tạo và chưa được lưu lên máy chủ',

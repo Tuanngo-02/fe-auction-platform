@@ -3,7 +3,13 @@ import { getErrorMessage } from '@/lib/api-client';
 
 import { useCancelRegistration } from '../api/bidding-api';
 
-export const CancelRegistrationModal = ({ auctionId, productTitle, open, onClose, onCancelled }) => {
+export const CancelRegistrationModal = ({
+  auctionId,
+  productTitle,
+  open,
+  onClose,
+  onCancelled,
+}) => {
   const cancelMutation = useCancelRegistration({
     onSuccess: (data) => {
       onCancelled?.(data);

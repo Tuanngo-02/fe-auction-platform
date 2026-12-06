@@ -63,9 +63,8 @@ export const VerifyOtpForm = ({ defaultEmail = '' }) => {
       noValidate
     >
       <div className="rounded-lg border border-[#E5E5E9] bg-[#F7F7F5] p-3.5 text-sm text-[#62626C]">
-        Mã OTP đã được gửi đến{' '}
-        <span className="font-semibold text-[#09080E]">{defaultEmail}</span>. Vui lòng kiểm tra
-        hộp thư và nhập mã gồm 6 chữ số bên dưới để kích hoạt tài khoản.
+        Mã OTP đã được gửi đến <span className="font-semibold text-[#09080E]">{defaultEmail}</span>.
+        Vui lòng kiểm tra hộp thư và nhập mã gồm 6 chữ số bên dưới để kích hoạt tài khoản.
       </div>
       <Input
         label="Mã OTP"

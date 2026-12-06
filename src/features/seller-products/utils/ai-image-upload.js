@@ -32,7 +32,11 @@ export const parseAiUploadError = (error, fallbackGetErrorMessage) => {
 };
 
 export const formatAiProbabilityPercent = (aiProbability) => {
-  if (aiProbability === null || aiProbability === undefined || Number.isNaN(Number(aiProbability))) {
+  if (
+    aiProbability === null ||
+    aiProbability === undefined ||
+    Number.isNaN(Number(aiProbability))
+  ) {
     return null;
   }
   return Math.round(Number(aiProbability) * 100);

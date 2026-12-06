@@ -16,7 +16,7 @@ export const getAuctions = async ({
 
   const res = await api.get('/auctions', { params, rawResponse: true });
   const payload = res.data?.data ?? res.data;
-  const items = Array.isArray(payload) ? payload : payload?.content ?? payload?.items ?? [];
+  const items = Array.isArray(payload) ? payload : (payload?.content ?? payload?.items ?? []);
   const total = Number(
     res.headers['x-total-count'] ?? payload?.totalElements ?? payload?.total ?? items.length,
   );

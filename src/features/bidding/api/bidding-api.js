@@ -3,7 +3,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api-client';
 
 export const registerForAuction = async (auctionId) => {
-  const res = await api.post(`/auctions/${auctionId}/register`, {}, { skipErrorNotification: true });
+  const res = await api.post(
+    `/auctions/${auctionId}/register`,
+    {},
+    { skipErrorNotification: true },
+  );
   return res?.data ?? res;
 };
 
@@ -61,7 +65,12 @@ export const useAuctionDetail = ({ auctionId, queryConfig } = {}) =>
     ...queryConfig,
   });
 
-export const useParticipatedAuctions = ({ status = '', page = 0, size = 20, enabled = true } = {}) =>
+export const useParticipatedAuctions = ({
+  status = '',
+  page = 0,
+  size = 20,
+  enabled = true,
+} = {}) =>
   useQuery({
     queryKey: ['my-participated-auctions', { status, page, size }],
     queryFn: () => getParticipatedAuctions({ status, page, size }),

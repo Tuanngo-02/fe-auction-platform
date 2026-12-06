@@ -342,7 +342,9 @@ export const SellerAuctionDetail = ({ auctionId }) => {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#62626C]">
                   <span>Thời gian: {formatDateTime(moderation.actionTime)}</span>
                   {moderation.adminId !== null && moderation.adminId !== undefined && (
-                    <span className="font-semibold text-[#09080E]">Admin #{moderation.adminId}</span>
+                    <span className="font-semibold text-[#09080E]">
+                      Admin #{moderation.adminId}
+                    </span>
                   )}
                 </div>
                 <div className="border-t border-[#E5E5E9] pt-2.5">
@@ -360,7 +362,11 @@ export const SellerAuctionDetail = ({ auctionId }) => {
           </section>
 
           {/* Actions Card */}
-          {(auction.canSubmit || auction.canEdit || auction.canDelete || canLive || canViewResult) && (
+          {(auction.canSubmit ||
+            auction.canEdit ||
+            auction.canDelete ||
+            canLive ||
+            canViewResult) && (
             <section className="flex flex-col gap-3 rounded-xl border border-[#E5E5E9] bg-white p-6 shadow-2xs">
               <h2 className="text-sm font-bold text-[#09080E]">Thao tác phiên đấu giá</h2>
 

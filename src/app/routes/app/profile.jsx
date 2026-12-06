@@ -50,7 +50,9 @@ const formatUserRoleLabel = (roles = []) => {
   if (userRoles.includes('ROLE_BIDDER')) return ROLE_LABELS.ROLE_BIDDER;
   if (userRoles.includes('ROLE_SELLER')) return ROLE_LABELS.ROLE_SELLER;
 
-  return roles.length > 0 ? roles.map((r) => ROLE_LABELS[r] || r.replace(/^ROLE_/, '')).join(' & ') : 'Thành viên';
+  return roles.length > 0
+    ? roles.map((r) => ROLE_LABELS[r] || r.replace(/^ROLE_/, '')).join(' & ')
+    : 'Thành viên';
 };
 
 const ProfileOverview = ({ user, onTabChange }) => {
@@ -391,7 +393,12 @@ const ProfileRoute = () => {
       count: u.ordersCount ?? 0,
       to: paths.app.orders.getHref(),
     },
-    { id: 'wallet', label: 'Ví ký quỹ & thanh toán', icon: 'account_balance_wallet', to: paths.app.wallet.getHref() },
+    {
+      id: 'wallet',
+      label: 'Ví ký quỹ & thanh toán',
+      icon: 'account_balance_wallet',
+      to: paths.app.wallet.getHref(),
+    },
   ];
 
   const currentItem = profileMenuItems.find((m) => m.id === activeTab);

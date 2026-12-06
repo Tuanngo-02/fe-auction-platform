@@ -180,7 +180,12 @@ export const SellerOrderList = () => {
           </div>
 
           <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
-            <Button type="submit" variant="dark" size="sm" className="h-10 flex-1 px-4 md:flex-none">
+            <Button
+              type="submit"
+              variant="dark"
+              size="sm"
+              className="h-10 flex-1 px-4 md:flex-none"
+            >
               <span aria-hidden="true" className="material-symbols-outlined text-base">
                 filter_list
               </span>
@@ -225,12 +230,7 @@ export const SellerOrderList = () => {
             <p className="text-center text-xs text-[#62626C]">
               {getErrorMessage(ordersQuery.error)}
             </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => ordersQuery.refetch()}
-            >
+            <Button type="button" variant="outline" size="sm" onClick={() => ordersQuery.refetch()}>
               Thử lại
             </Button>
           </div>
@@ -364,8 +364,8 @@ export const SellerOrderList = () => {
                 <span className="font-semibold text-[#09080E]">
                   {startIndex}–{endIndex}
                 </span>{' '}
-                trong tổng số{' '}
-                <span className="font-semibold text-[#09080E]">{totalElements}</span> đơn bán
+                trong tổng số <span className="font-semibold text-[#09080E]">{totalElements}</span>{' '}
+                đơn bán
               </p>
 
               <div className="flex items-center gap-1.5">

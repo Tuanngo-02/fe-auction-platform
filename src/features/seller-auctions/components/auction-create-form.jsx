@@ -160,8 +160,8 @@ export const AuctionCreateForm = () => {
               {!productsQuery.isLoading && !productsQuery.isError && products.length === 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#854D0E]">
                   <span>
-                    Bạn chưa có sản phẩm nào ở trạng thái đã duyệt. Hãy đăng tải sản phẩm và chờ
-                    phê duyệt trước khi tạo phiên.
+                    Bạn chưa có sản phẩm nào ở trạng thái đã duyệt. Hãy đăng tải sản phẩm và chờ phê
+                    duyệt trước khi tạo phiên.
                   </span>
                   <Link
                     to={paths.sellerPortal.productNew.getHref()}
@@ -396,7 +396,9 @@ export const AuctionCreateForm = () => {
                 className="h-11 w-full rounded-lg border border-[#E5E5E9] bg-white px-3.5 text-sm font-medium text-[#09080E] focus:border-[#FE6807] focus:outline-none focus:ring-2 focus:ring-[#FE6807]/20"
                 {...register('endAt')}
               />
-              <p className="text-xs text-[#62626C]">Thời điểm kết thúc phải sau thời điểm bắt đầu.</p>
+              <p className="text-xs text-[#62626C]">
+                Thời điểm kết thúc phải sau thời điểm bắt đầu.
+              </p>
               {errors.endAt && (
                 <p role="alert" className="text-xs font-medium text-[#ba1a1a]">
                   {errors.endAt.message}
