@@ -250,7 +250,7 @@ export const AuctionLiveRoom = ({ auctionId }) => {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-mono text-sm font-bold text-[#09080E]">
-                              BID-{b.bidderId}
+                              {b.bidderAlias ?? `BID-${b.bidderId}`}
                             </span>
                             {isMine && (
                               <span className="rounded bg-[#FE6807]/15 px-1.5 py-0.5 text-xs font-semibold text-[#FE6807]">
