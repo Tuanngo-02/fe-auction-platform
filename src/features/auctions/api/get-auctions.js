@@ -2,30 +2,48 @@ import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query'
 
 import { api } from '@/lib/api-client';
 
-// TODO(BE): endpoint dự kiến, chờ chốt trong be-auction-platform/.ai/API_CONTRACT.md
-// JHipster phân trang: trả mảng + header X-Total-Count
-export const getAuctions = async ({ page = 0, size = 12 } = {}) => {
-  const res = await api.get('/auctions', {
-    params: { page, size, sort: 'endTime,asc' },
-    rawResponse: true,
-  });
+export const getAuctions = async ({
+  keyword = '',
+  status = '',
+  categoryId,
+  page = 0,
+  size = 12,
+} = {}) => {
+  const params = { page, size };
+  if (keyword?.trim()) params.keyword = keyword.trim();
+  if (status) params.status = status;
+  if (categoryId) params.categoryId = categoryId;
+
+  const res = await api.get('/auctions', { params, rawResponse: true });
+  const payload = res.data?.data ?? res.data;
+  const items = Array.isArray(payload) ? payload : (payload?.content ?? payload?.items ?? []);
+  const total = Number(
+    res.headers['x-total-count'] ?? payload?.totalElements ?? payload?.total ?? items.length,
+  );
+
   return {
-    data: res.data,
-    total: Number(res.headers['x-total-count'] ?? res.data.length),
+    data: items,
+    total,
     page,
     size,
   };
 };
 
-export const getAuctionsQueryOptions = ({ page = 0, size = 12 } = {}) =>
+export const getAuctionsQueryOptions = ({
+  keyword = '',
+  status = '',
+  categoryId,
+  page = 0,
+  size = 12,
+} = {}) =>
   queryOptions({
-    queryKey: ['auctions', { page, size }],
-    queryFn: () => getAuctions({ page, size }),
+    queryKey: ['auctions', { keyword, status, categoryId, page, size }],
+    queryFn: () => getAuctions({ keyword, status, categoryId, page, size }),
   });
 
-export const useAuctions = ({ page, size, queryConfig } = {}) =>
+export const useAuctions = ({ keyword, status, categoryId, page, size, queryConfig } = {}) =>
   useQuery({
-    ...getAuctionsQueryOptions({ page, size }),
+    ...getAuctionsQueryOptions({ keyword, status, categoryId, page, size }),
     placeholderData: keepPreviousData,
     ...queryConfig,
   });

@@ -2,6 +2,13 @@ import { Link } from 'react-router';
 
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
+import { AuctionCard } from '@/features/auctions/components/auction-card';
+import { ForYouSection } from '@/features/for-you/components/for-you-section';
+import {
+  HotAuctionsLink,
+  HotAuctionsSection,
+  RankBadge,
+} from '@/features/hot-auctions/components/hot-auctions-section';
 import { useUser } from '@/lib/auth';
 
 const LandingRoute = () => {
@@ -34,6 +41,38 @@ const LandingRoute = () => {
           )}
         </div>
       </section>
+      <div className="pb-16">
+        {user.isLoading ? null : user.data ? (
+          // Đã đăng nhập: "Dành cho bạn" / "Có thể bạn quan tâm" / "Phiên hot" theo source của /for-you.
+          <ForYouSection
+            limit={8}
+            renderCard={(auction) => (
+              <AuctionCard
+                auction={auction}
+                renderFavoriteButton={(a) => (a.rank ? <RankBadge rank={a.rank} /> : null)}
+              />
+            )}
+            action={
+              <HotAuctionsLink to={paths.hotAuctions.getHref()}>Xem phiên hot →</HotAuctionsLink>
+            }
+          />
+        ) : (
+          <HotAuctionsSection
+            limit={4}
+            renderCard={(auction) => (
+              <AuctionCard
+                auction={auction}
+                renderFavoriteButton={(a) => <RankBadge rank={a.rank} />}
+              />
+            )}
+            action={
+              <HotAuctionsLink to={paths.hotAuctions.getHref()}>
+                Xem theo danh mục →
+              </HotAuctionsLink>
+            }
+          />
+        )}
+      </div>
     </>
   );
 };

@@ -25,8 +25,56 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+const ERROR_KEY_MESSAGES = {
+  'error.phoneexists': 'Số điện thoại đã được sử dụng',
+  'error.emailexists': 'Email đã được sử dụng',
+  'error.otpinvalid': 'Mã OTP không đúng hoặc đã hết hạn',
+  'error.emailnotverified': 'Email chưa được xác minh',
+  'error.alreadyverified': 'Email đã được xác minh trước đó',
+  'error.sellercannotbid': 'Không thể tham gia phiên đấu giá từ sản phẩm của bạn',
+  'error.auctionnotopen': 'Phiên đấu giá không ở trạng thái cho phép đăng ký hoặc đặt cọc',
+  'error.auctionended': 'Phiên đấu giá đã kết thúc',
+  'error.alreadyregistered': 'Bạn đã đăng ký tham gia phiên đấu giá này',
+  'error.notregistered': 'Bạn chưa đăng ký tham gia phiên này',
+  'error.alreadycancelled': 'Đăng ký đã được hủy trước đó',
+  'error.cannotcancel': 'Không thể hủy đăng ký khi phiên đã kết thúc hoặc bị hủy',
+  'error.alreadybid': 'Không thể hủy đăng ký sau khi đã đặt giá',
+  'error.registrationcancelled': 'Đăng ký tham gia đã bị hủy',
+  'error.alreadydeposited': 'Bạn đã đặt cọc cho phiên đấu giá này',
+  'error.walletnotfound': 'Ví người dùng chưa được khởi tạo',
+  'error.insufficientbalance': 'Số dư ví khả dụng không đủ để thực hiện giao dịch',
+  'error.auctionnotfound': 'Phiên đấu giá không tồn tại',
+  'error.unauthorized': 'Bạn chưa đăng nhập',
+  'error.usernotfound': 'Tài khoản không tồn tại',
+  'error.sellercannotwatchlist': 'Không thể thêm phiên đấu giá từ sản phẩm của bạn',
+  'error.auctionnotwatchable':
+    'Chỉ có thể thêm phiên đấu giá sắp diễn ra hoặc đang diễn ra vào danh sách yêu thích',
+  'error.sellercannotreport': 'Không thể báo cáo phiên đấu giá từ sản phẩm của bạn',
+  'error.alreadyreported': 'Bạn đã gửi báo cáo cho phiên đấu giá này rồi',
+  'error.alreadycompleted': 'Đơn hàng đã được thanh toán trước đó',
+  'error.gatewaydisabled':
+    'Cổng thanh toán này chưa được kích hoạt, vui lòng chọn phương thức khác',
+  'error.invalidamount': 'Số tiền thanh toán không khớp với số tiền cần trả',
+  'error.invalidpaymentmethod': 'Phương thức thanh toán không hợp lệ',
+  'error.aigeneratedimage': 'Ảnh có dấu hiệu do AI tạo và chưa được lưu lên máy chủ',
+  'error.aicheckunavailable': 'Không thể kết nối dịch vụ kiểm tra AI lúc này, vui lòng thử lại sau',
+};
+
 export const getErrorMessage = (error) => {
+  const status = error?.response?.status;
   const data = error?.response?.data;
+  const key =
+    data?.message ||
+    data?.properties?.message ||
+    (typeof data?.detail === 'string'
+      ? Object.keys(ERROR_KEY_MESSAGES).find((k) => data.detail.includes(k))
+      : null);
+  if (key && ERROR_KEY_MESSAGES[key]) {
+    return ERROR_KEY_MESSAGES[key];
+  }
+  if (status === 403 && !data?.detail && !data?.message) {
+    return 'Tài khoản hiện tại không có quyền thực hiện thao tác này (cần quyền ROLE_BIDDER).';
+  }
   return data?.detail || data?.title || data?.message || error?.message || 'Đã có lỗi xảy ra';
 };
 
