@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '@/config/paths';
+import { AlsoInterestedSection } from '@/features/also-interested/components/also-interested-section';
 import { AuctionCard } from '@/features/auctions/components/auction-card';
 import { AuctionView } from '@/features/auctions/components/auction-view';
 import {
@@ -222,6 +223,11 @@ const AuctionRoute = () => {
       />
 
       <SimilarAuctionsSection
+        auctionId={auctionId}
+        renderCard={(auction) => <AuctionCard auction={auction} />}
+      />
+
+      <AlsoInterestedSection
         auctionId={auctionId}
         renderCard={(auction) => <AuctionCard auction={auction} />}
       />
