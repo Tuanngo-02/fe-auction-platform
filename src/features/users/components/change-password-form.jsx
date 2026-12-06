@@ -1,9 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button/button';
+import { paths } from '@/config/paths';
 import { useChangePassword } from '@/features/users/api/profile';
+import { useLogout } from '@/lib/auth';
 
 const schema = z
   .object({
@@ -27,7 +30,15 @@ export const ChangePasswordForm = () => {
     defaultValues: { currentPassword: '', newPassword: '', confirmPassword: '' },
   });
 
-  const changePwd = useChangePassword({ onSuccess: () => reset() });
+  const navigate = useNavigate();
+  const logout = useLogout({ onSuccess: () => navigate(paths.auth.login.getHref(), { replace: true }) });
+  // Backend thu hồi mọi phiên đăng nhập sau khi đổi mật khẩu -> đăng xuất và về trang đăng nhập.
+  const changePwd = useChangePassword({
+    onSuccess: () => {
+      reset();
+      logout.mutate();
+    },
+  });
 
   return (
     <form

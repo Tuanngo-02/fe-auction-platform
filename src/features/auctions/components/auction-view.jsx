@@ -407,7 +407,7 @@ export const AuctionView = ({
                       className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
                     >
                       <span className="font-mono font-semibold text-[#09080E]">
-                        BID-{b.bidderId}
+                        {b.bidderAlias ?? `BID-${b.bidderId}`}
                       </span>
                       <span className="text-xs text-[#62626C]">{formatDateTime(b.placedAt)}</span>
                       <span className="font-mono font-bold text-[#AD4300]">
