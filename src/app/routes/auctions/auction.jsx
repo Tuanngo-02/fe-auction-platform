@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '@/config/paths';
+import { AuctionCard } from '@/features/auctions/components/auction-card';
 import { AuctionView } from '@/features/auctions/components/auction-view';
 import {
   useAuctionPublicBids,
@@ -11,6 +12,7 @@ import { CancelRegistrationModal } from '@/features/bidding/components/cancel-re
 import { DepositConfirmModal } from '@/features/bidding/components/deposit-confirm-modal';
 import { RegisterAuctionModal } from '@/features/bidding/components/register-auction-modal';
 import { ReportAuctionModal } from '@/features/reports/components/report-auction-modal';
+import { SimilarAuctionsSection } from '@/features/similar-auctions/components/similar-auctions-section';
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
@@ -217,6 +219,11 @@ const AuctionRoute = () => {
             <span>Báo cáo vi phạm phiên đấu giá</span>
           </button>
         )}
+      />
+
+      <SimilarAuctionsSection
+        auctionId={auctionId}
+        renderCard={(auction) => <AuctionCard auction={auction} />}
       />
 
       <RegisterAuctionModal
