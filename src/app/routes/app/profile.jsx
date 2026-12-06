@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router';
 
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
+import { InterestsEditor } from '@/features/interests/components/interests-editor';
 import { ActiveSessions } from '@/features/users/components/active-sessions';
 import { ActivityHistory } from '@/features/users/components/activity-history';
 import { AddressBook } from '@/features/users/components/address-book';
@@ -16,6 +17,7 @@ import { formatCurrency } from '@/utils/format';
 const profileMenuItems = [
   { id: 'overview', label: 'Hồ sơ cá nhân', icon: 'badge' },
   { id: 'edit', label: 'Chỉnh sửa hồ sơ', icon: 'edit_note' },
+  { id: 'interests', label: 'Sở thích', icon: 'interests' },
   { id: 'password', label: 'Đổi mật khẩu', icon: 'lock_reset' },
   { id: 'sessions', label: 'Phiên đăng nhập & thiết bị', icon: 'devices' },
   { id: 'addresses', label: 'Sổ địa chỉ', icon: 'pin_drop' },
@@ -600,6 +602,7 @@ const ProfileRoute = () => {
           {activeTab === 'password' && <ChangePasswordForm />}
           {activeTab === 'sessions' && <ActiveSessions />}
           {activeTab === 'activities' && <ActivityHistory />}
+          {activeTab === 'interests' && <InterestsEditor interests={u.interests} />}
         </section>
       </div>
     </div>
