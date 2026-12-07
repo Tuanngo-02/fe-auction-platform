@@ -7,6 +7,10 @@ export const AiImageVerificationList = ({
   onRemoveRejectedImage,
 }) => {
   const totalChecked = realImages.length + rejectedAiImages.length;
+  const reviewImagesCount = realImages.filter(
+    (img) => img.needsReview || (img.aiProbability != null && Number(img.aiProbability) > 0.6),
+  ).length;
+  const cleanRealCount = realImages.length - reviewImagesCount;
 
   return (
     <div className="space-y-3 rounded-xl border border-[#E5E5E9] bg-white p-5 shadow-[0_1px_2px_rgba(9,8,14,0.04)]">
@@ -22,8 +26,8 @@ export const AiImageVerificationList = ({
             Kiểm tra tự động bằng AI (AI Image Verification)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-[#62626C]">
-            Hệ thống AI quét ảnh trước khi lưu lên Cloudinary. Ảnh thật sẽ được giữ lại; ảnh nghi
-            ngờ AI (&ge; 85%) sẽ được liệt kê kèm tỷ lệ % để bạn thay thế.
+            Ảnh nghi ngờ AI &ge; 85% bị chặn trước khi lưu lên Cloudinary. Ảnh &gt; 60% đến dưới
+            85% vẫn được tải lên nhưng sẽ đánh dấu để Admin xem xét thủ công.
           </p>
         </div>
       </div>
@@ -34,9 +38,16 @@ export const AiImageVerificationList = ({
           <span className="font-semibold text-[#09080E]">Chưa có ảnh</span>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 font-semibold text-[#166534]">
-              {realImages.length} ảnh thật
-            </span>
+            {cleanRealCount > 0 && (
+              <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 font-semibold text-[#166534]">
+                {cleanRealCount} ảnh thật
+              </span>
+            )}
+            {reviewImagesCount > 0 && (
+              <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 font-semibold text-[#92400E]">
+                {reviewImagesCount} cần xem xét
+              </span>
+            )}
             {rejectedAiImages.length > 0 && (
               <span className="rounded-full bg-[#FEE2E2] px-2 py-0.5 font-semibold text-[#991B1B]">
                 {rejectedAiImages.length} nghi ngờ AI
@@ -50,10 +61,17 @@ export const AiImageVerificationList = ({
         <ul className="space-y-2" aria-label="Danh sách kết quả kiểm tra AI từng ảnh">
           {realImages.map((img, index) => {
             const aiPct = formatAiProbabilityPercent(img.aiProbability);
+            const isReview =
+              Boolean(img.needsReview) ||
+              (img.aiProbability != null && Number(img.aiProbability) > 0.6);
             return (
               <li
                 key={`real-${img.fileUrl || img.fileName}-${index}`}
-                className="flex items-center gap-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4]/60 p-2.5"
+                className={
+                  isReview
+                    ? 'flex items-center gap-3 rounded-lg border border-[#FDE68A] bg-[#FFFBEB]/80 p-2.5'
+                    : 'flex items-center gap-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4]/60 p-2.5'
+                }
               >
                 <img
                   src={img.fileUrl}
@@ -66,10 +84,21 @@ export const AiImageVerificationList = ({
                     {img.fileName || `Ảnh #${index + 1}`}
                   </p>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">
-                      Ảnh thật
-                      {aiPct !== null ? ` · ${aiPct}% nghi ngờ AI` : ''}
-                    </span>
+                    {isReview ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]">
+                          Cần xem xét{aiPct !== null ? ` · ${aiPct}% nghi ngờ AI` : ''}
+                        </span>
+                        <span className="text-[11px] text-[#92400E]">
+                          Admin sẽ kiểm tra thủ công khi duyệt
+                        </span>
+                      </>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">
+                        Ảnh thật
+                        {aiPct !== null ? ` · ${aiPct}% nghi ngờ AI` : ''}
+                      </span>
+                    )}
                   </div>
                 </div>
                 {onRemoveRealImage && (

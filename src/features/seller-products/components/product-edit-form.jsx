@@ -114,6 +114,7 @@ const ProductEditFormContent = ({ product }) => {
             fileName: result.fileName || file.name,
             aiProbability: result.aiProbability ?? null,
             aiLabel: result.aiLabel ?? null,
+            needsReview: Boolean(result.needsReview),
           });
         }
       } catch (error) {
