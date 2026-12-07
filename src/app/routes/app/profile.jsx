@@ -35,6 +35,13 @@ const ROLE_LABELS = {
   ROLE_BIDDER: 'Đấu giá viên',
 };
 
+const SELLER_STATUS_LABELS = {
+  UNVERIFIED: 'Chưa xác minh',
+  PENDING: 'Đang chờ duyệt',
+  VERIFIED: 'Đã xác minh',
+  REJECTED: 'Bị từ chối',
+};
+
 const formatUserRoleLabel = (roles = []) => {
   const priority = [
     'ROLE_SUPER_ADMIN',
@@ -47,6 +54,7 @@ const formatUserRoleLabel = (roles = []) => {
   if (adminRoles.length > 0) return adminRoles.join(' & ');
 
   const userRoles = ['ROLE_BIDDER', 'ROLE_SELLER'].filter((r) => roles.includes(r));
+  if (userRoles.length === 2) return 'Người bán & Đấu giá viên';
   if (userRoles.includes('ROLE_BIDDER')) return ROLE_LABELS.ROLE_BIDDER;
   if (userRoles.includes('ROLE_SELLER')) return ROLE_LABELS.ROLE_SELLER;
 
@@ -100,7 +108,8 @@ const ProfileOverview = ({ user, onTabChange }) => {
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E9] bg-[#F7F7F5] px-3 py-1 text-xs font-semibold text-[#62626C]">
-                    Trạng thái: {user.sellerStatus || 'UNVERIFIED'}
+                    Trạng thái:{' '}
+                    {SELLER_STATUS_LABELS[user.sellerStatus] ?? SELLER_STATUS_LABELS.UNVERIFIED}
                   </span>
                 )}
               </div>
@@ -327,7 +336,9 @@ const ProfileOverview = ({ user, onTabChange }) => {
           <div className="rounded-xl border border-[#E5E5E9] bg-[#F7F7F5] p-4">
             <div className="text-xs font-medium text-[#62626C]">Xác minh Người bán</div>
             <div className="mt-1 flex items-center gap-1.5 text-base font-bold text-[#09080E]">
-              <span>{user.sellerStatus || 'UNVERIFIED'}</span>
+              <span>
+                {SELLER_STATUS_LABELS[user.sellerStatus] ?? SELLER_STATUS_LABELS.UNVERIFIED}
+              </span>
               <span className="material-symbols-outlined text-base text-[#FE6807]">storefront</span>
             </div>
             <div className="mt-1 text-[11px] leading-normal text-[#62626C]">
@@ -605,7 +616,15 @@ const ProfileRoute = () => {
           {activeTab === 'overview' && <ProfileOverview user={u} onTabChange={setActiveTab} />}
           {activeTab === 'edit' && <ProfileEditForm user={u} />}
           {activeTab === 'addresses' && <AddressBook />}
-          {activeTab === 'seller' && <SellerVerificationForm sellerStatus={u.sellerStatus} />}
+          {activeTab === 'seller' && (
+            <SellerVerificationForm
+              sellerStatus={u.sellerStatus}
+              reason={u.sellerVerificationReason}
+              onRefresh={() => user.refetch()}
+              refreshing={user.isFetching}
+              needsLogin={u.sellerSessionNeedsRefresh}
+            />
+          )}
           {activeTab === 'password' && <ChangePasswordForm />}
           {activeTab === 'sessions' && <ActiveSessions />}
           {activeTab === 'activities' && <ActivityHistory />}

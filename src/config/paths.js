@@ -17,7 +17,12 @@ export const paths = {
     },
     verifyEmail: {
       path: '/auth/verify-email',
-      getHref: (email) => `/auth/verify-email${email ? `?email=${encodeURIComponent(email)}` : ''}`,
+      getHref: (email, seller = false) => {
+        const params = new URLSearchParams();
+        if (email) params.set('email', email);
+        if (seller) params.set('seller', '1');
+        return `/auth/verify-email${params.size ? `?${params}` : ''}`;
+      },
     },
     forgotPassword: {
       path: '/auth/forgot-password',
@@ -351,5 +356,9 @@ export const paths = {
     },
     notifications: { path: 'notifications', getHref: () => '/admin/notifications' },
     accounts: { path: 'accounts', getHref: () => '/admin/accounts' },
+    sellerVerifications: {
+      path: 'accounts/seller-verifications',
+      getHref: () => '/admin/accounts/seller-verifications',
+    },
   },
 };

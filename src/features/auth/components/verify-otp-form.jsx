@@ -13,7 +13,7 @@ const schema = z.object({
   otpCode: z.string().trim().length(6, 'Mã OTP gồm 6 chữ số'),
 });
 
-export const VerifyOtpForm = ({ defaultEmail = '' }) => {
+export const VerifyOtpForm = ({ defaultEmail = '', sellerRegistration = false }) => {
   const verify = useVerifyEmailOtp();
   const {
     register,
@@ -31,10 +31,12 @@ export const VerifyOtpForm = ({ defaultEmail = '' }) => {
           Xác thực email thành công! Tài khoản của bạn đã được kích hoạt.
         </p>
         <Link
-          to={paths.auth.login.getHref()}
+          to={paths.auth.login.getHref(
+            sellerRegistration ? paths.app.profile.getHref('seller') : undefined,
+          )}
           className="inline-block rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
-          Đăng nhập ngay
+          {sellerRegistration ? 'Đăng nhập để xác minh người bán' : 'Đăng nhập ngay'}
         </Link>
       </div>
     );

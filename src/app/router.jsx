@@ -272,6 +272,10 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/admin/accounts').then(convert),
         },
         {
+          path: paths.adminPortal.sellerVerifications.path,
+          lazy: () => import('./routes/admin/seller-verifications').then(convert),
+        },
+        {
           path: paths.adminPortal.auctionProducts.path,
           lazy: () => import('./routes/admin/auction/products').then(convert),
         },
