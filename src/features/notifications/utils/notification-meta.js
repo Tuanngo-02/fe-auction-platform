@@ -71,6 +71,16 @@ export const NOTIFICATION_TYPES = [
     toastType: 'info',
   },
   {
+    value: 'SELLER_VERIFICATION',
+    label: 'Xác minh người bán',
+    icon: 'verified_user',
+    iconClass: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+    badgeClass: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+    dotClass: 'bg-[#2563EB]',
+    cardAccentClass: 'border-[#E5E5E9]',
+    toastType: 'info',
+  },
+  {
     value: 'SUPPORT_RESPONSE',
     label: 'Phản hồi hỗ trợ',
     icon: 'support_agent',

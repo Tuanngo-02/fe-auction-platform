@@ -14,7 +14,8 @@ export const uploadAvatar = (file) => {
 
 export const changePassword = (data) => api.patch('/users/me/password', data);
 
-export const submitSellerVerification = (data) => api.post('/users/me/seller-verification', data);
+export const submitSellerVerification = (data) =>
+  api.post('/users/me/seller-verification', data, { skipErrorNotification: true });
 
 export const getSellerPublicProfile = async (sellerId) => {
   const res = await api.get(`/sellers/${sellerId}/profile`);
@@ -54,6 +55,10 @@ export const useSubmitSellerVerification = () => {
   return useMutation({
     mutationFn: submitSellerVerification,
     onSuccess: () => {
+      queryClient.setQueryData(
+        ['authenticated-user'],
+        (user) => user && { ...user, sellerStatus: 'PENDING', sellerVerificationReason: null },
+      );
       queryClient.invalidateQueries({ queryKey: ['authenticated-user'] });
       addNotification({
         type: 'success',
