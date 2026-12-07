@@ -31,6 +31,7 @@ export const AUCTION_STATUS = {
 
 export const AI_STATUS = {
   PASSED: { label: 'Ảnh đạt chuẩn', className: tone.green },
+  NEEDS_REVIEW: { label: 'Cần xem xét (>60% AI)', className: tone.amber },
   FAILED: { label: 'Nghi ảnh AI', className: tone.red },
   PENDING: { label: 'Chưa kiểm tra', className: tone.gray },
 };
