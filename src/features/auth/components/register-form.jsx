@@ -16,7 +16,7 @@ export const RegisterForm = ({ loginHref }) => {
 
   const registering = useRegister({
     onSuccess: (_, variables) => {
-      navigate(paths.auth.verifyEmail.getHref(variables.email));
+      navigate(paths.auth.verifyEmail.getHref(variables.email, variables.role === 'SELLER'));
     },
   });
 
