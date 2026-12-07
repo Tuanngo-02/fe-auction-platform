@@ -39,6 +39,13 @@ export const ADMIN_NAV_GROUPS = [
         name: 'Quản lý tài khoản',
         to: paths.adminPortal.accounts.getHref(),
         icon: 'manage_accounts',
+        end: true,
+      },
+      {
+        key: 'seller-verifications',
+        name: 'Xác minh người bán',
+        to: paths.adminPortal.sellerVerifications.getHref(),
+        icon: 'verified_user',
       },
     ],
   },

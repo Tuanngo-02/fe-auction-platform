@@ -351,5 +351,9 @@ export const paths = {
     },
     notifications: { path: 'notifications', getHref: () => '/admin/notifications' },
     accounts: { path: 'accounts', getHref: () => '/admin/accounts' },
+    sellerVerifications: {
+      path: 'accounts/seller-verifications',
+      getHref: () => '/admin/accounts/seller-verifications',
+    },
   },
 };
