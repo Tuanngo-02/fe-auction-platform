@@ -9,11 +9,48 @@ import { storage } from '@/lib/storage';
 
 const USER_KEY = ['authenticated-user'];
 
+const tokenHasSellerRole = (token) => {
+  try {
+    const payload = token.split('.')[1].replaceAll('-', '+').replaceAll('_', '/');
+    return JSON.parse(atob(payload)).auth?.split(/\s+/).includes('ROLE_SELLER');
+  } catch {
+    return false;
+  }
+};
+
+const updateVerifiedSellerSession = async (user, token) => {
+  if (
+    user?.sellerStatus !== 'VERIFIED' ||
+    !user.roles?.includes('ROLE_SELLER') ||
+    tokenHasSellerRole(token)
+  )
+    return user;
+  const refreshToken = localStorage.getItem('auctionhub_refresh_token');
+  if (refreshToken) {
+    try {
+      const res = await api.post(
+        '/auth/refresh-token',
+        { refreshToken },
+        { skipErrorNotification: true },
+      );
+      const accessToken = res?.data?.accessToken;
+      if (accessToken && tokenHasSellerRole(accessToken)) {
+        storage.replaceToken(token, accessToken);
+        return user;
+      }
+    } catch {
+      // Hồ sơ vẫn có thể hiển thị nếu phiên đăng nhập cần được tạo lại.
+    }
+  }
+  return { ...user, sellerSessionNeedsRefresh: true };
+};
+
 export const getUser = async () => {
-  if (!storage.getToken()) return null;
+  const token = storage.getToken();
+  if (!token) return null;
   try {
     const res = await api.get('/users/me');
-    return res?.data ?? res;
+    return await updateVerifiedSellerSession(res?.data ?? res, token);
   } catch (error) {
     if (error.response?.status === 401) return null;
     throw error;
