@@ -295,7 +295,8 @@ export const ProductModerationDetail = ({ productId }) => {
                         <strong className="font-semibold">
                           Có {reviewImages.length} ảnh nghi ngờ AI trên 60%:
                         </strong>{' '}
-                        vui lòng kiểm tra kỹ ảnh viền vàng trước khi phê duyệt hoặc từ chối sản phẩm.
+                        vui lòng kiểm tra kỹ ảnh viền vàng trước khi phê duyệt hoặc từ chối sản
+                        phẩm.
                       </div>
                     )}
                   </div>
