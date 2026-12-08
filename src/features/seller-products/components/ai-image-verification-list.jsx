@@ -26,8 +26,8 @@ export const AiImageVerificationList = ({
             Kiểm tra tự động bằng AI (AI Image Verification)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-[#62626C]">
-            Ảnh nghi ngờ AI &ge; 85% bị chặn trước khi lưu lên Cloudinary. Ảnh &gt; 60% đến dưới
-            85% vẫn được tải lên nhưng sẽ đánh dấu để Admin xem xét thủ công.
+            Ảnh nghi ngờ AI &ge; 85% bị chặn trước khi lưu lên Cloudinary. Ảnh &gt; 60% đến dưới 85%
+            vẫn được tải lên nhưng sẽ đánh dấu để Admin xem xét thủ công.
           </p>
         </div>
       </div>
