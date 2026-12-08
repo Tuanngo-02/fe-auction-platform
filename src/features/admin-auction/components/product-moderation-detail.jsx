@@ -117,10 +117,11 @@ export const ProductModerationDetail = ({ productId }) => {
 
   const p = query.data;
   const isPending = p?.approvalStatus === 'PENDING';
-  const aiPassed = p?.aiCheckStatus === 'PASSED';
+  const aiPassed = p?.aiCheckStatus === 'PASSED' || p?.aiCheckStatus === 'NEEDS_REVIEW';
   const images = p?.images || [];
   const current = images[activeImage] || images[0];
   const suspicious = images.filter((i) => i.isAiGenerated).length;
+  const reviewImages = images.filter((i) => i.needsManualReview);
 
   return (
     <QueryState query={query}>
@@ -168,7 +169,11 @@ export const ProductModerationDetail = ({ productId }) => {
                   </FieldTile>
                   <FieldTile label="Thương hiệu / Nghệ nhân">{p.brand}</FieldTile>
                   <FieldTile label="Hình ảnh thực tế">
-                    {images.length} ảnh{suspicious ? ` · ${suspicious} ảnh nghi tạo bởi AI` : ''}
+                    {images.length} ảnh
+                    {reviewImages.length > 0
+                      ? ` · ${reviewImages.length} ảnh cần xem xét (>60% AI)`
+                      : ''}
+                    {suspicious ? ` · ${suspicious} ảnh nghi tạo bởi AI` : ''}
                   </FieldTile>
                   <FieldTile label="Kiểm tra AI">
                     <StatusBadge map={AI_STATUS} value={p.aiCheckStatus} />
@@ -239,11 +244,26 @@ export const ProductModerationDetail = ({ productId }) => {
                         alt={`Ảnh sản phẩm ${p.productId}`}
                         className="mx-auto max-h-[320px] object-contain"
                       />
-                      {current.isAiGenerated && (
+                      {current.isAiGenerated ? (
                         <span className="absolute left-3 top-3 rounded-full bg-[#B91C1C] px-2.5 py-1 text-[11px] font-bold text-white">
                           Nghi ảnh tạo bởi AI
+                          {current.aiProbability != null
+                            ? ` (${Math.round(Number(current.aiProbability))}%)`
+                            : ''}
                         </span>
-                      )}
+                      ) : current.needsManualReview ? (
+                        <span className="absolute left-3 top-3 rounded-full bg-[#D97706] px-2.5 py-1 text-[11px] font-bold text-white">
+                          Cần xem xét thủ công (
+                          {current.aiProbability != null
+                            ? `${Math.round(Number(current.aiProbability))}%`
+                            : '>60%'}{' '}
+                          AI)
+                        </span>
+                      ) : current.aiProbability != null ? (
+                        <span className="absolute left-3 top-3 rounded-full bg-[#166534]/90 px-2.5 py-1 text-[11px] font-bold text-white">
+                          Ảnh thật ({Math.round(Number(current.aiProbability))}% nghi ngờ AI)
+                        </span>
+                      ) : null}
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {images.map((img, idx) => (
@@ -253,15 +273,32 @@ export const ProductModerationDetail = ({ productId }) => {
                           aria-label={`Xem ảnh ${idx + 1}`}
                           onClick={() => setActiveImage(idx)}
                           className={cn(
-                            'h-14 w-14 overflow-hidden rounded-lg border-2',
+                            'relative h-14 w-14 overflow-hidden rounded-lg border-2',
                             idx === activeImage ? 'border-[#FE6807]' : 'border-transparent',
                             img.isAiGenerated && 'ring-2 ring-[#B91C1C]',
+                            !img.isAiGenerated && img.needsManualReview && 'ring-2 ring-[#F59E0B]',
                           )}
                         >
                           <img src={img.imageUrl} alt="" className="h-full w-full object-cover" />
+                          {img.needsManualReview && !img.isAiGenerated && (
+                            <span className="absolute inset-x-0 bottom-0 bg-[#D97706]/90 text-center text-[9px] font-bold text-white">
+                              {img.aiProbability != null
+                                ? `${Math.round(Number(img.aiProbability))}%`
+                                : '>60%'}
+                            </span>
+                          )}
                         </button>
                       ))}
                     </div>
+                    {reviewImages.length > 0 && (
+                      <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3.5 py-2.5 text-xs text-[#92400E]">
+                        <strong className="font-semibold">
+                          Có {reviewImages.length} ảnh nghi ngờ AI trên 60%:
+                        </strong>{' '}
+                        vui lòng kiểm tra kỹ ảnh viền vàng trước khi phê duyệt hoặc từ chối sản
+                        phẩm.
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <p className="text-sm text-[#62626C]">Sản phẩm chưa có ảnh.</p>

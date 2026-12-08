@@ -24,6 +24,12 @@ const SellerForbidden = () => {
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
+            to={paths.app.profile.getHref('seller')}
+            className="text-sm font-semibold underline"
+          >
+            Xem hồ sơ xác minh
+          </Link>
+          <Link
             to={paths.home.getHref()}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#FE6807] px-5 text-sm font-bold text-[#09080E] transition-colors hover:bg-[#e05600]"
           >
@@ -42,7 +48,7 @@ const SellerRoleGuard = ({ children }) => {
   const user = useUser();
   const { authorities } = useAuthorization();
   const userRoles = [...authorities, ...(user.data?.roles || [])];
-  const hasSellerRole = userRoles.includes(ROLES.SELLER);
+  const hasSellerRole = userRoles.includes(ROLES.SELLER) && !user.data?.sellerSessionNeedsRefresh;
 
   return (
     <Authorization policyCheck={hasSellerRole} forbiddenFallback={<SellerForbidden />}>

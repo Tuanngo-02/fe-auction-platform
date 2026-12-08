@@ -11,7 +11,7 @@ const VerifyEmailRoute = () => {
   return (
     <AuthLayout title="Xác thực email">
       <Head title="Xác thực email" />
-      <VerifyOtpForm defaultEmail={email} />
+      <VerifyOtpForm defaultEmail={email} sellerRegistration={searchParams.get('seller') === '1'} />
     </AuthLayout>
   );
 };
