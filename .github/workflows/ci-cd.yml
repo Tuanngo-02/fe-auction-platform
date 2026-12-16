@@ -112,6 +112,61 @@ jobs:
               body: `Vercel preview: ${process.env.DEPLOY_URL}\n\nCommit: ${context.sha}`,
             });
 
+  # Deploys to S3 + CloudFront with short-lived credentials from GitHub OIDC (no access key stored in GitHub).
+  # The IAM role trusts only repo:Tuanngo-02/fe-auction-platform:ref:refs/heads/main, so this job must
+  # not use a GitHub `environment:` (that would change the token's `sub` claim and the role would refuse it).
+  deploy-aws:
+    name: Deploy to AWS (S3 + CloudFront)
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # lets the job request the OIDC token that AWS exchanges for the role
+    env:
+      AWS_REGION: ap-southeast-1
+      S3_BUCKET: ah-prod-frontend
+      CLOUDFRONT_DISTRIBUTION_ID: E3JMP912F6795K
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # .env* files are git-ignored, so the production values are passed here.
+      # FE and API share one domain behind CloudFront (/api/* and /ws* go to the ALB), hence a relative API URL.
+      - name: Build
+        run: npm run build
+        env:
+          VITE_APP_NAME: Đấu giá trực tuyến
+          VITE_APP_API_URL: /api
+
+      - name: Get AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::819947220662:role/ah-prod-github-deploy
+          role-session-name: gha-fe-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Hashed assets are cached for a year; index.html is never cached so a new deploy is picked up at once.
+      - name: Upload to S3
+        run: |
+          aws s3 sync dist "s3://$S3_BUCKET" --delete --cache-control "public,max-age=31536000,immutable" --exclude index.html
+          aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --cache-control "no-cache"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          id=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)
+          echo "### Frontend deployed to AWS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- s3://$S3_BUCKET, CloudFront invalidation \`$id\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- https://www.auctionhub.cv" >> "$GITHUB_STEP_SUMMARY"
+
   cd:
     name: Publish Docker image
     needs: ci
