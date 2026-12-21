@@ -309,6 +309,7 @@ export const paths = {
     fraudAlerts: { path: 'auction/fraud-alerts', getHref: () => '/admin/auction/fraud-alerts' },
     reports: { path: 'auction/reports', getHref: () => '/admin/auction/reports' },
     statistics: { path: 'auction/statistics', getHref: () => '/admin/auction/statistics' },
+    categories: { path: 'auction/categories', getHref: () => '/admin/auction/categories' },
     moderationHistory: {
       path: 'auction/moderation-history',
       getHref: () => '/admin/auction/moderation-history',

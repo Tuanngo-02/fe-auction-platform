@@ -8,11 +8,12 @@ const names = (nav) => [
 ];
 
 describe('admin navbar theo vai trò', () => {
-  it('Auction Admin có đúng 6 mục', () => {
+  it('Auction Admin có đúng 7 mục', () => {
     expect(names(getAdminNav(['ROLE_AUCTION_ADMIN']))).toEqual([
       'Tổng quan',
       'Kiểm duyệt sản phẩm',
       'Danh sách phiên đấu giá',
+      'Danh mục sản phẩm',
       'Cảnh báo bất thường',
       'Báo cáo vi phạm',
       'Thống kê',

@@ -7,6 +7,7 @@ import { renderWithProviders } from '@/testing/test-utils';
 
 import { saveInterests } from '@/features/interests/api/interests';
 import { InterestOnboardingDialog } from '@/features/interests/components/interest-onboarding-dialog';
+import { InterestsPicker } from '@/features/interests/components/interests-picker';
 
 vi.mock('@/lib/api-client', () => ({
   api: { get: vi.fn(), put: vi.fn(), post: vi.fn() },
@@ -66,7 +67,7 @@ describe('InterestOnboardingDialog', () => {
     const user = userEvent.setup();
     renderWithProviders(<InterestOnboardingDialog />);
 
-    expect(screen.getByRole('dialog', { name: 'Bạn quan tâm gì?' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Bạn quan tâm gì?' })).toBeInTheDocument();
     const saveButton = screen.getByRole('button', { name: 'Lưu' });
     expect(saveButton).toBeDisabled();
 
@@ -108,9 +109,39 @@ describe('InterestOnboardingDialog', () => {
     const user = userEvent.setup();
     renderWithProviders(<InterestOnboardingDialog />);
 
-    await user.click(screen.getByRole('button', { name: 'Bỏ qua' }));
+    await user.click(await screen.findByRole('button', { name: 'Bỏ qua' }));
 
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/users/me/interests/skip'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+});
+
+describe('khi chưa có danh mục', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('không mở hộp thoại lần đầu (tránh người dùng buộc phải Bỏ qua vĩnh viễn)', async () => {
+    mockUser({ needsInterestOnboarding: true, roles: ['ROLE_BIDDER'] });
+    api.get.mockResolvedValue({ data: [] });
+    renderWithProviders(<InterestOnboardingDialog />);
+
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/categories'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it('trang Sở thích báo chưa có danh mục thay vì để trống', async () => {
+    api.get.mockResolvedValue({ data: [] });
+    renderWithProviders(<InterestsPicker />);
+
+    expect(await screen.findByText(/chưa có danh mục nào để chọn/)).toBeInTheDocument();
+  });
+
+  it('trang Sở thích báo lỗi và cho thử lại khi API danh mục lỗi', async () => {
+    api.get.mockRejectedValueOnce(new Error('network')).mockResolvedValue({ data: CATEGORIES });
+    const user = userEvent.setup();
+    renderWithProviders(<InterestsPicker />);
+
+    await user.click(await screen.findByRole('button', { name: 'Thử lại' }));
+    expect(await screen.findByRole('button', { name: /Đồng hồ/ })).toBeInTheDocument();
   });
 });

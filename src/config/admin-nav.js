@@ -67,6 +67,12 @@ export const ADMIN_NAV_GROUPS = [
         icon: 'gavel',
       },
       {
+        key: 'categories',
+        name: 'Danh mục sản phẩm',
+        to: paths.adminPortal.categories.getHref(),
+        icon: 'category',
+      },
+      {
         key: 'fraud-alerts',
         name: 'Cảnh báo bất thường',
         to: paths.adminPortal.fraudAlerts.getHref(),
