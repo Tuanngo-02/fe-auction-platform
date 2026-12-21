@@ -143,3 +143,53 @@ export const useSupplementRequest = () =>
       api.post(`${BASE}/supplement-requests`, { targetType, targetId, content }),
     'Đã gửi yêu cầu bổ sung hồ sơ cho người bán',
   );
+
+// ---------- Danh mục sản phẩm
+/** Danh mục kèm số sản phẩm, cho trang quản lý danh mục. */
+export const useManagedCategories = () =>
+  useQuery({
+    queryKey: [KEY, 'managed-categories'],
+    queryFn: async () => {
+      const data = unwrap(await api.get(`${BASE}/categories`));
+      return Array.isArray(data) ? data : [];
+    },
+  });
+
+const useCategoryMutation = (mutationFn, successMessage) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [KEY] });
+      // Form tạo sản phẩm và bộ chọn sở thích dùng chung key ['categories'].
+      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      useNotifications
+        .getState()
+        .addNotification({ type: 'success', title: 'Thành công', message: successMessage });
+    },
+  });
+};
+
+export const useCreateCategory = () =>
+  useCategoryMutation(
+    ({ categoryName }) =>
+      api.post(`${BASE}/categories`, { categoryName }, { skipErrorNotification: true }),
+    'Đã thêm danh mục',
+  );
+
+export const useUpdateCategory = () =>
+  useCategoryMutation(
+    ({ categoryId, categoryName }) =>
+      api.put(
+        `${BASE}/categories/${categoryId}`,
+        { categoryName },
+        { skipErrorNotification: true },
+      ),
+    'Đã đổi tên danh mục',
+  );
+
+export const useDeleteCategory = () =>
+  useCategoryMutation(
+    ({ categoryId }) => api.delete(`${BASE}/categories/${categoryId}`),
+    'Đã xóa danh mục',
+  );
