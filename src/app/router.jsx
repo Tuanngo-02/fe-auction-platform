@@ -300,6 +300,10 @@ export const createAppRouter = () =>
           lazy: () => import('./routes/admin/auction/auction-result').then(convert),
         },
         {
+          path: paths.adminPortal.categories.path,
+          lazy: () => import('./routes/admin/auction/categories').then(convert),
+        },
+        {
           path: paths.adminPortal.fraudAlerts.path,
           lazy: () => import('./routes/admin/auction/fraud-alerts').then(convert),
         },

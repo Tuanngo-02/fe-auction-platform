@@ -58,6 +58,11 @@ const ERROR_KEY_MESSAGES = {
   'error.invalidpaymentmethod': 'Phương thức thanh toán không hợp lệ',
   'error.aigeneratedimage': 'Ảnh có dấu hiệu do AI tạo và chưa được lưu lên máy chủ',
   'error.aicheckunavailable': 'Không thể kết nối dịch vụ kiểm tra AI lúc này, vui lòng thử lại sau',
+  'error.categorynameexists': 'Tên danh mục đã tồn tại',
+  'error.categorynamerequired': 'Tên danh mục không được để trống',
+  'error.invalidcategoryname': 'Tên danh mục phải từ 2 đến 150 ký tự',
+  'error.categoryinuse':
+    'Không thể xóa danh mục đang có sản phẩm. Hãy chuyển sản phẩm sang danh mục khác trước.',
 };
 
 export const getErrorMessage = (error) => {
