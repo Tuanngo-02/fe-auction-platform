@@ -1,8 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
+import { withCaptcha } from '@/lib/captcha';
 import { api } from '@/lib/api-client';
 
-export const sendForgotPasswordOtp = ({ email }) => {
-  return api.post('/auth/forgot-password/send-otp', { email }, { skipErrorNotification: true });
+export const sendForgotPasswordOtp = ({ email, captchaToken }) => {
+  return api.post(
+    '/auth/forgot-password/send-otp',
+    { email },
+    withCaptcha(captchaToken, { skipErrorNotification: true }),
+  );
 };
 
 export const verifyForgotPasswordOtp = ({ email, otpCode }) => {

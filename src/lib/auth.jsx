@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router';
 import { z } from 'zod';
 
 import { Spinner } from '@/components/ui/spinner/spinner';
+import { withCaptcha } from '@/lib/captcha';
 import { paths } from '@/config/paths';
 import { api } from '@/lib/api-client';
 import { storage } from '@/lib/storage';
@@ -82,11 +83,11 @@ export const useUser = () => useQuery({ queryKey: USER_KEY, queryFn: getUser });
 export const useLogin = ({ onSuccess } = {}) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ emailOrPhone, password, rememberMe = false }) => {
+    mutationFn: async ({ emailOrPhone, password, rememberMe = false, captchaToken }) => {
       const res = await api.post(
         '/auth/login',
         { emailOrPhone, password },
-        { skipErrorNotification: true },
+        withCaptcha(captchaToken, { skipErrorNotification: true }),
       );
       const tokenData = res?.data ?? res;
       const accessToken = tokenData?.accessToken || tokenData?.id_token;
@@ -107,11 +108,11 @@ export const useLogin = ({ onSuccess } = {}) => {
 
 export const useRegister = ({ onSuccess } = {}) => {
   return useMutation({
-    mutationFn: ({ fullName, email, phone, password, birthDate, role }) =>
+    mutationFn: ({ fullName, email, phone, password, birthDate, role, captchaToken }) =>
       api.post(
         '/auth/register',
         { fullName, email, phone, password, birthDate: birthDate || null, role: role || 'BIDDER' },
-        { skipErrorNotification: true },
+        withCaptcha(captchaToken, { skipErrorNotification: true }),
       ),
     onSuccess,
   });

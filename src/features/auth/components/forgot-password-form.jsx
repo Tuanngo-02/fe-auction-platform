@@ -5,6 +5,8 @@ import { Link } from 'react-router';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button/button';
+import { CaptchaWidget } from '@/components/ui/captcha/captcha';
+import { useCaptcha } from '@/lib/captcha';
 import { Input } from '@/components/ui/form/input';
 import { paths } from '@/config/paths';
 import { getErrorMessage } from '@/lib/api-client';
@@ -25,6 +27,7 @@ export const ForgotPasswordForm = () => {
   const [email, setEmail] = useState('');
   const [resetToken, setResetToken] = useState('');
 
+  const captcha = useCaptcha();
   const sendOtp = useForgotPasswordSendOtp({
     onSuccess: (_, vars) => {
       setEmail(vars.email);
@@ -70,7 +73,9 @@ export const ForgotPasswordForm = () => {
   if (step === 1) {
     return (
       <form
-        onSubmit={emailForm.handleSubmit((v) => sendOtp.mutate(v))}
+        onSubmit={emailForm.handleSubmit((v) =>
+          sendOtp.mutate({ ...v, captchaToken: captcha.token }, { onError: captcha.reset }),
+        )}
         className="space-y-4"
         noValidate
       >
@@ -81,12 +86,18 @@ export const ForgotPasswordForm = () => {
           error={emailForm.formState.errors.email}
           registration={emailForm.register('email')}
         />
+        {captcha.enabled && <CaptchaWidget key={captcha.widgetKey} onToken={captcha.onToken} />}
         {sendOtp.isError && (
           <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
             {getErrorMessage(sendOtp.error)}
           </p>
         )}
-        <Button type="submit" className="w-full" isLoading={sendOtp.isPending}>
+        <Button
+          type="submit"
+          className="w-full"
+          isLoading={sendOtp.isPending}
+          disabled={!captcha.ready}
+        >
           Gửi mã OTP
         </Button>
       </form>

@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button/button';
+import { CaptchaWidget } from '@/components/ui/captcha/captcha';
+import { useCaptcha } from '@/lib/captcha';
 import { paths } from '@/config/paths';
 import { api, getErrorMessage } from '@/lib/api-client';
 import { loginInputSchema, useLogin } from '@/lib/auth';
@@ -15,6 +17,7 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
   const [unverifiedIdentifier, setUnverifiedIdentifier] = useState('');
   const [showVerifyPopup, setShowVerifyPopup] = useState(false);
 
+  const captcha = useCaptcha();
   const login = useLogin({ onSuccess });
   const resendOtp = useMutation({
     mutationFn: (emailOrPhone) =>
@@ -58,17 +61,21 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
 
       <form
         onSubmit={handleSubmit((values) => {
-          login.mutate(values, {
-            onError: (err) => {
-              if (
-                err?.response?.status === 400 &&
-                err?.response?.data?.message === 'error.emailnotverified'
-              ) {
-                setUnverifiedIdentifier(values.emailOrPhone);
-                setShowVerifyPopup(true);
-              }
+          login.mutate(
+            { ...values, captchaToken: captcha.token },
+            {
+              onError: (err) => {
+                captcha.reset();
+                if (
+                  err?.response?.status === 400 &&
+                  err?.response?.data?.message === 'error.emailnotverified'
+                ) {
+                  setUnverifiedIdentifier(values.emailOrPhone);
+                  setShowVerifyPopup(true);
+                }
+              },
             },
-          });
+          );
         })}
         className="space-y-5"
         noValidate
@@ -147,6 +154,8 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
           </Link>
         </div>
 
+        {captcha.enabled && <CaptchaWidget key={captcha.widgetKey} onToken={captcha.onToken} />}
+
         {serverError && (
           <p
             role="alert"
@@ -158,7 +167,12 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
 
         {/* Primary CTA Button */}
         <div className="pt-2">
-          <Button type="submit" className="w-full text-base font-bold" isLoading={login.isPending}>
+          <Button
+            type="submit"
+            className="w-full text-base font-bold"
+            isLoading={login.isPending}
+            disabled={!captcha.ready}
+          >
             <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
               lock_open
             </span>
