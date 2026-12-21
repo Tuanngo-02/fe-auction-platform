@@ -43,6 +43,24 @@ export const InterestsPicker = ({ initialValue, renderActions }) => {
           <div className="flex h-24 items-center justify-center">
             <Spinner />
           </div>
+        ) : categories.isError ? (
+          <div
+            role="alert"
+            className="flex flex-col items-center gap-3 rounded-lg border border-[#ffdad6] bg-[#fff8f7] px-4 py-5 text-center text-sm text-[#93000a]"
+          >
+            <span>Không tải được danh sách danh mục.</span>
+            <button
+              type="button"
+              onClick={() => categories.refetch()}
+              className="font-semibold text-[#FE6807] hover:underline"
+            >
+              Thử lại
+            </button>
+          </div>
+        ) : list.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-[#E5E5E9] px-4 py-5 text-center text-sm text-slate-500">
+            Hệ thống chưa có danh mục nào để chọn. Vui lòng quay lại sau.
+          </div>
         ) : (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Danh mục">
             {list.map((c) => {
