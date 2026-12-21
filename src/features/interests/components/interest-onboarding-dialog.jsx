@@ -3,7 +3,11 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button/button';
 import { useUser } from '@/lib/auth';
 
-import { useSaveInterests, useSkipInterests } from '@/features/interests/api/interests';
+import {
+  useInterestCategories,
+  useSaveInterests,
+  useSkipInterests,
+} from '@/features/interests/api/interests';
 import { InterestsPicker } from '@/features/interests/components/interests-picker';
 
 const isAdmin = (roles = []) => roles.some((r) => typeof r === 'string' && r.endsWith('_ADMIN'));
@@ -11,6 +15,8 @@ const isAdmin = (roles = []) => roles.some((r) => typeof r === 'string' && r.end
 /**
  * Hộp thoại "Bạn quan tâm gì?" sau lần đăng nhập đầu tiên (needsInterestOnboarding = true).
  * Lưu → PUT /users/me/interests; Bỏ qua → POST /users/me/interests/skip (không hỏi lại).
+ * Chỉ hiện khi đã tải được danh mục: nếu hệ thống chưa có danh mục (hoặc API lỗi) người dùng chỉ còn
+ * nút "Bỏ qua" và sẽ bị đánh dấu SKIPPED vĩnh viễn, nên để lần đăng nhập sau hỏi lại.
  */
 export const InterestOnboardingDialog = () => {
   const user = useUser();
@@ -20,7 +26,11 @@ export const InterestOnboardingDialog = () => {
   const skip = useSkipInterests({ onSuccess: () => setClosed(true) });
 
   const u = user.data;
-  if (closed || !u || !u.needsInterestOnboarding || isAdmin(u.roles)) {
+  const shouldAsk = Boolean(u?.needsInterestOnboarding) && !isAdmin(u?.roles);
+  const categories = useInterestCategories({ enabled: shouldAsk });
+  const hasCategories = categories.isSuccess && categories.data.length > 0;
+
+  if (closed || !shouldAsk || !hasCategories) {
     return null;
   }
   const busy = save.isPending || skip.isPending;
