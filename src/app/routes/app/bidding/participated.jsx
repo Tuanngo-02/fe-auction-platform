@@ -6,7 +6,18 @@ import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
 import { useParticipatedAuctions } from '@/features/bidding/api/bidding-api';
 import { CancelRegistrationModal } from '@/features/bidding/components/cancel-registration-modal';
+import {
+  ParticipationThumbnail,
+  StatusBadge,
+} from '@/features/bidding/components/participation-parts';
+import {
+  auctionStatusMeta,
+  canEnterLiveRoom,
+  depositStatusMeta,
+  eligibilityStatusMeta,
+} from '@/features/bidding/utils/participation-meta';
 import { cn } from '@/utils/cn';
+import { formatDateTime } from '@/utils/format';
 
 const TABS = [
   { value: '', label: 'Tất cả' },
@@ -67,13 +78,13 @@ const ParticipatedAuctionsRoute = () => {
           Bạn chưa đăng ký tham gia phiên đấu giá nào.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#E5E5E9] bg-white shadow-xs">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E9] bg-white shadow-xs">
+          <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="border-b border-[#E5E5E9] bg-[#F7F7F5] text-xs uppercase text-[#62626C]">
-              <tr>
+              <tr className="whitespace-nowrap">
                 <th className="px-4 py-3">Phiên</th>
                 <th className="px-4 py-3">Trạng thái phiên</th>
-                <th className="px-4 py-3">Trạng thái cọc</th>
+                <th className="px-4 py-3">Tiền cọc</th>
                 <th className="px-4 py-3">Điều kiện</th>
                 <th className="px-4 py-3 text-right">Thao tác</th>
               </tr>
@@ -86,41 +97,41 @@ const ParticipatedAuctionsRoute = () => {
                   item.auctionStatus !== 'CANCELLED';
                 return (
                   <tr key={item.auctionId} className="hover:bg-[#FAFAF8]">
-                    <td className="px-4 py-3 font-semibold text-[#09080E]">
-                      <Link
-                        to={paths.auction.getHref(item.auctionId)}
-                        className="hover:text-[#FE6807]"
-                      >
-                        #AUC-{item.auctionId} · {item.productTitle || 'Sản phẩm đấu giá'}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3 text-xs font-semibold">{item.auctionStatus}</td>
-                    <td className="px-4 py-3 font-mono text-xs">{item.depositStatus}</td>
                     <td className="px-4 py-3">
-                      <span
-                        className={cn(
-                          'rounded-full px-2.5 py-0.5 text-xs font-semibold',
-                          item.eligibilityStatus === 'ELIGIBLE'
-                            ? 'bg-[#DCFCE7] text-[#166534]'
-                            : item.eligibilityStatus === 'PENDING_DEPOSIT'
-                              ? 'bg-[#FEF9C3] text-[#854D0E]'
-                              : 'bg-slate-100 text-slate-600',
-                        )}
-                      >
-                        {item.eligibilityStatus}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <ParticipationThumbnail src={item.imageUrl} className="h-14 w-14" />
+                        <div className="min-w-0">
+                          <Link
+                            to={paths.auction.getHref(item.auctionId)}
+                            className="line-clamp-2 font-semibold text-[#09080E] hover:text-[#FE6807]"
+                          >
+                            {item.productTitle || 'Sản phẩm đấu giá'}
+                          </Link>
+                          <p className="mt-0.5 text-xs text-[#62626C]">
+                            #AUC-{item.auctionId} · Kết thúc: {formatDateTime(item.endAt)}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge meta={auctionStatusMeta(item.auctionStatus)} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge meta={depositStatusMeta(item.depositStatus)} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge meta={eligibilityStatusMeta(item.eligibilityStatus)} />
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        {item.eligibilityStatus === 'ELIGIBLE' &&
-                          item.auctionStatus === 'ACTIVE' && (
-                            <Link
-                              to={paths.auctionLive.getHref(item.auctionId)}
-                              className="rounded-lg bg-[#FE6807] px-3 py-1.5 text-xs font-bold text-[#09080E]"
-                            >
-                              Vào phòng đấu giá
-                            </Link>
-                          )}
+                      <div className="inline-flex items-center gap-2 whitespace-nowrap">
+                        {canEnterLiveRoom(item) && (
+                          <Link
+                            to={paths.auctionLive.getHref(item.auctionId)}
+                            className="rounded-lg bg-[#FE6807] px-3 py-1.5 text-xs font-bold text-[#09080E]"
+                          >
+                            Vào phòng đấu giá
+                          </Link>
+                        )}
                         {canCancel && (
                           <button
                             type="button"

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Head } from '@/components/seo/head';
 import { paths } from '@/config/paths';
 import { AuctionCard } from '@/features/auctions/components/auction-card';
+import { JoinedAuctionsSection } from '@/features/bidding/components/joined-auctions-section';
 import { ForYouSection } from '@/features/for-you/components/for-you-section';
 import {
   HotAuctionsLink,
@@ -42,6 +43,7 @@ const LandingRoute = () => {
         </div>
       </section>
       <div className="pb-16">
+        {user.data && <JoinedAuctionsSection />}
         {user.isLoading ? null : user.data ? (
           // Đã đăng nhập: "Dành cho bạn" / "Có thể bạn quan tâm" / "Phiên hot" theo source của /for-you.
           <ForYouSection
