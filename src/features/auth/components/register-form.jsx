@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button/button';
 import { paths } from '@/config/paths';
 import { getErrorMessage } from '@/lib/api-client';
 import { registerInputSchema, useRegister } from '@/lib/auth';
+import { CaptchaWidget } from '@/components/ui/captcha/captcha';
+import { useCaptcha } from '@/lib/captcha';
 import { cn } from '@/utils/cn';
 
 export const RegisterForm = ({ loginHref }) => {
@@ -14,6 +16,7 @@ export const RegisterForm = ({ loginHref }) => {
   const [role, setRole] = useState('BIDDER');
   const [showPassword, setShowPassword] = useState(false);
 
+  const captcha = useCaptcha();
   const registering = useRegister({
     onSuccess: (_, variables) => {
       navigate(paths.auth.verifyEmail.getHref(variables.email, variables.role === 'SELLER'));
@@ -109,7 +112,12 @@ export const RegisterForm = ({ loginHref }) => {
 
       {/* Form Fields */}
       <form
-        onSubmit={handleSubmit((values) => registering.mutate({ ...values, role }))}
+        onSubmit={handleSubmit((values) =>
+          registering.mutate(
+            { ...values, role, captchaToken: captcha.token },
+            { onError: captcha.reset },
+          ),
+        )}
         className="space-y-4"
         noValidate
       >
@@ -239,6 +247,8 @@ export const RegisterForm = ({ loginHref }) => {
           )}
         </div>
 
+        {captcha.enabled && <CaptchaWidget key={captcha.widgetKey} onToken={captcha.onToken} />}
+
         {registering.isError && (
           <p
             role="alert"
@@ -252,6 +262,7 @@ export const RegisterForm = ({ loginHref }) => {
           type="submit"
           className="w-full text-base font-bold"
           isLoading={registering.isPending}
+          disabled={!captcha.ready}
         >
           <span className="material-symbols-outlined text-[20px]">how_to_reg</span>
           <span>Đăng ký tài khoản</span>
