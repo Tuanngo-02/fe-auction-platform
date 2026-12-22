@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button/button';
 import { CaptchaWidget } from '@/components/ui/captcha/captcha';
 import { useCaptcha } from '@/lib/captcha';
 import { paths } from '@/config/paths';
-import { api, getErrorMessage } from '@/lib/api-client';
+import { resendVerifyEmailOtp } from '@/features/auth/api/verify-otp';
+import { getErrorMessage } from '@/lib/api-client';
 import { loginInputSchema, useLogin } from '@/lib/auth';
 
 export const LoginForm = ({ onSuccess, registerHref }) => {
@@ -20,8 +21,7 @@ export const LoginForm = ({ onSuccess, registerHref }) => {
   const captcha = useCaptcha();
   const login = useLogin({ onSuccess });
   const resendOtp = useMutation({
-    mutationFn: (emailOrPhone) =>
-      api.post('/auth/resend-verify-email-otp', { emailOrPhone }, { skipErrorNotification: true }),
+    mutationFn: resendVerifyEmailOtp,
     onSuccess: (res) => {
       const targetEmail = res?.data?.email || res?.email || unverifiedIdentifier;
       setShowVerifyPopup(false);

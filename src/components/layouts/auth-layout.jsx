@@ -119,17 +119,7 @@ export const AuthLayout = ({
                 {/* Lớp tối trên và dưới để logo và chữ luôn dễ đọc trên ảnh */}
                 <div className="absolute inset-0 z-0 bg-[linear-gradient(to_bottom,rgba(9,8,14,0.95)_0%,rgba(9,8,14,0.8)_24%,rgba(9,8,14,0.1)_42%,rgba(9,8,14,0.3)_60%,#09080E_100%)]" />
                 <div className="relative z-10">
-                  <div className="mb-6">
-                    <Logo />
-                  </div>
-                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#fe6807]/40 bg-[#fe6807]/20 px-3 py-1 backdrop-blur-sm">
-                    <span className="material-symbols-outlined filled-symbol text-[16px] text-[#fe6807]">
-                      verified
-                    </span>
-                    <span className="text-xs font-semibold tracking-tight text-[#fe6807]">
-                      Sàn đấu giá tài sản quốc gia
-                    </span>
-                  </div>
+                  <Logo />
                 </div>
 
                 <div className="relative z-10 mt-auto pt-12">
