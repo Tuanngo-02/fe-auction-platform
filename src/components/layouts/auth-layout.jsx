@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import { Head } from '@/components/seo/head';
+import { Logo } from '@/components/ui/logo/logo';
 import { paths } from '@/config/paths';
 import { useUser } from '@/lib/auth';
 import { getPostLoginPath } from '@/lib/post-login';
@@ -41,14 +42,8 @@ export const AuthLayout = ({
         <header className="z-50 w-full bg-[#2f3039] shadow-md">
           <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 lg:px-8">
             <div className="flex items-center gap-8">
-              <Link
-                to={paths.home.getHref()}
-                className="flex items-center gap-2 text-lg font-bold tracking-tight text-[#fe6807]"
-              >
-                <span className="material-symbols-outlined filled-symbol text-[26px] text-[#fe6807]">
-                  gavel
-                </span>
-                <span>AuctionHub</span>
+              <Link to={paths.home.getHref()} className="flex items-center">
+                <Logo />
               </Link>
               <nav className="hidden items-center gap-6 md:flex">
                 <Link
@@ -117,11 +112,8 @@ export const AuthLayout = ({
               <aside className="relative col-span-12 flex min-h-[460px] flex-col justify-between overflow-hidden rounded-xl border border-[#2f3039] bg-[#09080E] p-8 text-white shadow-xl lg:col-span-5">
                 <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,_rgba(254,104,7,0.28),_transparent_55%),radial-gradient(circle_at_bottom_left,_rgba(254,104,7,0.18),_transparent_50%)]" />
                 <div className="relative z-10">
-                  <div className="mb-6 inline-flex items-center gap-2 text-lg font-bold tracking-tight text-[#fe6807]">
-                    <span className="material-symbols-outlined filled-symbol text-[26px] text-[#fe6807]">
-                      gavel
-                    </span>
-                    <span>AuctionHub</span>
+                  <div className="mb-6">
+                    <Logo />
                   </div>
                   <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#fe6807]/40 bg-[#fe6807]/20 px-3 py-1 backdrop-blur-sm">
                     <span className="material-symbols-outlined filled-symbol text-[16px] text-[#fe6807]">
@@ -184,12 +176,7 @@ export const AuthLayout = ({
               </div>
             </div>
             <div className="flex flex-col items-center justify-between gap-3 pt-6 md:flex-row">
-              <div className="flex items-center gap-2 text-sm font-bold text-white">
-                <span className="material-symbols-outlined filled-symbol text-[18px] text-[#fe6807]">
-                  gavel
-                </span>
-                <span>AuctionHub Platform</span>
-              </div>
+              <Logo size="sm" />
               <div className="text-center text-xs text-[#e6e1ea] md:text-right">
                 © {new Date().getFullYear()} AuctionHub. Nền tảng đấu giá trực tuyến được cấp phép
                 và chứng thực pháp lý.

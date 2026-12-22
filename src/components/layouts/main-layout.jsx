@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button/button';
+import { Logo } from '@/components/ui/logo/logo';
 import { paths } from '@/config/paths';
 import { useLogout, useUser } from '@/lib/auth';
 import { cn } from '@/utils/cn';
@@ -44,12 +45,7 @@ export const MainLayout = ({ children, notificationBell }) => {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-8">
             <Link to={paths.home.getHref()} className="group flex items-center space-x-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FE6807] text-white shadow-sm">
-                <span className="material-symbols-outlined filled-symbol text-xl">gavel</span>
-              </div>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Auction<span className="text-[#FE6807]">Hub</span>
-              </span>
+              <Logo />
               <span className="ml-1 hidden rounded border border-white/10 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80 sm:inline">
                 e-Auction
               </span>
@@ -188,12 +184,7 @@ export const MainLayout = ({ children, notificationBell }) => {
 
       <footer className="bg-[#2f3039] text-[#e6e1ea]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-6 py-6 text-xs sm:flex-row lg:px-8">
-          <div className="flex items-center gap-2 font-bold text-white">
-            <span className="material-symbols-outlined filled-symbol text-[18px] text-[#fe6807]">
-              gavel
-            </span>
-            <span>AuctionHub Platform</span>
-          </div>
+          <Logo size="sm" />
           <div className="text-center text-[#dad9e4]">
             © {new Date().getFullYear()} AuctionHub. Nền tảng đấu giá trực tuyến minh bạch &amp; an
             toàn.
