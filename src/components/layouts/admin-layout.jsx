@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 
 import { ADMIN_ROLE_LABELS, getAdminNav } from '@/config/admin-nav';
+import { Logo } from '@/components/ui/logo/logo';
 import { paths } from '@/config/paths';
 import { useLogout, useUser } from '@/lib/auth';
 import { cn } from '@/utils/cn';
@@ -93,17 +94,7 @@ export const AdminLayout = ({ children, headerActions, roles = [] }) => {
               </span>
             </button>
             <Link to={paths.adminPortal.root.getHref()} className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FE6807] text-[#09080E]">
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined filled-symbol text-xl"
-                >
-                  admin_panel_settings
-                </span>
-              </div>
-              <span className="text-lg font-extrabold tracking-tight text-white">
-                Auction<span className="text-[#FE6807]">Hub</span>
-              </span>
+              <Logo />
               <span className="hidden rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/85 sm:inline">
                 Admin Console
               </span>
@@ -155,9 +146,7 @@ export const AdminLayout = ({ children, headerActions, roles = [] }) => {
             />
             <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-[#09080E] p-4 text-white shadow-2xl">
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-base font-extrabold">
-                  Auction<span className="text-[#FE6807]">Hub</span> Admin
-                </span>
+                <Logo />
                 <button
                   type="button"
                   aria-label="Đóng menu điều hướng"

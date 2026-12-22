@@ -66,8 +66,10 @@ export const OrderPaymentView = ({ orderId }) => {
   const s = summaryQuery.data;
   const isPaid = s.orderStatus && s.orderStatus !== 'PENDING_PAYMENT' && s.orderStatus !== 'UNPAID';
   const methods = Array.isArray(s.paymentMethods) ? s.paymentMethods : [];
-  const insufficientWallet =
-    paymentMethod === 'WALLET' && Number(s.availableBalance ?? 0) < Number(s.payableAmount ?? 0);
+  // Tiền đang giữ cho chính giá trúng này sẽ được dùng để trả đơn nên tính vào khả năng thanh toán.
+  const heldBidAmount = Number(s.heldBidAmount ?? 0);
+  const spendable = Number(s.spendableBalance ?? s.availableBalance ?? 0);
+  const insufficientWallet = paymentMethod === 'WALLET' && spendable < Number(s.payableAmount ?? 0);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -194,6 +196,11 @@ export const OrderPaymentView = ({ orderId }) => {
                         {m.code === 'WALLET' && (
                           <p className="mt-1.5 font-mono text-xs font-semibold text-[#09080E]">
                             Số dư ví hiện tại: {formatCurrency(s.availableBalance)}
+                            {heldBidAmount > 0 && (
+                              <span className="mt-0.5 block font-sans font-normal text-[#62626C]">
+                                + {formatCurrency(heldBidAmount)} đang giữ cho giá trúng của bạn
+                              </span>
+                            )}
                           </p>
                         )}
                       </div>
@@ -286,7 +293,7 @@ export const OrderPaymentView = ({ orderId }) => {
 
               {insufficientWallet && (
                 <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#B91C1C]">
-                  Số dư ví ({formatCurrency(s.availableBalance)}) không đủ để thanh toán{' '}
+                  Số dư ví ({formatCurrency(spendable)}) không đủ để thanh toán{' '}
                   <strong>{formatCurrency(s.payableAmount)}</strong>. Vui lòng{' '}
                   <Link to={paths.app.walletTopup.getHref()} className="font-bold underline">
                     nạp thêm tiền
