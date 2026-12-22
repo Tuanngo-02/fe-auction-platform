@@ -48,7 +48,7 @@ export const AuthLayout = ({
               </Link>
               <nav className="hidden items-center gap-6 md:flex">
                 <Link
-                  to={paths.auctions.getHref()}
+                  to={paths.rules.getHref()}
                   className="text-sm font-semibold text-[#e3e1ed] transition-colors hover:text-white"
                 >
                   Quy chế đấu giá
@@ -177,9 +177,12 @@ export const AuthLayout = ({
                 <a className="transition-colors hover:text-white" href="#ekyc">
                   Xác minh danh tính (eKYC)
                 </a>
-                <a className="transition-colors hover:text-white" href="#deposit">
+                <Link
+                  className="transition-colors hover:text-white"
+                  to={paths.rules.getHref('dat-coc')}
+                >
                   Quy định đặt cọc
-                </a>
+                </Link>
               </div>
             </div>
             <div className="flex flex-col items-center justify-between gap-3 pt-6 md:flex-row">

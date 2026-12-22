@@ -29,6 +29,7 @@ export const createAppRouter = () =>
       lazy: () => import('./routes/root').then(convert),
       children: [
         { path: paths.home.path, lazy: () => import('./routes/landing').then(convert) },
+        { path: paths.rules.path, lazy: () => import('./routes/rules').then(convert) },
         {
           path: paths.auctions.path,
           lazy: () => import('./routes/auctions/auctions').then(convert),

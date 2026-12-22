@@ -9,7 +9,7 @@ import { cn } from '@/utils/cn';
 
 const navItems = [
   { name: 'Phiên đấu giá', to: paths.auctions.getHref(), icon: 'explore' },
-  { name: 'Quy chế đấu giá', to: paths.home.getHref(), icon: 'policy', end: true },
+  { name: 'Quy chế đấu giá', to: paths.rules.getHref(), icon: 'policy' },
 ];
 
 export const MainLayout = ({ children, notificationBell }) => {
