@@ -117,7 +117,7 @@ export const AuthLayout = ({
                   className="absolute inset-0 z-0 h-full w-full object-cover object-[45%_center]"
                 />
                 {/* Lớp tối trên và dưới để logo và chữ luôn dễ đọc trên ảnh */}
-                <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#09080E] via-[#09080E]/25 to-[#09080E]/70" />
+                <div className="absolute inset-0 z-0 bg-[linear-gradient(to_bottom,rgba(9,8,14,0.95)_0%,rgba(9,8,14,0.8)_24%,rgba(9,8,14,0.1)_42%,rgba(9,8,14,0.3)_60%,#09080E_100%)]" />
                 <div className="relative z-10">
                   <div className="mb-6">
                     <Logo />
