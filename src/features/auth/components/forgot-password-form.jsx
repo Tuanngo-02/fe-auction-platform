@@ -9,6 +9,7 @@ import { CaptchaWidget } from '@/components/ui/captcha/captcha';
 import { useCaptcha } from '@/lib/captcha';
 import { Input } from '@/components/ui/form/input';
 import { paths } from '@/config/paths';
+import { ResendOtp } from '@/features/auth/components/resend-otp';
 import { getErrorMessage } from '@/lib/api-client';
 import {
   useForgotPasswordSendOtp,
@@ -54,6 +55,16 @@ export const ForgotPasswordForm = () => {
     defaultValues: { newPassword: '' },
   });
 
+  // Token captcha chỉ dùng được một lần: lần gửi nào xong (kể cả lỗi) cũng phải lấy token mới.
+  const requestOtp = (targetEmail) =>
+    sendOtp.mutateAsync({ email: targetEmail, captchaToken: captcha.token }).finally(captcha.reset);
+
+  const handleResend = async () => {
+    await requestOtp(email);
+    otpForm.reset();
+    verifyOtp.reset();
+  };
+
   if (step === 4) {
     return (
       <div className="space-y-4 text-center">
@@ -73,9 +84,8 @@ export const ForgotPasswordForm = () => {
   if (step === 1) {
     return (
       <form
-        onSubmit={emailForm.handleSubmit((v) =>
-          sendOtp.mutate({ ...v, captchaToken: captcha.token }, { onError: captcha.reset }),
-        )}
+        // Lỗi đã hiện qua sendOtp.isError
+        onSubmit={emailForm.handleSubmit((v) => requestOtp(v.email).catch(() => {}))}
         className="space-y-4"
         noValidate
       >
@@ -128,6 +138,8 @@ export const ForgotPasswordForm = () => {
         <Button type="submit" className="w-full" isLoading={verifyOtp.isPending}>
           Xác minh OTP
         </Button>
+        {captcha.enabled && <CaptchaWidget key={captcha.widgetKey} onToken={captcha.onToken} />}
+        <ResendOtp onResend={handleResend} disabled={!captcha.ready} />
       </form>
     );
   }
