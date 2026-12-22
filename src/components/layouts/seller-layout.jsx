@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 
+import { Logo } from '@/components/ui/logo/logo';
 import { paths } from '@/config/paths';
 import { useLogout, useUser } from '@/lib/auth';
 import { cn } from '@/utils/cn';
@@ -116,18 +117,8 @@ export const SellerLayout = ({ children, headerActions }) => {
             </button>
 
             <Link to={paths.sellerPortal.root.getHref()} className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FE6807] text-[#09080E] shadow-xs">
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined filled-symbol text-xl"
-                >
-                  gavel
-                </span>
-              </div>
               <div className="flex items-center gap-2">
-                <span className="text-lg font-extrabold tracking-tight text-white">
-                  Auction<span className="text-[#FE6807]">Hub</span>
-                </span>
+                <Logo />
                 <span className="hidden rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/85 sm:inline">
                   Seller Portal
                 </span>
@@ -213,19 +204,7 @@ export const SellerLayout = ({ children, headerActions }) => {
             <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col justify-between bg-[#09080E] p-4 text-white shadow-2xl">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FE6807] text-[#09080E]">
-                      <span
-                        aria-hidden="true"
-                        className="material-symbols-outlined filled-symbol text-lg"
-                      >
-                        gavel
-                      </span>
-                    </div>
-                    <span className="text-base font-extrabold">
-                      Auction<span className="text-[#FE6807]">Hub</span>
-                    </span>
-                  </div>
+                  <Logo />
                   <button
                     type="button"
                     aria-label="Đóng menu điều hướng"

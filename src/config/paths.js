@@ -29,6 +29,10 @@ export const paths = {
       getHref: () => '/auth/forgot-password',
     },
   },
+  rules: {
+    path: '/rules',
+    getHref: (section) => `/rules${section ? `#${section}` : ''}`,
+  },
   auctions: {
     path: '/auctions',
     getHref: () => '/auctions',
