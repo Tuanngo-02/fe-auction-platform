@@ -6,7 +6,8 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button/button';
 import { Input } from '@/components/ui/form/input';
 import { paths } from '@/config/paths';
-import { useVerifyEmailOtp } from '@/features/auth/api/verify-otp';
+import { resendVerifyEmailOtp, useVerifyEmailOtp } from '@/features/auth/api/verify-otp';
+import { ResendOtp } from '@/features/auth/components/resend-otp';
 import { getErrorMessage } from '@/lib/api-client';
 
 const schema = z.object({
@@ -18,11 +19,18 @@ export const VerifyOtpForm = ({ defaultEmail = '', sellerRegistration = false })
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { otpCode: '' },
   });
+
+  const handleResend = async () => {
+    await resendVerifyEmailOtp(defaultEmail);
+    reset();
+    verify.reset();
+  };
 
   if (verify.isSuccess) {
     return (
@@ -85,6 +93,7 @@ export const VerifyOtpForm = ({ defaultEmail = '', sellerRegistration = false })
       <Button type="submit" className="w-full" isLoading={verify.isPending}>
         Xác thực tài khoản
       </Button>
+      <ResendOtp onResend={handleResend} />
     </form>
   );
 };

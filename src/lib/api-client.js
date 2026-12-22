@@ -29,6 +29,8 @@ const ERROR_KEY_MESSAGES = {
   'error.phoneexists': 'Số điện thoại đã được sử dụng',
   'error.emailexists': 'Email đã được sử dụng',
   'error.otpinvalid': 'Mã OTP không đúng hoặc đã hết hạn',
+  'error.otplocked': 'Mã OTP đã bị khóa do nhập sai quá nhiều lần, vui lòng yêu cầu mã mới',
+  'error.otptoomanyrequests': 'Bạn đã yêu cầu quá nhiều mã OTP, vui lòng thử lại sau 15 phút',
   'error.emailnotverified': 'Email chưa được xác minh',
   'error.captcharequired': 'Vui lòng hoàn tất bước xác minh chống robot',
   'error.captchainvalid': 'Xác minh chống robot không hợp lệ, vui lòng thử lại',
