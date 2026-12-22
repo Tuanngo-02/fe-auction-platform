@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 
+import auctionGavel from '@/assets/auction-gavel.webp';
 import { Head } from '@/components/seo/head';
 import { Logo } from '@/components/ui/logo/logo';
 import { paths } from '@/config/paths';
@@ -110,7 +111,13 @@ export const AuthLayout = ({
             <div className="grid grid-cols-12 items-stretch gap-8">
               {/* LEFT COLUMN: Branding & Trust Panel */}
               <aside className="relative col-span-12 flex min-h-[460px] flex-col justify-between overflow-hidden rounded-xl border border-[#2f3039] bg-[#09080E] p-8 text-white shadow-xl lg:col-span-5">
-                <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,_rgba(254,104,7,0.28),_transparent_55%),radial-gradient(circle_at_bottom_left,_rgba(254,104,7,0.18),_transparent_50%)]" />
+                <img
+                  src={auctionGavel}
+                  alt=""
+                  className="absolute inset-0 z-0 h-full w-full object-cover object-[45%_center]"
+                />
+                {/* Lớp tối trên và dưới để logo và chữ luôn dễ đọc trên ảnh */}
+                <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#09080E] via-[#09080E]/25 to-[#09080E]/70" />
                 <div className="relative z-10">
                   <div className="mb-6">
                     <Logo />
