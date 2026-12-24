@@ -43,6 +43,9 @@ const ERROR_KEY_MESSAGES = {
   'error.notregistered': 'Bạn chưa đăng ký tham gia phiên này',
   'error.alreadycancelled': 'Đăng ký đã được hủy trước đó',
   'error.cannotcancel': 'Không thể hủy đăng ký khi phiên đã kết thúc hoặc bị hủy',
+  'error.depositlocked':
+    'Bạn đã đặt cọc nên không thể tự hủy tham gia, vui lòng gửi khiếu nại để được hỗ trợ',
+  'error.termsnotaccepted': 'Bạn cần đồng ý với điều khoản và quy chế đấu giá để tiếp tục',
   'error.alreadybid': 'Không thể hủy đăng ký sau khi đã đặt giá',
   'error.registrationcancelled': 'Đăng ký tham gia đã bị hủy',
   'error.alreadydeposited': 'Bạn đã đặt cọc cho phiên đấu giá này',

@@ -46,9 +46,6 @@ export const MainLayout = ({ children, notificationBell }) => {
           <div className="flex items-center space-x-8">
             <Link to={paths.home.getHref()} className="group flex items-center space-x-2.5">
               <Logo />
-              <span className="ml-1 hidden rounded border border-white/10 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80 sm:inline">
-                e-Auction
-              </span>
             </Link>
 
             <nav className="hidden items-center space-x-6 md:flex">
@@ -185,6 +182,14 @@ export const MainLayout = ({ children, notificationBell }) => {
       <footer className="bg-[#2f3039] text-[#e6e1ea]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-6 py-6 text-xs sm:flex-row lg:px-8">
           <Logo size="sm" />
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold">
+            <Link className="transition-colors hover:text-white" to={paths.terms.getHref()}>
+              Điều khoản sử dụng
+            </Link>
+            <Link className="transition-colors hover:text-white" to={paths.rules.getHref()}>
+              Quy chế đấu giá
+            </Link>
+          </div>
           <div className="text-center text-[#dad9e4]">
             © {new Date().getFullYear()} AuctionHub. Nền tảng đấu giá trực tuyến minh bạch &amp; an
             toàn.

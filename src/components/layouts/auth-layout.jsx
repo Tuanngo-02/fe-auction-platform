@@ -158,15 +158,21 @@ export const AuthLayout = ({
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold">
-                <a className="transition-colors hover:text-white" href="#terms">
-                  Điều khoản dịch vụ
-                </a>
-                <a className="transition-colors hover:text-white" href="#privacy">
+                <Link className="transition-colors hover:text-white" to={paths.terms.getHref()}>
+                  Điều khoản sử dụng
+                </Link>
+                <Link
+                  className="transition-colors hover:text-white"
+                  to={paths.terms.getHref('du-lieu-ca-nhan')}
+                >
                   Bảo mật thông tin
-                </a>
-                <a className="transition-colors hover:text-white" href="#ekyc">
+                </Link>
+                <Link
+                  className="transition-colors hover:text-white"
+                  to={paths.terms.getHref('xac-minh-nguoi-ban')}
+                >
                   Xác minh danh tính (eKYC)
-                </a>
+                </Link>
                 <Link
                   className="transition-colors hover:text-white"
                   to={paths.rules.getHref('dat-coc')}

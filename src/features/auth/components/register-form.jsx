@@ -15,6 +15,7 @@ export const RegisterForm = ({ loginHref }) => {
   const navigate = useNavigate();
   const [role, setRole] = useState('BIDDER');
   const [showPassword, setShowPassword] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const captcha = useCaptcha();
   const registering = useRegister({
@@ -114,7 +115,7 @@ export const RegisterForm = ({ loginHref }) => {
       <form
         onSubmit={handleSubmit((values) =>
           registering.mutate(
-            { ...values, role, captchaToken: captcha.token },
+            { ...values, role, agreedToTerms, captchaToken: captcha.token },
             { onError: captcha.reset },
           ),
         )}
@@ -247,6 +248,36 @@ export const RegisterForm = ({ loginHref }) => {
           )}
         </div>
 
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm text-[#09080E]">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#FE6807]"
+          />
+          <span>
+            Tôi đã đọc và đồng ý với{' '}
+            <Link
+              to={paths.terms.getHref()}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[#a23f00] underline"
+            >
+              Điều khoản sử dụng
+            </Link>{' '}
+            và{' '}
+            <Link
+              to={paths.rules.getHref()}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[#a23f00] underline"
+            >
+              Quy chế đấu giá
+            </Link>{' '}
+            của AuctionHub.
+          </span>
+        </label>
+
         {captcha.enabled && <CaptchaWidget key={captcha.widgetKey} onToken={captcha.onToken} />}
 
         {registering.isError && (
@@ -262,7 +293,7 @@ export const RegisterForm = ({ loginHref }) => {
           type="submit"
           className="w-full text-base font-bold"
           isLoading={registering.isPending}
-          disabled={!captcha.ready}
+          disabled={!captcha.ready || !agreedToTerms}
         >
           <span className="material-symbols-outlined text-[20px]">how_to_reg</span>
           <span>Đăng ký tài khoản</span>

@@ -33,6 +33,10 @@ export const paths = {
     path: '/rules',
     getHref: (section) => `/rules${section ? `#${section}` : ''}`,
   },
+  terms: {
+    path: '/terms',
+    getHref: (section) => `/terms${section ? `#${section}` : ''}`,
+  },
   auctions: {
     path: '/auctions',
     getHref: () => '/auctions',

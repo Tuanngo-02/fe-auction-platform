@@ -425,8 +425,8 @@ export const AuctionView = ({
             <div className="space-y-2 text-sm leading-relaxed text-[#62626C]">
               <p>1. Hình thức đấu giá: Đấu giá Anh (trả giá tăng dần theo bước giá tối thiểu).</p>
               <p>
-                2. Người tham gia phải đăng ký và khóa tiền cọc trước khi đặt giá; nếu hủy đăng ký
-                trước khi đặt giá, tiền cọc được hoàn tự động về ví.
+                2. Người tham gia phải đăng ký và khóa tiền cọc trước khi đặt giá. Đã đặt cọc thì
+                không thể tự hủy tham gia; muốn ngừng phải gửi khiếu nại.
               </p>
               <p>
                 3. Phiên đấu giá tự động gia hạn 120 giây nếu có lượt trả giá hợp lệ trong 2 phút
