@@ -258,6 +258,15 @@ export const RegisterForm = ({ loginHref }) => {
           <span>
             Tôi đã đọc và đồng ý với{' '}
             <Link
+              to={paths.terms.getHref()}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[#a23f00] underline"
+            >
+              Điều khoản sử dụng
+            </Link>{' '}
+            và{' '}
+            <Link
               to={paths.rules.getHref()}
               target="_blank"
               rel="noreferrer"
