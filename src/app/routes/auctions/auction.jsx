@@ -175,7 +175,7 @@ const AuctionRoute = () => {
                   </Link>
                 )}
 
-                {user.data && isRegistered && openForRegister && (
+                {user.data && isRegistered && !isEligible && openForRegister && (
                   <button
                     type="button"
                     onClick={() => {
@@ -186,6 +186,19 @@ const AuctionRoute = () => {
                   >
                     Hủy đăng ký tham gia phiên
                   </button>
+                )}
+
+                {isEligible && openForRegister && (
+                  <p className="text-center text-xs leading-relaxed text-[#62626C]">
+                    Bạn đã đặt cọc nên không thể tự hủy. Muốn ngừng tham gia, hãy{' '}
+                    <Link
+                      to={paths.app.complaintNew.getHref({ auctionId: a.auctionId })}
+                      className="font-semibold text-[#a23f00] underline"
+                    >
+                      gửi khiếu nại
+                    </Link>
+                    .
+                  </p>
                 )}
               </div>
             </>

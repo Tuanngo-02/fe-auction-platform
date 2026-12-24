@@ -34,5 +34,11 @@ describe('Trang Các phiên đã tham gia', () => {
     expect(within(row).getByText('Đã đặt cọc')).toBeInTheDocument();
     expect(within(row).getByText('Đủ điều kiện')).toBeInTheDocument();
     expect(screen.queryByText('LOCKED')).not.toBeInTheDocument();
+    // Đã cọc: không có nút hủy, chỉ có link khiếu nại gắn sẵn mã phiên.
+    expect(within(row).queryByRole('button', { name: 'Hủy đăng ký' })).not.toBeInTheDocument();
+    expect(within(row).getByRole('link', { name: 'Gửi khiếu nại' })).toHaveAttribute(
+      'href',
+      '/app/complaints/new?auctionId=1',
+    );
   });
 });

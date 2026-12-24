@@ -38,6 +38,16 @@ export const eligibilityStatusMeta = (status) => metaOf(ELIGIBILITY_STATUS, stat
 export const canEnterLiveRoom = (item) =>
   item.eligibilityStatus === 'ELIGIBLE' && item.auctionStatus === 'ACTIVE';
 
+const isOpenAuction = (item) =>
+  item.auctionStatus !== 'FINISHED' && item.auctionStatus !== 'CANCELLED';
+
+/** Chỉ tự hủy được khi chưa khóa cọc (cùng điều kiện với BE); đã cọc thì phải gửi khiếu nại. */
+export const canCancelRegistration = (item) =>
+  item.eligibilityStatus !== 'CANCELLED' && item.depositStatus !== 'LOCKED' && isOpenAuction(item);
+
+export const mustComplainToStop = (item) =>
+  item.eligibilityStatus !== 'CANCELLED' && item.depositStatus === 'LOCKED' && isOpenAuction(item);
+
 const JOINED_ORDER = { ACTIVE: 0, PAUSED: 1, SCHEDULED: 2 };
 
 /** Các phiên người dùng còn đang tham gia (chưa kết thúc, chưa hủy); đang diễn ra và sắp hết giờ đứng trước. */

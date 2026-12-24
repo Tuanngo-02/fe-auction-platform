@@ -229,8 +229,8 @@ export const MyDeposits = () => {
       )}
 
       <p className="rounded-lg border border-[#E5E5E9] bg-white p-4 text-xs text-[#62626C]">
-        Bạn chỉ có thể hủy đăng ký (và nhận lại cọc ngay) khi phiên chưa bắt đầu và bạn chưa đặt giá
-        — thao tác tại trang chi tiết phiên. Hệ thống không cho tự giải phóng cọc trái chính sách.
+        Đã đặt cọc thì không thể tự hủy tham gia phiên; muốn ngừng, bạn cần gửi khiếu nại. Nếu không
+        thắng hoặc phiên bị hủy, tiền cọc được hoàn tự động về ví.
       </p>
     </div>
   );

@@ -35,8 +35,8 @@ export const CancelRegistrationModal = ({
 
         <p className="text-sm leading-relaxed text-[#62626C]">
           Bạn có chắc muốn hủy đăng ký phiên{' '}
-          <strong className="text-[#09080E]">{productTitle || `#AUC-${auctionId}`}</strong>? Nếu
-          chưa đặt giá, tiền cọc đang khóa (nếu có) sẽ được hoàn lại tự động về ví của bạn.
+          <strong className="text-[#09080E]">{productTitle || `#AUC-${auctionId}`}</strong>? Bạn
+          chưa đặt cọc nên không mất khoản tiền nào và có thể đăng ký lại khi phiên còn mở.
         </p>
 
         {cancelMutation.isError && (

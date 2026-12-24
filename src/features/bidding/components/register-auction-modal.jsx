@@ -1,17 +1,24 @@
+import { useState } from 'react';
+import { Link } from 'react-router';
+
 import { Button } from '@/components/ui/button/button';
+import { paths } from '@/config/paths';
 import { getErrorMessage } from '@/lib/api-client';
 import { formatCurrency } from '@/utils/format';
 
 import { useRegisterForAuction } from '../api/bidding-api';
 
-export const RegisterAuctionModal = ({ auction, open, onClose, onRegistered }) => {
+/** Mỗi lần mở là một lần đăng ký mới nên phải tích đồng ý lại từ đầu. */
+export const RegisterAuctionModal = ({ auction, open, ...props }) =>
+  open && auction ? <RegisterAuctionDialog auction={auction} {...props} /> : null;
+
+const RegisterAuctionDialog = ({ auction, onClose, onRegistered }) => {
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const registerMutation = useRegisterForAuction({
     onSuccess: (data) => {
       onRegistered?.(data);
     },
   });
-
-  if (!open || !auction) return null;
 
   const product = auction.product || {};
   const depositAmount = Math.round(Number(auction.startingPrice || 0) * 0.1);
@@ -77,6 +84,32 @@ export const RegisterAuctionModal = ({ auction, open, onClose, onRegistered }) =
             </div>
           </div>
 
+          <div className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#854D0E]">
+            Sau khi đặt cọc, bạn không thể tự hủy tham gia phiên. Nếu muốn ngừng, bạn cần gửi khiếu
+            nại để bộ phận hỗ trợ xem xét.
+          </div>
+
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-[#09080E]">
+            <input
+              type="checkbox"
+              checked={agreedToTerms}
+              onChange={(e) => setAgreedToTerms(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#FE6807]"
+            />
+            <span>
+              Tôi đã đọc và đồng ý với{' '}
+              <Link
+                to={paths.rules.getHref()}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[#a23f00] underline"
+              >
+                Quy chế đấu giá
+              </Link>{' '}
+              của AuctionHub.
+            </span>
+          </label>
+
           {registerMutation.isError && (
             <p role="alert" className="rounded-lg bg-red-50 p-3 text-xs text-red-700">
               {getErrorMessage(registerMutation.error)}
@@ -96,7 +129,8 @@ export const RegisterAuctionModal = ({ auction, open, onClose, onRegistered }) =
           <Button
             type="button"
             isLoading={registerMutation.isPending}
-            onClick={() => registerMutation.mutate(auction.auctionId)}
+            disabled={!agreedToTerms}
+            onClick={() => registerMutation.mutate({ auctionId: auction.auctionId, agreedToTerms })}
           >
             Xác nhận đăng ký tham gia
           </Button>
