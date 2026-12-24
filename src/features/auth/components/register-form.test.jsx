@@ -25,6 +25,10 @@ describe('RegisterForm', () => {
     const submit = screen.getByRole('button', { name: /Đăng ký tài khoản/ });
     expect(submit).toBeDisabled();
     expect(screen.getByRole('link', { name: 'Quy chế đấu giá' })).toHaveAttribute('href', '/rules');
+    expect(screen.getByRole('link', { name: 'Điều khoản sử dụng' })).toHaveAttribute(
+      'href',
+      '/terms',
+    );
 
     await user.click(screen.getByRole('checkbox'));
     await user.click(submit);
