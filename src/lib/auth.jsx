@@ -108,10 +108,27 @@ export const useLogin = ({ onSuccess } = {}) => {
 
 export const useRegister = ({ onSuccess } = {}) => {
   return useMutation({
-    mutationFn: ({ fullName, email, phone, password, birthDate, role, captchaToken }) =>
+    mutationFn: ({
+      fullName,
+      email,
+      phone,
+      password,
+      birthDate,
+      role,
+      agreedToTerms,
+      captchaToken,
+    }) =>
       api.post(
         '/auth/register',
-        { fullName, email, phone, password, birthDate: birthDate || null, role: role || 'BIDDER' },
+        {
+          fullName,
+          email,
+          phone,
+          password,
+          birthDate: birthDate || null,
+          role: role || 'BIDDER',
+          agreedToTerms,
+        },
         withCaptcha(captchaToken, { skipErrorNotification: true }),
       ),
     onSuccess,
