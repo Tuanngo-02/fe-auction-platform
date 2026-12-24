@@ -14,5 +14,6 @@ describe('Trang Quy chế đấu giá', () => {
     expect(links.length).toBeGreaterThan(0);
     links.forEach((a) => expect(container.querySelector(a.getAttribute('href'))).not.toBeNull());
     expect(container.querySelector('#dat-coc')).not.toBeNull();
+    expect(container.querySelector('#huy-tham-gia')).toHaveTextContent('phải gửi khiếu nại');
   });
 });

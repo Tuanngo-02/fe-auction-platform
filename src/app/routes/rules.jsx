@@ -24,6 +24,7 @@ const SECTIONS = [
     rules: [
       'Người tham gia cần có tài khoản đã xác minh email và ví AuctionHub.',
       'Phải đăng ký tham gia và khóa tiền cọc trước khi đặt giá.',
+      'Phải tích đồng ý với quy chế này khi đăng ký tham gia mỗi phiên.',
       'Người bán không được đặt giá trong phiên của chính mình.',
     ],
   },
@@ -33,9 +34,19 @@ const SECTIONS = [
     title: 'Quy định đặt cọc',
     rules: [
       'Tiền cọc bằng 10% giá khởi điểm, làm tròn lên đến đồng, và được khóa từ số dư ví.',
-      'Hủy đăng ký trước khi đặt giá thì tiền cọc được hoàn về ví.',
       'Người không thắng được hoàn cọc tự động về ví sau khi phiên kết thúc hoặc bị hủy.',
       'Tiền cọc của người thắng được trừ vào số tiền phải thanh toán.',
+    ],
+  },
+  {
+    id: 'huy-tham-gia',
+    icon: 'event_busy',
+    title: 'Hủy tham gia phiên',
+    rules: [
+      'Đã đăng ký nhưng chưa đặt cọc: bạn được tự hủy đăng ký khi phiên chưa kết thúc.',
+      'Đã đặt cọc từ lần đầu tiên trở đi: bạn không được tự hủy tham gia phiên, kể cả khi chưa đặt giá lượt nào.',
+      'Muốn ngừng tham gia sau khi đã đặt cọc, bạn phải gửi khiếu nại kèm mã phiên để bộ phận hỗ trợ xem xét.',
+      'Trong thời gian chờ xử lý khiếu nại, tiền cọc vẫn bị khóa và các lượt đặt giá của bạn vẫn có hiệu lực.',
     ],
   },
   {
@@ -66,7 +77,7 @@ const SECTIONS = [
     title: 'Hủy phiên và khiếu nại',
     rules: [
       'Quản trị viên có thể tạm dừng hoặc hủy phiên khi phát hiện vi phạm. Khi phiên bị hủy, tiền cọc và tiền giữ giá được hoàn về ví.',
-      'Người mua có thể gửi khiếu nại về đơn hàng và theo dõi kết quả trong tài khoản.',
+      'Người tham gia có thể gửi khiếu nại về phiên đấu giá hoặc đơn hàng của mình và theo dõi kết quả trong tài khoản.',
       'Khoản hoàn tiền được duyệt sẽ được cộng vào ví AuctionHub.',
     ],
   },

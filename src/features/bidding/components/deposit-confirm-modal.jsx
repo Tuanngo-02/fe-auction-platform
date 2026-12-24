@@ -76,6 +76,11 @@ export const DepositConfirmModal = ({ auction, open, onClose, onDeposited }) => 
             </div>
           </div>
 
+          <p className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#854D0E]">
+            Sau khi đặt cọc, bạn không thể tự hủy tham gia phiên này. Muốn ngừng, bạn cần gửi khiếu
+            nại để bộ phận hỗ trợ xem xét.
+          </p>
+
           {insufficient && (
             <p className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#854D0E]">
               Số dư ví khả dụng hiện tại chưa đủ để khóa khoản cọc này.

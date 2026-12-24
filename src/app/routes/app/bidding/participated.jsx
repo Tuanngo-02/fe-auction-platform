@@ -12,9 +12,11 @@ import {
 } from '@/features/bidding/components/participation-parts';
 import {
   auctionStatusMeta,
+  canCancelRegistration,
   canEnterLiveRoom,
   depositStatusMeta,
   eligibilityStatusMeta,
+  mustComplainToStop,
 } from '@/features/bidding/utils/participation-meta';
 import { cn } from '@/utils/cn';
 import { formatDateTime } from '@/utils/format';
@@ -91,10 +93,6 @@ const ParticipatedAuctionsRoute = () => {
             </thead>
             <tbody className="divide-y divide-[#E5E5E9]">
               {items.map((item) => {
-                const canCancel =
-                  item.eligibilityStatus !== 'CANCELLED' &&
-                  item.auctionStatus !== 'FINISHED' &&
-                  item.auctionStatus !== 'CANCELLED';
                 return (
                   <tr key={item.auctionId} className="hover:bg-[#FAFAF8]">
                     <td className="px-4 py-3">
@@ -132,7 +130,7 @@ const ParticipatedAuctionsRoute = () => {
                             Vào phòng đấu giá
                           </Link>
                         )}
-                        {canCancel && (
+                        {canCancelRegistration(item) && (
                           <button
                             type="button"
                             onClick={() => setCancelTarget(item)}
@@ -140,6 +138,15 @@ const ParticipatedAuctionsRoute = () => {
                           >
                             Hủy đăng ký
                           </button>
+                        )}
+                        {mustComplainToStop(item) && (
+                          <Link
+                            to={paths.app.complaintNew.getHref({ auctionId: item.auctionId })}
+                            title="Đã đặt cọc nên không tự hủy được. Gửi khiếu nại nếu muốn ngừng tham gia."
+                            className="rounded-lg border border-[#E5E5E9] px-3 py-1.5 text-xs font-semibold text-[#62626C] hover:bg-[#F7F7F5]"
+                          >
+                            Gửi khiếu nại
+                          </Link>
                         )}
                       </div>
                     </td>

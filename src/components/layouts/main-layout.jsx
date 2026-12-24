@@ -46,9 +46,6 @@ export const MainLayout = ({ children, notificationBell }) => {
           <div className="flex items-center space-x-8">
             <Link to={paths.home.getHref()} className="group flex items-center space-x-2.5">
               <Logo />
-              <span className="ml-1 hidden rounded border border-white/10 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80 sm:inline">
-                e-Auction
-              </span>
             </Link>
 
             <nav className="hidden items-center space-x-6 md:flex">
