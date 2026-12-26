@@ -4,9 +4,11 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/button/button';
+import { Spinner } from '@/components/ui/spinner/spinner';
 import { paths } from '@/config/paths';
 import { useCreateSellerAuction } from '@/features/seller-auctions/api/create-seller-auction';
 import { useApprovedProducts } from '@/features/seller-auctions/api/get-approved-products';
+import { useSellerAuction } from '@/features/seller-auctions/api/get-seller-auction';
 import { createSellerAuctionSchema } from '@/features/seller-auctions/components/auction-schemas';
 import {
   formatDurationLabel,
@@ -14,10 +16,56 @@ import {
 } from '@/features/seller-auctions/components/auction-status';
 import { getErrorMessage } from '@/lib/api-client';
 
+const toInputValue = (value) => (value === null || value === undefined ? '' : String(value));
+
+/** `?productId=` chọn sẵn sản phẩm; `?relistFrom=` đăng lại phiên cũ (điền sẵn sản phẩm và giá). */
 export const AuctionCreateForm = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const preselectedProductId = searchParams.get('productId') || '';
+  const relistFrom = searchParams.get('relistFrom') || '';
+  const sourceQuery = useSellerAuction({ auctionId: relistFrom });
+
+  if (!relistFrom) {
+    return <AuctionCreateFormContent productId={searchParams.get('productId') || ''} />;
+  }
+
+  if (sourceQuery.isLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-20">
+        <Spinner size="lg" />
+        <p className="text-sm text-[#62626C]">Đang tải thông tin phiên cũ...</p>
+      </div>
+    );
+  }
+
+  if (sourceQuery.isError || !sourceQuery.data) {
+    return (
+      <div
+        role="alert"
+        className="mx-auto max-w-xl rounded-xl border border-[#E5E5E9] bg-white p-8 text-center shadow-2xs"
+      >
+        <h1 className="text-lg font-bold text-[#09080E]">Không thể tải phiên cần đăng lại</h1>
+        <p className="mt-1.5 text-sm text-[#62626C]">
+          {sourceQuery.isError ? getErrorMessage(sourceQuery.error) : 'Không tìm thấy phiên.'}
+        </p>
+        <Button type="button" size="sm" className="mt-5" onClick={() => sourceQuery.refetch()}>
+          Thử lại
+        </Button>
+      </div>
+    );
+  }
+
+  const source = sourceQuery.data;
+  return (
+    <AuctionCreateFormContent
+      key={relistFrom}
+      productId={toInputValue(source.product?.productId)}
+      source={source}
+    />
+  );
+};
+
+const AuctionCreateFormContent = ({ productId, source = null }) => {
+  const navigate = useNavigate();
 
   const productIdField = useId();
   const startingPriceId = useId();
@@ -49,10 +97,10 @@ export const AuctionCreateForm = () => {
   } = useForm({
     resolver: zodResolver(createSellerAuctionSchema),
     defaultValues: {
-      productId: preselectedProductId,
-      startingPrice: '',
-      reservePrice: '',
-      bidIncrement: '',
+      productId,
+      startingPrice: toInputValue(source?.startingPrice),
+      reservePrice: toInputValue(source?.reservePrice),
+      bidIncrement: toInputValue(source?.bidIncrement),
       startAt: '',
       endAt: '',
     },
@@ -96,11 +144,17 @@ export const AuctionCreateForm = () => {
           <span aria-hidden="true" className="material-symbols-outlined text-sm">
             chevron_right
           </span>
-          <span className="font-semibold text-[#09080E]">Tạo phiên mới</span>
+          <span className="font-semibold text-[#09080E]">
+            {source ? 'Đăng lại phiên' : 'Tạo phiên mới'}
+          </span>
         </nav>
-        <h1 className="text-2xl font-bold tracking-tight text-[#09080E]">Tạo phiên đấu giá mới</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#09080E]">
+          {source ? `Đăng lại phiên #AUC-${source.auctionId}` : 'Tạo phiên đấu giá mới'}
+        </h1>
         <p className="mt-1 text-sm text-[#62626C]">
-          Thiết lập thông số giá và lịch trình cho sản phẩm đã được phê duyệt
+          {source
+            ? 'Sản phẩm và giá được điền sẵn từ phiên cũ. Hãy chọn thời gian mới rồi gửi duyệt.'
+            : 'Thiết lập thông số giá và lịch trình cho sản phẩm đã được phê duyệt'}
         </p>
       </div>
 

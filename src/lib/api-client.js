@@ -77,6 +77,8 @@ const ERROR_KEY_MESSAGES = {
   'error.contenttypemismatch': 'Loại tệp không khớp với nội dung thật của tệp',
   'error.productimagerequired': 'Ảnh sản phẩm phải là tệp ảnh JPG, PNG, WEBP hoặc GIF',
   'error.invalidimagecontent': 'Tệp ảnh bị lỗi hoặc không mở được, vui lòng chọn ảnh khác',
+  'error.productalreadysold': 'Sản phẩm đã có đơn hàng nên không thể tạo phiên đấu giá mới',
+  'error.activeauctionexists': 'Sản phẩm đã có một phiên đấu giá chưa kết thúc',
   'error.categorynameexists': 'Tên danh mục đã tồn tại',
   'error.categorynamerequired': 'Tên danh mục không được để trống',
   'error.invalidcategoryname': 'Tên danh mục phải từ 2 đến 150 ký tự',

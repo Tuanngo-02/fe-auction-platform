@@ -368,6 +368,21 @@ export const SellerAuctionList = () => {
                               Xem
                             </Link>
 
+                            {item.canRelist && (
+                              <Link
+                                to={paths.sellerPortal.auctionNew.getRelistHref(item.auctionId)}
+                                className="inline-flex items-center gap-1 rounded-md bg-[#FE6807] px-2.5 py-1.5 text-xs font-bold text-[#09080E] shadow-2xs transition-colors hover:bg-[#e05600]"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="material-symbols-outlined text-sm"
+                                >
+                                  replay
+                                </span>
+                                <span>Đăng lại</span>
+                              </Link>
+                            )}
+
                             {canEditStatus && (
                               <Link
                                 to={paths.sellerPortal.auctionEdit.getHref(item.auctionId)}
