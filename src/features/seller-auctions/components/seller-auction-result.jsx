@@ -108,6 +108,17 @@ export const SellerAuctionResult = ({ auctionId }) => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {auction?.canRelist && (
+              <Link
+                to={paths.sellerPortal.auctionNew.getRelistHref(auction.auctionId)}
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#FE6807] bg-white px-4 text-sm font-bold text-[#FE6807] transition-colors hover:bg-[#FFF1E8]"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                  replay
+                </span>
+                <span>Đăng lại</span>
+              </Link>
+            )}
             <Link
               to={paths.sellerPortal.auctionDetail.getHref(result.auctionId || auctionId)}
               className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#E5E5E9] bg-white px-4 text-sm font-semibold text-[#09080E] transition-colors hover:bg-[#F7F7F5]"

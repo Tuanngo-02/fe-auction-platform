@@ -109,6 +109,25 @@ describe('SellerAuctionList', () => {
     );
   });
 
+  it('chỉ hiện nút Đăng lại cho phiên có canRelist', async () => {
+    const [active, , finished] = mockAuctionsResponse.data.items;
+    api.get.mockResolvedValue({
+      ...mockAuctionsResponse,
+      data: {
+        ...mockAuctionsResponse.data,
+        items: [
+          { ...active, canRelist: false },
+          { ...finished, canRelist: true },
+        ],
+      },
+    });
+    renderWithProviders(<SellerAuctionList />, { route: '/seller/auctions' });
+
+    const links = await screen.findAllByRole('link', { name: 'Đăng lại' });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', '/seller/auctions/new?relistFrom=903');
+  });
+
   it('lọc theo tab trạng thái và từ khóa gọi lại API đúng tham số', async () => {
     const { user } = renderWithProviders(<SellerAuctionList />, { route: '/seller/auctions' });
 

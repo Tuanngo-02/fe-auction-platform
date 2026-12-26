@@ -200,6 +200,8 @@ export const paths = {
       path: 'auctions/new',
       getHref: (productId) =>
         `/seller/auctions/new${productId ? `?productId=${encodeURIComponent(productId)}` : ''}`,
+      getRelistHref: (auctionId) =>
+        `/seller/auctions/new?relistFrom=${encodeURIComponent(auctionId)}`,
     },
     auctionDetail: {
       path: 'auctions/:auctionId',

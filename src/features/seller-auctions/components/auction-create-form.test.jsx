@@ -122,6 +122,64 @@ describe('AuctionCreateForm', () => {
     );
   });
 
+  it('đăng lại phiên cũ với ?relistFrom= điền sẵn sản phẩm và giá, để trống thời gian', async () => {
+    api.get.mockImplementation((url) =>
+      Promise.resolve(
+        url === '/seller/auctions/903'
+          ? {
+              statusCode: 200,
+              data: {
+                auctionId: 903,
+                status: 'FINISHED',
+                startingPrice: 50000000,
+                reservePrice: null,
+                bidIncrement: 2000000,
+                startAt: '2026-10-10T07:00:00Z',
+                endAt: '2026-10-12T07:00:00Z',
+                product: { productId: 102 },
+              },
+            }
+          : mockApprovedProducts,
+      ),
+    );
+    api.post.mockResolvedValue({ statusCode: 201, data: { auctionId: 779 } });
+
+    const { user } = renderWithProviders(<AuctionCreateForm />, {
+      route: '/seller/auctions/new?relistFrom=903',
+    });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Đăng lại phiên #AUC-903' }),
+    ).toBeInTheDocument();
+    await screen.findByRole('option', { name: /#PRD-102/ });
+    expect(screen.getByLabelText(/Chọn sản phẩm/i)).toHaveValue('102');
+    expect(screen.getByLabelText(/Giá khởi điểm/i)).toHaveValue(50000000);
+    expect(screen.getByLabelText(/Giá dự trữ/i)).toHaveValue(null);
+    expect(screen.getByLabelText(/Thời gian bắt đầu/i)).toHaveValue('');
+
+    const startLocal = getFutureLocalDateTime(24);
+    const endLocal = getFutureLocalDateTime(48);
+    fireEvent.change(screen.getByLabelText(/Thời gian bắt đầu/i), {
+      target: { value: startLocal },
+    });
+    fireEvent.change(screen.getByLabelText(/Thời gian kết thúc/i), {
+      target: { value: endLocal },
+    });
+    await user.click(screen.getByRole('button', { name: 'Gửi duyệt' }));
+
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith('/seller/auctions', {
+        productId: 102,
+        startingPrice: 50000000,
+        reservePrice: null,
+        bidIncrement: 2000000,
+        startAt: toIsoUtcString(startLocal),
+        endAt: toIsoUtcString(endLocal),
+        submitForReview: true,
+      }),
+    );
+  });
+
   it('gửi duyệt với submitForReview=true và reservePrice=null khi để trống giá dự trữ', async () => {
     api.post.mockResolvedValue({
       statusCode: 201,

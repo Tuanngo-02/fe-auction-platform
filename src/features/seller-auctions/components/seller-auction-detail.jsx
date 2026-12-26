@@ -135,6 +135,17 @@ export const SellerAuctionDetail = ({ auctionId }) => {
               </Link>
             )}
 
+            {auction.canRelist && (
+              <Link
+                to={paths.sellerPortal.auctionNew.getRelistHref(auction.auctionId)}
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#FE6807] bg-white px-4 text-sm font-bold text-[#FE6807] transition-colors hover:bg-[#FFF1E8]"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                  replay
+                </span>
+                <span>Đăng lại</span>
+              </Link>
+            )}
             {canViewResult && (
               <Link
                 to={paths.sellerPortal.auctionResult.getHref(auction.auctionId)}
